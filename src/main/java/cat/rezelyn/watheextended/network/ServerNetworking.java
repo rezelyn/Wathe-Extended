@@ -5,6 +5,7 @@ import cat.rezelyn.watheextended.api.SoundPlayer;
 import cat.rezelyn.watheextended.command.PronounsCommand;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.game.*;
+import cat.rezelyn.watheextended.game.PlayerItem;
 import cat.rezelyn.watheextended.game.roles.swapper.SwapperTeleportPayload;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.MapVariablesWorldComponent;
@@ -34,13 +35,9 @@ public final class ServerNetworking {
     ServerPlayNetworking.registerGlobalReceiver(PronounsManager.UpdatePayload.ID,
         (payload, context) -> setPronouns(context.player(), payload.pronouns()));
     ServerPlayNetworking.registerGlobalReceiver(PlayerMovement.SetPronePayload.ID, PlayerMovement::handleSetProne);
+
     ServerPlayerEvents.JOIN.register(ServerNetworking::onPlayerJoin);
-    ServerPlayerEvents.LEAVE.register(player -> {
-      if (!player.isSpectator()) {
-        var world = player.getServerWorld().getServer().getOverworld();
-        WatheExtendedWorldComponent.KEY.get(world).clearKilledPlayersUUID(player.getUuid());
-      }
-    });
+    ServerPlayerEvents.LEAVE.register(ServerNetworking::onPlayerLeave);
   }
 
   static void setPronouns(ServerPlayerEntity player, String value) {
@@ -68,5 +65,12 @@ public final class ServerNetworking {
               overworld, spawn.pos, Vec3d.ZERO, spawn.yaw, spawn.pitch, TeleportTarget.NO_OP));
     }
     PlayerItem.applyItemState(joining, overworld);
+  }
+
+  private static void onPlayerLeave(ServerPlayerEntity player) {
+      if (!player.isSpectator()) {
+          var world = player.getServerWorld().getServer().getOverworld();
+          WatheExtendedWorldComponent.KEY.get(world).clearKilledPlayersUUID(player.getUuid());
+      }
   }
 }

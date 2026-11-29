@@ -35,7 +35,7 @@ public class ArsonistHudMixin {
     try {
       if (!ConfigHelper.isLoaded()) return;
       if (!GameStatus.isActive(player.getWorld())) return;
-      if (GameFunctions.isPlayerSpectatingOrCreative(player)) return;
+      if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
       if (!GameWorldComponent.KEY.get(player.getWorld()).isRole(player, SERoles.ARSONIST)) return;
 
       int aliveCount = 0;

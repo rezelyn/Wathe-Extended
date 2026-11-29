@@ -58,7 +58,7 @@ public final class GameEvents {
             }
           }
 
-          if (ConfigHelper.isLoaded()) {
+          if (cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper.isLoaded()) {
             try {
               WatheExtendedWorldComponent wec = WatheExtendedWorldComponent.KEY.get(world);
               if (wec.isForbiddenLoversEnabled()) {

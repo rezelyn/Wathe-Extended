@@ -24,14 +24,14 @@ public class AutoStartComponentMixin {
   private void watheExtended$useConfiguredStart(
       ServerWorld world, GameMode ignoredMode, MapEffect ignoredEffect, int time) {
     try {
-      WatheExtendedWorldComponent component = WatheExtendedWorldComponent.KEY.get(world);
-      GameMode mode = component.getGameModeForStart();
-      Harpymodloader.wantsToStartVannila = component.usesVanillaGameModeAtStart();
+      WatheExtendedWorldComponent game = WatheExtendedWorldComponent.KEY.get(world);
+      GameMode mode = game.getGameModeForStart();
+      Harpymodloader.wantsToStartVannila = game.isVanilla();
       GameFunctions.startGame(
           world,
           mode,
-          component.getConfiguredGameMapEffect(),
-          component.getConfiguredGameDurationTicks());
+          game.getConfiguredGameMapEffect(),
+          game.getConfiguredGameDurationTicks());
     } catch (Throwable ignored) {
       GameFunctions.startGame(world, ignoredMode, ignoredEffect, time);
     }

@@ -8,7 +8,10 @@ import cat.rezelyn.watheextended.network.ClientConfig;
 import cat.rezelyn.watheextended.network.PronounsManager;
 import cat.rezelyn.watheextended.network.ServerConfig;
 import cat.rezelyn.watheextended.game.roles.swapper.SwapperTeleportPayload;
+import cat.rezelyn.watheextended.api.SoundPlayer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.client.sound.SoundInstance;
 
 /** Registers the client receivers for every payload the server sends and forwards them */
 public final class ClientNetworking {
@@ -17,6 +20,8 @@ public final class ClientNetworking {
 
   public static void register() {
     ClientPlayNetworking.registerGlobalReceiver(
+        SoundPlayer.Payload.ID, ClientNetworking::handleSound);
+    ClientPlayNetworking.registerGlobalReceiver(
         SwapperTeleportPayload.ID, ClientNetworking::handleSwapperTeleport);
     ClientPlayNetworking.registerGlobalReceiver(
         LastStand.LastStandPayload.ID, ClientNetworking::handleLastStand);
@@ -24,6 +29,12 @@ public final class ClientNetworking {
         ServerConfig.SyncPayload.ID, ClientNetworking::handleConfigSync);
     ClientPlayNetworking.registerGlobalReceiver(
         PronounsManager.SyncPayload.ID, ClientNetworking::handlePronounsSync);
+  }
+
+  private static void handleSound(SoundPlayer.Payload payload, ClientPlayNetworking.Context context) {
+    context.client().getSoundManager().play(new PositionedSoundInstance(
+        payload.sound(), payload.category(), payload.volume(), payload.pitch(),
+        SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.NONE, 0, 0, 0, true));
   }
 
   private static void handleSwapperTeleport(
