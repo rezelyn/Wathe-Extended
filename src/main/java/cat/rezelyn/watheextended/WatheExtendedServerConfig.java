@@ -1,13 +1,14 @@
 package cat.rezelyn.watheextended;
 
-import cat.rezelyn.watheextended.network.ConfigHelper;
+import cat.rezelyn.orelib.api.config.ConfigFile;
+import cat.rezelyn.orelib.api.config.StaticFieldConfig;
 import java.util.*;
 
 /**
  * Server-side configuration for Wathe: Extended, stored in {@code config/watheextended/server.json}
  *
  * <p><b>For contributors:</b> to add an option, declare a {@code public static} field below.
- * Loading, saving, and get/set are handled automatically through reflection by {@link ConfigHelper}
+ * Loading, saving, and get/set are handled automatically through reflection by {@link StaticFieldConfig}
  *
  * <ul>
  *   <li>The field name is used as the JSON key
@@ -17,8 +18,8 @@ import java.util.*;
  */
 public final class WatheExtendedServerConfig {
 
-  private static final ConfigHelper CONFIG =
-      new ConfigHelper(WatheExtendedServerConfig.class, "server.json");
+  private static final StaticFieldConfig CONFIG =
+      ConfigFile.inConfigDir("watheextended/server.json").bindStaticFields(WatheExtendedServerConfig.class);
 
   // GENERAL
 

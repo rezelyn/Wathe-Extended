@@ -4,9 +4,9 @@ import cat.rezelyn.watheextended.client.render.hud.LastStandRenderer;
 import cat.rezelyn.watheextended.client.screen.GuidebookScreen;
 import cat.rezelyn.watheextended.client.utils.PronounsCache;
 import cat.rezelyn.watheextended.game.LastStand;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.watheextended.network.PronounsManager;
-import cat.rezelyn.watheextended.network.ServerConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import cat.rezelyn.watheextended.game.roles.swapper.SwapperTeleportPayload;
 import cat.rezelyn.watheextended.api.SoundPlayer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -25,8 +25,7 @@ public final class ClientNetworking {
         SwapperTeleportPayload.ID, ClientNetworking::handleSwapperTeleport);
     ClientPlayNetworking.registerGlobalReceiver(
         LastStand.LastStandPayload.ID, ClientNetworking::handleLastStand);
-    ClientPlayNetworking.registerGlobalReceiver(
-        ServerConfig.SyncPayload.ID, ClientNetworking::handleConfigSync);
+    RuntimeSetting.onChange(ConfigSettings.ID, GuidebookScreen::invalidateIfOpen);
     ClientPlayNetworking.registerGlobalReceiver(
         PronounsManager.SyncPayload.ID, ClientNetworking::handlePronounsSync);
   }
@@ -55,17 +54,6 @@ public final class ClientNetworking {
   private static void handleLastStand(
       LastStand.LastStandPayload payload, ClientPlayNetworking.Context context) {
     context.client().execute(() -> LastStandRenderer.start(payload.totalTicks()));
-  }
-
-  private static void handleConfigSync(
-      ServerConfig.SyncPayload payload, ClientPlayNetworking.Context context) {
-    context
-        .client()
-        .execute(() -> {
-          ClientConfig.setRemoteServer(true);
-          ClientConfig.update(payload.data());
-          GuidebookScreen.invalidateIfOpen();
-        });
   }
 
   private static void handlePronounsSync(

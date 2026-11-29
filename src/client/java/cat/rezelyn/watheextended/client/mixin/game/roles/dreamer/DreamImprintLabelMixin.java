@@ -1,6 +1,6 @@
 package cat.rezelyn.watheextended.client.mixin.game.roles.dreamer;
 
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.minecraft.client.MinecraftClient;
@@ -20,7 +20,7 @@ public abstract class DreamImprintLabelMixin {
   @Inject(method = "onOverlayMessage", at = @At("HEAD"), cancellable = true)
   private void watheextended$suppressDisabledDreamImprintNotice(
       OverlayMessageS2CPacket packet, CallbackInfo ci) {
-    if (ClientConfig.getBool("watheextended.dreamer.imprintNotificationEnabled", true)) return;
+    if (ConfigSettings.DREAMER_IMPRINT_NOTIFICATION_ENABLED.get()) return;
     if (!(packet.text().getContent() instanceof TranslatableTextContent content)
         || !"tip.kinswathe.dreamer.imprint".equals(content.getKey())) return;
 

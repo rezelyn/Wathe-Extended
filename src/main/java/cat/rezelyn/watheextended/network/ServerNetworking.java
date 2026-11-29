@@ -26,7 +26,6 @@ public final class ServerNetworking {
     ConfigSchema.register();
     PayloadTypeRegistry.playS2C().register(SoundPlayer.Payload.ID, SoundPlayer.Payload.CODEC);
     PayloadTypeRegistry.playS2C().register(SwapperTeleportPayload.ID, SwapperTeleportPayload.CODEC);
-    PayloadTypeRegistry.playS2C().register(ServerConfig.SyncPayload.ID, ServerConfig.SyncPayload.CODEC);
     PayloadTypeRegistry.playC2S().register(PronounsManager.UpdatePayload.ID, PronounsManager.UpdatePayload.CODEC);
     PayloadTypeRegistry.playS2C().register(PronounsManager.SyncPayload.ID, PronounsManager.SyncPayload.CODEC);
     PayloadTypeRegistry.playS2C().register(LastStand.LastStandPayload.ID, LastStand.LastStandPayload.CODEC);
@@ -46,7 +45,6 @@ public final class ServerNetworking {
   }
 
   private static void onPlayerJoin(ServerPlayerEntity joining) {
-    ServerConfig.sendToPlayer(joining);
     PronounsManager.getAll()
         .forEach(
             (uuid, pronouns) ->

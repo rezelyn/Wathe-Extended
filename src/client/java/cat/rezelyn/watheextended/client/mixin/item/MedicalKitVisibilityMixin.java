@@ -1,6 +1,6 @@
 package cat.rezelyn.watheextended.client.mixin.item;
 
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.index.WatheItems;
@@ -42,7 +42,7 @@ public abstract class MedicalKitVisibilityMixin {
             .filter(PlayerEntity::isAlive)
             .filter(player -> !player.isSpectator())
             .count();
-    if (livingPlayers < ClientConfig.getInt("watheextended.medicalKit.visiblePlayerCount", 10)) {
+    if (livingPlayers < ConfigSettings.MEDICAL_KIT_VISIBLE_PLAYER_COUNT.get()) {
       return WatheItems.LOCKPICK.getDefaultStack();
     }
     return stack;

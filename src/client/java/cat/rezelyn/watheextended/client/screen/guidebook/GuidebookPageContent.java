@@ -1,9 +1,9 @@
 package cat.rezelyn.watheextended.client.screen.guidebook;
 
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import static cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.*;
 
 import cat.rezelyn.watheextended.client.screen.ScreenUtils;
-import cat.rezelyn.watheextended.network.ClientConfig;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.registry.Registries;
@@ -95,8 +95,8 @@ public final class GuidebookPageContent {
     if (id == null || !string.contains("%s")) return string;
     try {
       if (id.contains("introverted")) {
-        int crowdCount = ClientConfig.getInt("watheextended.introverted.crowdCount", 3);
-        float crowdRange = ClientConfig.getFloat("watheextended.introverted.crowdRange", 5.0f);
+        int crowdCount = ConfigSettings.INTROVERTED_CROWD_COUNT.get();
+        float crowdRange = ConfigSettings.INTROVERTED_CROWD_RANGE.get();
         string = replaceFirst(string, "%s", String.valueOf(crowdCount));
         string =
             replaceFirst(
@@ -107,17 +107,17 @@ public final class GuidebookPageContent {
                     : String.valueOf(crowdRange));
 
       } else if (id.contains("taxed")) {
-        int killThreshold = ClientConfig.getInt("watheextended.taxed.killThreshold", 1);
-        int killWindow = ClientConfig.getInt("watheextended.taxed.killWindowSeconds", 60);
-        float reduction = ClientConfig.getFloat("watheextended.taxed.coinReduction", 0.50f);
+        int killThreshold = ConfigSettings.TAXED_KILL_THRESHOLD.get();
+        int killWindow = ConfigSettings.TAXED_KILL_WINDOW_SECONDS.get();
+        float reduction = ConfigSettings.TAXED_COIN_REDUCTION.get();
         int percent = Math.round(reduction * 100f);
         string = replaceFirst(string, "%s", String.valueOf(killThreshold));
         string = replaceFirst(string, "%s", String.valueOf(killWindow));
         string = replaceFirst(string, "%s", String.valueOf(percent));
 
       } else if (id.contains("adaptive")) {
-        float penalty = ClientConfig.getFloat("watheextended.adaptive.penaltyReduction", 0.25f);
-        float bonus = ClientConfig.getFloat("watheextended.adaptive.bonusMultiplier", 0.50f);
+        float penalty = ConfigSettings.ADAPTIVE_PENALTY_REDUCTION.get(0.25f);
+        float bonus = ConfigSettings.ADAPTIVE_BONUS_MULTIPLIER.get();
         int penaltyPercent = Math.round((1f - penalty) * 100f);
         int bonusPercent = Math.round(bonus * 100f);
         string = replaceFirst(string, "%s", String.valueOf(penaltyPercent));

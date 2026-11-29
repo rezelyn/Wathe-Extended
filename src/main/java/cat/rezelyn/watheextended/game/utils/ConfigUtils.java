@@ -1,44 +1,8 @@
 package cat.rezelyn.watheextended.game.utils;
 
-import cat.rezelyn.watheextended.network.ClientConfig;
-import cat.rezelyn.watheextended.network.ServerConfig;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.world.World;
-
 public final class ConfigUtils {
 
   private ConfigUtils() {}
-
-  @SuppressWarnings("unchecked")
-  public static <T> void apply(String key, T value, World world) {
-    ServerConfig.Entry<T> entry = (ServerConfig.Entry<T>) ServerConfig.entries().get(key);
-    if (entry != null) entry.writeServer(world, value);
-  }
-
-  public static boolean clientBool(String key, boolean def) {
-    if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getBool(key, def);
-    return def;
-  }
-
-  public static int clientInt(String key, int def) {
-    if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getInt(key, def);
-    return def;
-  }
-
-  public static float clientFloat(String key, float def) {
-    if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getFloat(key, def);
-    return def;
-  }
-
-  public static String clientString(String key, String def) {
-    if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getString(key, def);
-    return def;
-  }
 
   public static Object getStaticField(String className, String fieldName) throws Exception {
     return Class.forName(className).getField(fieldName).get(null);

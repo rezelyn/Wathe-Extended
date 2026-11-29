@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.client.mixin.game.roles.morphling;
 
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityTip;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.RoleNameRenderer;
 import net.fabricmc.api.EnvType;
@@ -46,7 +46,7 @@ public class MorphlingHudMixin {
       }
       if (morphTicks == 0) return;
 
-      boolean canCancel = ClientConfig.getBool("watheextended.morphling.canCancelAbility", true);
+      boolean canCancel = ConfigSettings.MORPHLING_CAN_CANCEL_ABILITY.get();
 
       AbilityTip.drawDuration(context, renderer, morphTicks, canCancel, "key.noellesroles.ability");
     } catch (Throwable ignored) {

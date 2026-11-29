@@ -2,8 +2,8 @@ package cat.rezelyn.watheextended.api.config.kinswathe;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.game.utils.ConfigUtils;
-import cat.rezelyn.watheextended.network.ServerConfig;
-import cat.rezelyn.watheextended.network.ServerConfig.Entry;
+import cat.rezelyn.watheextended.network.ConfigSchema;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.World;
 
@@ -61,465 +61,176 @@ public final class ConfigHelper {
 
   public static void registerEntries() {
     if (!isLoaded()) return;
-    ServerConfig.register(
-        Entry.worldBool(
-            "kinswathe.EnableJumpNotInGame",
-            false,
-            world -> readWorldBoolServer(world, "EnableJumpNotInGame", false),
-            (world, value) -> {
-              try {
-                writeWorldBoolServer(world, "EnableJumpNotInGame", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldBool(
-            "kinswathe.EnableStartSafeTime",
-            false,
-            world -> readWorldBoolServer(world, "EnableStartSafeTime", false),
-            (world, value) -> {
-              try {
-                writeWorldBoolServer(world, "EnableStartSafeTime", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldBool(
-            "kinswathe.EnableNoellesRolesModify",
-            false,
-            world -> readWorldBoolServer(world, "EnableNoellesRolesModify", false),
-            (world, value) -> {
-              try {
-                writeWorldBoolServer(world, "EnableNoellesRolesModify", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldBool(
-            "kinswathe.BodymakerAbilityFakeRole",
-            true,
-            world -> readWorldBoolServer(world, "BodymakerAbilityFakeRole", true),
-            (world, value) -> {
-              try {
-                writeWorldBoolServer(world, "BodymakerAbilityFakeRole", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldBool(
-            "kinswathe.ConductorInstinctModify",
-            false,
-            world -> readWorldBoolServer(world, "ConductorInstinctModify", false),
-            (world, value) -> {
-              try {
-                writeWorldBoolServer(world, "ConductorInstinctModify", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldBool(
-            "kinswathe.CoronerInstinctModify",
-            false,
-            world -> readWorldBoolServer(world, "CoronerInstinctModify", false),
-            (world, value) -> {
-              try {
-                writeWorldBoolServer(world, "CoronerInstinctModify", value);
-              } catch (Throwable ignored) {
-              }
-            }));
+    ConfigSchema.editorWorld(
+        ConfigSettings.KINSWATHE_ENABLE_JUMP_NOT_IN_GAME,
+        world -> readWorldBoolServer(world, "EnableJumpNotInGame", false),
+        ConfigHelper::setEnableJumpNotInGame);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_ENABLE_START_SAFE_TIME,
+        world -> readWorldBoolServer(world, "EnableStartSafeTime", false),
+        ConfigHelper::setEnableStartSafeTime);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_ENABLE_NOELLES_ROLES_MODIFY,
+        world -> readWorldBoolServer(world, "EnableNoellesRolesModify", false),
+        ConfigHelper::setEnableNoellesRolesModify);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_BODYMAKER_ABILITY_FAKE_ROLE,
+        world -> readWorldBoolServer(world, "BodymakerAbilityFakeRole", true),
+        ConfigHelper::setBodymakerAbilityFakeRole);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_CONDUCTOR_INSTINCT_MODIFY,
+        world -> readWorldBoolServer(world, "ConductorInstinctModify", false),
+        ConfigHelper::setConductorInstinctModify);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_CORONER_INSTINCT_MODIFY,
+        world -> readWorldBoolServer(world, "CoronerInstinctModify", false),
+        ConfigHelper::setCoronerInstinctModify);
 
     // config booleans
-    ServerConfig.register(
-        Entry.globalBool(
-            "kinswathe.EnableWatheModify",
-            false,
-            () -> ConfigUtils.readBool(CONFIG_CLASS, "EnableWatheModify", false),
-            value -> {
-              try {
-                ConfigUtils.writeBool(CONFIG_CLASS, "EnableWatheModify", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalBool(
-            "kinswathe.PreventKillerDropRevolver",
-            false,
-            () -> ConfigUtils.readBool(CONFIG_CLASS, "PreventKillerDropRevolver", false),
-            value -> {
-              try {
-                ConfigUtils.writeBool(CONFIG_CLASS, "PreventKillerDropRevolver", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalBool(
-            "kinswathe.HackerGenerateWithMimic",
-            false,
-            () -> ConfigUtils.readBool(CONFIG_CLASS, "HackerGenerateWithMimic", false),
-            value -> {
-              try {
-                ConfigUtils.writeBool(CONFIG_CLASS, "HackerGenerateWithMimic", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalBool(
-            "kinswathe.HackerHasShop",
-            true,
-            () -> ConfigUtils.readBool(CONFIG_CLASS, "HackerHasShop", true),
-            value -> {
-              try {
-                ConfigUtils.writeBool(CONFIG_CLASS, "HackerHasShop", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalBool(
-            "kinswathe.DisablePhysicianDeathReason",
-            false,
-            () -> WatheExtendedServerConfig.disablePhysicianDeathReason,
-            value -> WatheExtendedServerConfig.set("disablePhysicianDeathReason", value)));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.StartingCooldown",
-            30,
-            world -> readWorldIntServer(world, "StartingCooldown", 30),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "StartingCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.BellringerAbilityPrice",
-            200,
-            world -> readWorldIntServer(world, "BellringerAbilityPrice", 200),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "BellringerAbilityPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.CleanerAbilityPrice",
-            200,
-            world -> readWorldIntServer(world, "CleanerAbilityPrice", 200),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "CleanerAbilityPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.CookPanPrice",
-            250,
-            world -> readWorldIntServer(world, "CookPanPrice", 250),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "CookPanPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.DetectiveAbilityPrice",
-            200,
-            world -> readWorldIntServer(world, "DetectiveAbilityPrice", 200),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "DetectiveAbilityPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.DrugmakerGetCoins",
-            50,
-            world -> readWorldIntServer(world, "DrugmakerGetCoins", 50),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "DrugmakerGetCoins", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.DrugmakerPoisonInjectorPrice",
-            125,
-            world -> readWorldIntServer(world, "DrugmakerPoisonInjectorPrice", 125),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "DrugmakerPoisonInjectorPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.DrugmakerBlowgunPrice",
-            175,
-            world -> readWorldIntServer(world, "DrugmakerBlowgunPrice", 175),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "DrugmakerBlowgunPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.HunterAbilityPrice",
-            125,
-            world -> readWorldIntServer(world, "HunterAbilityPrice", 125),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "HunterAbilityPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.JudgeAbilityPrice",
-            300,
-            world -> readWorldIntServer(world, "JudgeAbilityPrice", 300),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "JudgeAbilityPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.KidnapperKnockoutDrugPrice",
-            75,
-            world -> readWorldIntServer(world, "KidnapperKnockoutDrugPrice", 75),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "KidnapperKnockoutDrugPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.LicensedVillainRevolverPrice",
-            300,
-            world -> readWorldIntServer(world, "LicensedVillainRevolverPrice", 300),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "LicensedVillainRevolverPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.worldInt(
-            "kinswathe.PhysicianPillPrice",
-            300,
-            world -> readWorldIntServer(world, "PhysicianPillPrice", 300),
-            (world, value) -> {
-              try {
-                writeWorldIntServer(world, "PhysicianPillPrice", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.InitialCivilianIncome",
-            0,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "InitialCivilianIncome", 0),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "InitialCivilianIncome", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.InitialNeutralIncome",
-            0,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "InitialNeutralIncome", 0),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "InitialNeutralIncome", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.InitialKillerIncome",
-            100,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "InitialKillerIncome", 100),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "InitialKillerIncome", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.IncreaseMoneyWhenKill",
-            100,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "IncreaseMoneyWhenKill", 100),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "IncreaseMoneyWhenKill", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.BellringerAbilityCooldown",
-            120,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "BellringerAbilityCooldown", 120),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "BellringerAbilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.BodymakerAbilityCooldown",
-            90,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "BodymakerAbilityCooldown", 90),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "BodymakerAbilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.CleanerAbilityCooldown",
-            150,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "CleanerAbilityCooldown", 150),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "CleanerAbilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.DetectiveAbilityCooldown",
-            90,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "DetectiveAbilityCooldown", 90),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "DetectiveAbilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.DreamerInitialItemQuantity",
-            1,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "DreamerInitialItemQuantity", 1),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "DreamerInitialItemQuantity", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.DrugmakerPlayerLimit",
-            10,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "DrugmakerPlayerLimit", 10),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "DrugmakerPlayerLimit", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.HackerPlayerLimit",
-            10,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "HackerPlayerLimit", 10),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "HackerPlayerLimit", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.HackerHackingTime",
-            30,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "HackerHackingTime", 30),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "HackerHackingTime", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.HunterAbilityCooldown",
-            5,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "HunterAbilityCooldown", 5),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "HunterAbilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.JudgeAbilityGlowing",
-            90,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "JudgeAbilityGlowing", 90),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "JudgeAbilityGlowing", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.JudgeAbilityCooldown",
-            180,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "JudgeAbilityCooldown", 180),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "JudgeAbilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.LicensedVillainPlayerLimit",
-            10,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "LicensedVillainPlayerLimit", 10),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "LicensedVillainPlayerLimit", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.RobotAbilityDuration",
-            10,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "RobotAbilityDuration", 10),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "RobotAbilityDuration", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "kinswathe.RobotAbilityCooldown",
-            90,
-            () -> ConfigUtils.readInt(CONFIG_CLASS, "RobotAbilityCooldown", 90),
-            value -> {
-              try {
-                ConfigUtils.writeInt(CONFIG_CLASS, "RobotAbilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY,
+        () -> ConfigUtils.readBool(CONFIG_CLASS, "EnableWatheModify", false),
+        value -> ConfigHelper.setEnableWatheModify(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_PREVENT_KILLER_DROP_REVOLVER,
+        () -> ConfigUtils.readBool(CONFIG_CLASS, "PreventKillerDropRevolver", false),
+        value -> ConfigHelper.setPreventKillerDropRevolver(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_HACKER_GENERATE_WITH_MIMIC,
+        () -> ConfigUtils.readBool(CONFIG_CLASS, "HackerGenerateWithMimic", false),
+        value -> ConfigHelper.setHackerGenerateWithMimic(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_HACKER_HAS_SHOP,
+        () -> ConfigUtils.readBool(CONFIG_CLASS, "HackerHasShop", true),
+        value -> ConfigHelper.setHackerHasShop(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_DISABLE_PHYSICIAN_DEATH_REASON,
+        () -> WatheExtendedServerConfig.disablePhysicianDeathReason,
+        ConfigHelper::setDisablePhysicianDeathReason);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_STARTING_COOLDOWN,
+        world -> readWorldIntServer(world, "StartingCooldown", 30),
+        ConfigHelper::setStartingCooldown);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_BELLRINGER_ABILITY_PRICE,
+        world -> readWorldIntServer(world, "BellringerAbilityPrice", 200),
+        ConfigHelper::setBellringerAbilityPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_CLEANER_ABILITY_PRICE,
+        world -> readWorldIntServer(world, "CleanerAbilityPrice", 200),
+        ConfigHelper::setCleanerAbilityPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_COOK_PAN_PRICE,
+        world -> readWorldIntServer(world, "CookPanPrice", 250),
+        ConfigHelper::setCookPanPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_DETECTIVE_ABILITY_PRICE,
+        world -> readWorldIntServer(world, "DetectiveAbilityPrice", 200),
+        ConfigHelper::setDetectiveAbilityPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_DRUGMAKER_GET_COINS,
+        world -> readWorldIntServer(world, "DrugmakerGetCoins", 50),
+        ConfigHelper::setDrugmakerGetCoins);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_DRUGMAKER_POISON_INJECTOR_PRICE,
+        world -> readWorldIntServer(world, "DrugmakerPoisonInjectorPrice", 125),
+        ConfigHelper::setDrugmakerPoisonInjectorPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_DRUGMAKER_BLOWGUN_PRICE,
+        world -> readWorldIntServer(world, "DrugmakerBlowgunPrice", 175),
+        ConfigHelper::setDrugmakerBlowgunPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_HUNTER_ABILITY_PRICE,
+        world -> readWorldIntServer(world, "HunterAbilityPrice", 125),
+        ConfigHelper::setHunterAbilityPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_JUDGE_ABILITY_PRICE,
+        world -> readWorldIntServer(world, "JudgeAbilityPrice", 300),
+        ConfigHelper::setJudgeAbilityPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_KIDNAPPER_KNOCKOUT_DRUG_PRICE,
+        world -> readWorldIntServer(world, "KidnapperKnockoutDrugPrice", 75),
+        ConfigHelper::setKidnapperKnockoutDrugPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_LICENSED_VILLAIN_REVOLVER_PRICE,
+        world -> readWorldIntServer(world, "LicensedVillainRevolverPrice", 300),
+        ConfigHelper::setLicensedVillainRevolverPrice);
+    ConfigSchema.world(
+        ConfigSettings.KINSWATHE_PHYSICIAN_PILL_PRICE,
+        world -> readWorldIntServer(world, "PhysicianPillPrice", 300),
+        ConfigHelper::setPhysicianPillPrice);
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_INITIAL_CIVILIAN_INCOME,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "InitialCivilianIncome", 0),
+        value -> ConfigHelper.setInitialCivilianIncome(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_INITIAL_NEUTRAL_INCOME,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "InitialNeutralIncome", 0),
+        value -> ConfigHelper.setInitialNeutralIncome(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_INITIAL_KILLER_INCOME,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "InitialKillerIncome", 100),
+        value -> ConfigHelper.setInitialKillerIncome(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_INCREASE_MONEY_WHEN_KILL,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "IncreaseMoneyWhenKill", 100),
+        value -> ConfigHelper.setIncreaseMoneyWhenKill(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_BELLRINGER_ABILITY_COOLDOWN,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "BellringerAbilityCooldown", 120),
+        value -> ConfigHelper.setBellringerAbilityCooldown(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_BODYMAKER_ABILITY_COOLDOWN,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "BodymakerAbilityCooldown", 90),
+        value -> ConfigHelper.setBodymakerAbilityCooldown(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_CLEANER_ABILITY_COOLDOWN,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "CleanerAbilityCooldown", 150),
+        value -> ConfigHelper.setCleanerAbilityCooldown(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_DETECTIVE_ABILITY_COOLDOWN,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "DetectiveAbilityCooldown", 90),
+        value -> ConfigHelper.setDetectiveAbilityCooldown(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_DREAMER_INITIAL_ITEM_QUANTITY,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "DreamerInitialItemQuantity", 1),
+        value -> ConfigHelper.setDreamerInitialItemQuantity(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_DRUGMAKER_PLAYER_LIMIT,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "DrugmakerPlayerLimit", 10),
+        value -> ConfigHelper.setDrugmakerPlayerLimit(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_HACKER_PLAYER_LIMIT,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "HackerPlayerLimit", 10),
+        value -> ConfigHelper.setHackerPlayerLimit(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_HACKER_HACKING_TIME,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "HackerHackingTime", 30),
+        value -> ConfigHelper.setHackerHackingTime(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_HUNTER_ABILITY_COOLDOWN,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "HunterAbilityCooldown", 5),
+        value -> ConfigHelper.setHunterAbilityCooldown(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_JUDGE_ABILITY_GLOWING,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "JudgeAbilityGlowing", 90),
+        value -> ConfigHelper.setJudgeAbilityGlowing(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_JUDGE_ABILITY_COOLDOWN,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "JudgeAbilityCooldown", 180),
+        value -> ConfigHelper.setJudgeAbilityCooldown(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_LICENSED_VILLAIN_PLAYER_LIMIT,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "LicensedVillainPlayerLimit", 10),
+        value -> ConfigHelper.setLicensedVillainPlayerLimit(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_ROBOT_ABILITY_DURATION,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "RobotAbilityDuration", 10),
+        value -> ConfigHelper.setRobotAbilityDuration(null, value));
+    ConfigSchema.global(
+        ConfigSettings.KINSWATHE_ROBOT_ABILITY_COOLDOWN,
+        () -> ConfigUtils.readInt(CONFIG_CLASS, "RobotAbilityCooldown", 90),
+        value -> ConfigHelper.setRobotAbilityCooldown(null, value));
   }
 
   // getters
@@ -536,336 +247,501 @@ public final class ConfigHelper {
   }
 
   public static int getStartingCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.StartingCooldown", 30);
+    return ConfigSettings.KINSWATHE_STARTING_COOLDOWN.get();
   }
 
   public static boolean getEnableStartSafeTime(World world) {
-    return ConfigUtils.clientBool("kinswathe.EnableStartSafeTime", false);
+    return ConfigSettings.KINSWATHE_ENABLE_START_SAFE_TIME.get();
   }
 
   public static boolean getEnableNoellesRolesModify(World world) {
-    return ConfigUtils.clientBool("kinswathe.EnableNoellesRolesModify", false);
+    return ConfigSettings.KINSWATHE_ENABLE_NOELLES_ROLES_MODIFY.get();
   }
 
   public static boolean getEnableWatheModify(World world) {
-    return ConfigUtils.clientBool("kinswathe.EnableWatheModify", false);
+    return ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY.get();
   }
 
   public static int getInitialCivilianIncome(World world) {
-    return ConfigUtils.clientInt("kinswathe.InitialCivilianIncome", 0);
+    return ConfigSettings.KINSWATHE_INITIAL_CIVILIAN_INCOME.get();
   }
 
   public static int getInitialNeutralIncome(World world) {
-    return ConfigUtils.clientInt("kinswathe.InitialNeutralIncome", 0);
+    return ConfigSettings.KINSWATHE_INITIAL_NEUTRAL_INCOME.get();
   }
 
   public static int getInitialKillerIncome(World world) {
-    return ConfigUtils.clientInt("kinswathe.InitialKillerIncome", 100);
+    return ConfigSettings.KINSWATHE_INITIAL_KILLER_INCOME.get();
   }
 
   public static int getIncreaseMoneyWhenKill(World world) {
-    return ConfigUtils.clientInt("kinswathe.IncreaseMoneyWhenKill", 100);
+    return ConfigSettings.KINSWATHE_INCREASE_MONEY_WHEN_KILL.get();
   }
 
   public static boolean getPreventKillerDropRevolver(World world) {
-    return ConfigUtils.clientBool("kinswathe.PreventKillerDropRevolver", false);
+    return ConfigSettings.KINSWATHE_PREVENT_KILLER_DROP_REVOLVER.get();
   }
 
   public static int getBellringerAbilityPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.BellringerAbilityPrice", 200);
+    return ConfigSettings.KINSWATHE_BELLRINGER_ABILITY_PRICE.get();
   }
 
   public static int getBellringerAbilityCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.BellringerAbilityCooldown", 120);
+    return ConfigSettings.KINSWATHE_BELLRINGER_ABILITY_COOLDOWN.get();
   }
 
   public static int getBodymakerAbilityCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.BodymakerAbilityCooldown", 90);
+    return ConfigSettings.KINSWATHE_BODYMAKER_ABILITY_COOLDOWN.get();
   }
 
   public static boolean getBodymakerAbilityFakeRole(World world) {
-    return ConfigUtils.clientBool("kinswathe.BodymakerAbilityFakeRole", true);
+    return ConfigSettings.KINSWATHE_BODYMAKER_ABILITY_FAKE_ROLE.get();
   }
 
   public static int getCleanerAbilityPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.CleanerAbilityPrice", 200);
+    return ConfigSettings.KINSWATHE_CLEANER_ABILITY_PRICE.get();
   }
 
   public static int getCleanerAbilityCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.CleanerAbilityCooldown", 150);
+    return ConfigSettings.KINSWATHE_CLEANER_ABILITY_COOLDOWN.get();
   }
 
   public static int getCookPanPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.CookPanPrice", 250);
+    return ConfigSettings.KINSWATHE_COOK_PAN_PRICE.get();
   }
 
   public static int getDetectiveAbilityPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.DetectiveAbilityPrice", 200);
+    return ConfigSettings.KINSWATHE_DETECTIVE_ABILITY_PRICE.get();
   }
 
   public static int getDetectiveAbilityCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.DetectiveAbilityCooldown", 90);
+    return ConfigSettings.KINSWATHE_DETECTIVE_ABILITY_COOLDOWN.get();
   }
 
   public static int getDreamerInitialItemQuantity(World world) {
-    return ConfigUtils.clientInt("kinswathe.DreamerInitialItemQuantity", 1);
+    return ConfigSettings.KINSWATHE_DREAMER_INITIAL_ITEM_QUANTITY.get();
   }
 
   public static int getDrugmakerPlayerLimit(World world) {
-    return ConfigUtils.clientInt("kinswathe.DrugmakerPlayerLimit", 10);
+    return ConfigSettings.KINSWATHE_DRUGMAKER_PLAYER_LIMIT.get();
   }
 
   public static int getDrugmakerGetCoins(World world) {
-    return ConfigUtils.clientInt("kinswathe.DrugmakerGetCoins", 50);
+    return ConfigSettings.KINSWATHE_DRUGMAKER_GET_COINS.get();
   }
 
   public static int getDrugmakerPoisonInjectorPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.DrugmakerPoisonInjectorPrice", 125);
+    return ConfigSettings.KINSWATHE_DRUGMAKER_POISON_INJECTOR_PRICE.get();
   }
 
   public static int getDrugmakerBlowgunPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.DrugmakerBlowgunPrice", 175);
+    return ConfigSettings.KINSWATHE_DRUGMAKER_BLOWGUN_PRICE.get();
   }
 
   public static int getHackerPlayerLimit(World world) {
-    return ConfigUtils.clientInt("kinswathe.HackerPlayerLimit", 10);
+    return ConfigSettings.KINSWATHE_HACKER_PLAYER_LIMIT.get();
   }
 
   public static boolean getHackerGenerateWithMimic(World world) {
-    return ConfigUtils.clientBool("kinswathe.HackerGenerateWithMimic", false);
+    return ConfigSettings.KINSWATHE_HACKER_GENERATE_WITH_MIMIC.get();
   }
 
   public static int getHackerHackingTime(World world) {
-    return ConfigUtils.clientInt("kinswathe.HackerHackingTime", 30);
+    return ConfigSettings.KINSWATHE_HACKER_HACKING_TIME.get();
   }
 
   public static boolean getHackerHasShop(World world) {
-    return ConfigUtils.clientBool("kinswathe.HackerHasShop", true);
+    return ConfigSettings.KINSWATHE_HACKER_HAS_SHOP.get();
   }
 
   public static int getHunterAbilityPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.HunterAbilityPrice", 125);
+    return ConfigSettings.KINSWATHE_HUNTER_ABILITY_PRICE.get();
   }
 
   public static int getHunterAbilityCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.HunterAbilityCooldown", 5);
+    return ConfigSettings.KINSWATHE_HUNTER_ABILITY_COOLDOWN.get();
   }
 
   public static int getJudgeAbilityPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.JudgeAbilityPrice", 300);
+    return ConfigSettings.KINSWATHE_JUDGE_ABILITY_PRICE.get();
   }
 
   public static int getJudgeAbilityGlowing(World world) {
-    return ConfigUtils.clientInt("kinswathe.JudgeAbilityGlowing", 90);
+    return ConfigSettings.KINSWATHE_JUDGE_ABILITY_GLOWING.get();
   }
 
   public static int getJudgeAbilityCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.JudgeAbilityCooldown", 180);
+    return ConfigSettings.KINSWATHE_JUDGE_ABILITY_COOLDOWN.get();
   }
 
   public static int getKidnapperKnockoutDrugPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.KidnapperKnockoutDrugPrice", 75);
+    return ConfigSettings.KINSWATHE_KIDNAPPER_KNOCKOUT_DRUG_PRICE.get();
   }
 
   public static int getLicensedVillainPlayerLimit(World world) {
-    return ConfigUtils.clientInt("kinswathe.LicensedVillainPlayerLimit", 10);
+    return ConfigSettings.KINSWATHE_LICENSED_VILLAIN_PLAYER_LIMIT.get();
   }
 
   public static int getLicensedVillainRevolverPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.LicensedVillainRevolverPrice", 300);
+    return ConfigSettings.KINSWATHE_LICENSED_VILLAIN_REVOLVER_PRICE.get();
   }
 
   public static int getPhysicianPillPrice(World world) {
-    return ConfigUtils.clientInt("kinswathe.PhysicianPillPrice", 300);
+    return ConfigSettings.KINSWATHE_PHYSICIAN_PILL_PRICE.get();
   }
 
   public static boolean getDisablePhysicianDeathReason() {
-    return ConfigUtils.clientBool("kinswathe.DisablePhysicianDeathReason", false);
+    return ConfigSettings.KINSWATHE_DISABLE_PHYSICIAN_DEATH_REASON.get();
   }
 
-  public static void setDisablePhysicianDeathReason(boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.DisablePhysicianDeathReason", value, null);
+  public static void setDisablePhysicianDeathReason(boolean value) {
+    if (!isLoaded()) return;
+    WatheExtendedServerConfig.set("disablePhysicianDeathReason", value);
   }
 
   public static int getRobotAbilityDuration(World world) {
-    return ConfigUtils.clientInt("kinswathe.RobotAbilityDuration", 10);
+    return ConfigSettings.KINSWATHE_ROBOT_ABILITY_DURATION.get();
   }
 
   public static int getRobotAbilityCooldown(World world) {
-    return ConfigUtils.clientInt("kinswathe.RobotAbilityCooldown", 90);
+    return ConfigSettings.KINSWATHE_ROBOT_ABILITY_COOLDOWN.get();
   }
 
   public static boolean getConductorInstinctModify(World world) {
-    return ConfigUtils.clientBool("kinswathe.ConductorInstinctModify", false);
+    return ConfigSettings.KINSWATHE_CONDUCTOR_INSTINCT_MODIFY.get();
   }
 
   // setters
 
   public static boolean getCoronerInstinctModify(World world) {
-    return ConfigUtils.clientBool("kinswathe.CoronerInstinctModify", false);
+    return ConfigSettings.KINSWATHE_CORONER_INSTINCT_MODIFY.get();
   }
 
-  public static void setStartingCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.StartingCooldown", value, world);
+  public static void setStartingCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "StartingCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setEnableJumpNotInGame(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.EnableJumpNotInGame", value, world);
+  public static void setEnableJumpNotInGame(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldBoolServer(world, "EnableJumpNotInGame", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setEnableStartSafeTime(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.EnableStartSafeTime", value, world);
+  public static void setEnableStartSafeTime(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldBoolServer(world, "EnableStartSafeTime", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setEnableNoellesRolesModify(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.EnableNoellesRolesModify", value, world);
+  public static void setEnableNoellesRolesModify(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldBoolServer(world, "EnableNoellesRolesModify", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setEnableWatheModify(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.EnableWatheModify", value, world);
+  public static void setEnableWatheModify(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeBool(CONFIG_CLASS, "EnableWatheModify", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setInitialCivilianIncome(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.InitialCivilianIncome", value, world);
+  public static void setInitialCivilianIncome(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "InitialCivilianIncome", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setInitialNeutralIncome(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.InitialNeutralIncome", value, world);
+  public static void setInitialNeutralIncome(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "InitialNeutralIncome", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setInitialKillerIncome(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.InitialKillerIncome", value, world);
+  public static void setInitialKillerIncome(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "InitialKillerIncome", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setIncreaseMoneyWhenKill(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.IncreaseMoneyWhenKill", value, world);
+  public static void setIncreaseMoneyWhenKill(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "IncreaseMoneyWhenKill", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setPreventKillerDropRevolver(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.PreventKillerDropRevolver", value, world);
+  public static void setPreventKillerDropRevolver(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeBool(CONFIG_CLASS, "PreventKillerDropRevolver", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setBellringerAbilityPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.BellringerAbilityPrice", value, world);
+  public static void setBellringerAbilityPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "BellringerAbilityPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setBellringerAbilityCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.BellringerAbilityCooldown", value, world);
+  public static void setBellringerAbilityCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "BellringerAbilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setBodymakerAbilityCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.BodymakerAbilityCooldown", value, world);
+  public static void setBodymakerAbilityCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "BodymakerAbilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setBodymakerAbilityFakeRole(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.BodymakerAbilityFakeRole", value, world);
+  public static void setBodymakerAbilityFakeRole(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldBoolServer(world, "BodymakerAbilityFakeRole", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setCleanerAbilityPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.CleanerAbilityPrice", value, world);
+  public static void setCleanerAbilityPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "CleanerAbilityPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setCleanerAbilityCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.CleanerAbilityCooldown", value, world);
+  public static void setCleanerAbilityCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "CleanerAbilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setCookPanPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.CookPanPrice", value, world);
+  public static void setCookPanPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "CookPanPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setDetectiveAbilityPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.DetectiveAbilityPrice", value, world);
+  public static void setDetectiveAbilityPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "DetectiveAbilityPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setDetectiveAbilityCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.DetectiveAbilityCooldown", value, world);
+  public static void setDetectiveAbilityCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "DetectiveAbilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setDreamerInitialItemQuantity(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.DreamerInitialItemQuantity", value, world);
+  public static void setDreamerInitialItemQuantity(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "DreamerInitialItemQuantity", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setDrugmakerPlayerLimit(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.DrugmakerPlayerLimit", value, world);
+  public static void setDrugmakerPlayerLimit(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "DrugmakerPlayerLimit", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setDrugmakerGetCoins(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.DrugmakerGetCoins", value, world);
+  public static void setDrugmakerGetCoins(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "DrugmakerGetCoins", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setDrugmakerPoisonInjectorPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.DrugmakerPoisonInjectorPrice", value, world);
+  public static void setDrugmakerPoisonInjectorPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "DrugmakerPoisonInjectorPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setDrugmakerBlowgunPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.DrugmakerBlowgunPrice", value, world);
+  public static void setDrugmakerBlowgunPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "DrugmakerBlowgunPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setHackerPlayerLimit(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.HackerPlayerLimit", value, world);
+  public static void setHackerPlayerLimit(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "HackerPlayerLimit", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setHackerGenerateWithMimic(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.HackerGenerateWithMimic", value, world);
+  public static void setHackerGenerateWithMimic(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeBool(CONFIG_CLASS, "HackerGenerateWithMimic", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setHackerHackingTime(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.HackerHackingTime", value, world);
+  public static void setHackerHackingTime(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "HackerHackingTime", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setHackerHasShop(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.HackerHasShop", value, world);
+  public static void setHackerHasShop(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeBool(CONFIG_CLASS, "HackerHasShop", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setHunterAbilityPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.HunterAbilityPrice", value, world);
+  public static void setHunterAbilityPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "HunterAbilityPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setHunterAbilityCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.HunterAbilityCooldown", value, world);
+  public static void setHunterAbilityCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "HunterAbilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setJudgeAbilityPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.JudgeAbilityPrice", value, world);
+  public static void setJudgeAbilityPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "JudgeAbilityPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setJudgeAbilityGlowing(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.JudgeAbilityGlowing", value, world);
+  public static void setJudgeAbilityGlowing(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "JudgeAbilityGlowing", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setJudgeAbilityCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.JudgeAbilityCooldown", value, world);
+  public static void setJudgeAbilityCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "JudgeAbilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setKidnapperKnockoutDrugPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.KidnapperKnockoutDrugPrice", value, world);
+  public static void setKidnapperKnockoutDrugPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "KidnapperKnockoutDrugPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setLicensedVillainPlayerLimit(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.LicensedVillainPlayerLimit", value, world);
+  public static void setLicensedVillainPlayerLimit(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "LicensedVillainPlayerLimit", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setLicensedVillainRevolverPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.LicensedVillainRevolverPrice", value, world);
+  public static void setLicensedVillainRevolverPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "LicensedVillainRevolverPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setPhysicianPillPrice(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.PhysicianPillPrice", value, world);
+  public static void setPhysicianPillPrice(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldIntServer(world, "PhysicianPillPrice", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setRobotAbilityDuration(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.RobotAbilityDuration", value, world);
+  public static void setRobotAbilityDuration(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "RobotAbilityDuration", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setRobotAbilityCooldown(World world, int value) throws Exception {
-    ConfigUtils.apply("kinswathe.RobotAbilityCooldown", value, world);
+  public static void setRobotAbilityCooldown(World world, int value) {
+    if (!isLoaded()) return;
+    try {
+      ConfigUtils.writeInt(CONFIG_CLASS, "RobotAbilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setConductorInstinctModify(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.ConductorInstinctModify", value, world);
+  public static void setConductorInstinctModify(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldBoolServer(world, "ConductorInstinctModify", value);
+    } catch (Throwable ignored) {
+    }
   }
 
-  public static void setCoronerInstinctModify(World world, boolean value) throws Exception {
-    ConfigUtils.apply("kinswathe.CoronerInstinctModify", value, world);
+  public static void setCoronerInstinctModify(World world, boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeWorldBoolServer(world, "CoronerInstinctModify", value);
+    } catch (Throwable ignored) {
+    }
   }
 }

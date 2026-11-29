@@ -2,7 +2,7 @@ package cat.rezelyn.watheextended.client.mixin.game.roles.phantom;
 
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityRoles;
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityTip;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.RoleNameRenderer;
@@ -35,7 +35,7 @@ public class PhantomHudMixin {
       var effect = player.getStatusEffect(StatusEffects.INVISIBILITY);
       if (effect == null) return;
 
-      boolean canCancel = ClientConfig.getBool("watheextended.phantom.canCancelAbility", true);
+      boolean canCancel = ConfigSettings.PHANTOM_CAN_CANCEL_ABILITY.get();
 
       AbilityTip.drawDuration(
           context, renderer, effect.getDuration(), canCancel, "key.noellesroles.ability");

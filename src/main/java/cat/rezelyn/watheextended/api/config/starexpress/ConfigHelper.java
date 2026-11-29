@@ -1,8 +1,10 @@
 package cat.rezelyn.watheextended.api.config.starexpress;
 
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
+import cat.rezelyn.watheextended.game.ItemCooldowns;
 import cat.rezelyn.watheextended.game.utils.ConfigUtils;
-import cat.rezelyn.watheextended.network.ServerConfig;
-import cat.rezelyn.watheextended.network.ServerConfig.Entry;
+import cat.rezelyn.watheextended.network.ConfigSchema;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.api.Role;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -92,285 +94,172 @@ public final class ConfigHelper {
     if (!isLoaded()) return;
 
     // Starstruck
-    ServerConfig.register(
-        Entry.globalBool(
-            "starexpress.taskReducesCooldown",
-            true,
-            () -> readBoolServer("starstruckConfig", "taskReducesCooldown", true),
-            value -> {
-              try {
-                writeBoolServer("starstruckConfig", "taskReducesCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.taskCooldownReduction",
-            5,
-            () -> readIntServer("starstruckConfig", "taskCooldownReduction", 5),
-            value -> {
-              try {
-                writeIntServer("starstruckConfig", "taskCooldownReduction", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.abilityCooldown",
-            90,
-            () -> readIntServer("starstruckConfig", "abilityCooldown", 90),
-            value -> {
-              try {
-                writeIntServer("starstruckConfig", "abilityCooldown", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.abilityDuration",
-            15,
-            () -> readIntServer("starstruckConfig", "abilityDuration", 15),
-            value -> {
-              try {
-                writeIntServer("starstruckConfig", "abilityDuration", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalBool(
-            "starexpress.abilityAffectsMovementSpeed",
-            true,
-            () -> readBoolServer("starstruckConfig", "abilityAffectsMovementSpeed", true),
-            value -> {
-              try {
-                writeBoolServer("starstruckConfig", "abilityAffectsMovementSpeed", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.global(
-            "starexpress.abilityWalkSpeed",
-            0.12f,
-            () -> readFloatServer("starstruckConfig", "abilityWalkSpeed", 0.12f),
-            value -> {
-              try {
-                writeFloatServer("starstruckConfig", "abilityWalkSpeed", value);
-              } catch (Throwable ignored) {
-              }
-            },
-            Object::toString,
-            s -> {
-              try {
-                return Float.parseFloat(s);
-              } catch (NumberFormatException e) {
-                return 0.12f;
-              }
-            }));
-    ServerConfig.register(
-        Entry.global(
-            "starexpress.abilitySprintSpeed",
-            0.15f,
-            () -> readFloatServer("starstruckConfig", "abilitySprintSpeed", 0.15f),
-            value -> {
-              try {
-                writeFloatServer("starstruckConfig", "abilitySprintSpeed", value);
-              } catch (Throwable ignored) {
-              }
-            },
-            Object::toString,
-            s -> {
-              try {
-                return Float.parseFloat(s);
-              } catch (NumberFormatException e) {
-                return 0.15f;
-              }
-            }));
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_TASK_REDUCES_COOLDOWN,
+        () -> readBoolServer("starstruckConfig", "taskReducesCooldown", true),
+        ConfigHelper::setStarstruckTaskReducesCooldown);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_TASK_COOLDOWN_REDUCTION,
+        () -> readIntServer("starstruckConfig", "taskCooldownReduction", 5),
+        ConfigHelper::setStarstruckTaskCooldownReduction);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_ABILITY_COOLDOWN,
+        () -> readIntServer("starstruckConfig", "abilityCooldown", 90),
+        ConfigHelper::setStarstruckAbilityCooldown);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_ABILITY_DURATION,
+        () -> readIntServer("starstruckConfig", "abilityDuration", 15),
+        ConfigHelper::setStarstruckAbilityDuration);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_ABILITY_AFFECTS_MOVEMENT_SPEED,
+        () -> readBoolServer("starstruckConfig", "abilityAffectsMovementSpeed", true),
+        ConfigHelper::setStarstruckAbilityAffectsMovementSpeed);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_ABILITY_WALK_SPEED,
+        () -> readFloatServer("starstruckConfig", "abilityWalkSpeed", 0.12f),
+        ConfigHelper::setStarstruckAbilityWalkSpeed);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_ABILITY_SPRINT_SPEED,
+        () -> readFloatServer("starstruckConfig", "abilitySprintSpeed", 0.15f),
+        ConfigHelper::setStarstruckAbilitySprintSpeed);
 
     // Muzzler
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.suffocationTime",
-            60,
-            () -> readIntServer("muzzlerConfig", "suffocationTime", 60),
-            value -> {
-              try {
-                writeIntServer("muzzlerConfig", "suffocationTime", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.tapeTearCheckCount",
-            5,
-            () -> readIntServer("muzzlerConfig", "tapeTearCheckCount", 5),
-            value -> {
-              try {
-                writeIntServer("muzzlerConfig", "tapeTearCheckCount", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.global(
-            "starexpress.tapeTearMoodChange",
-            0.1f,
-            () -> readFloatServer("muzzlerConfig", "tapeTearMoodChange", 0.1f),
-            value -> {
-              try {
-                writeFloatServer("muzzlerConfig", "tapeTearMoodChange", value);
-              } catch (Throwable ignored) {
-              }
-            },
-            Object::toString,
-            s -> {
-              try {
-                return Float.parseFloat(s);
-              } catch (NumberFormatException e) {
-                return 0.1f;
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalBool(
-            "starexpress.killIfCheckedAtZero",
-            true,
-            () -> readBoolServer("muzzlerConfig", "killIfCheckedAtZero", true),
-            value -> {
-              try {
-                writeBoolServer("muzzlerConfig", "killIfCheckedAtZero", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.displaySilencedTipDelay",
-            120,
-            () -> readIntServer("muzzlerConfig", "displaySilencedTipDelay", 120),
-            value -> {
-              try {
-                writeIntServer("muzzlerConfig", "displaySilencedTipDelay", value);
-              } catch (Throwable ignored) {
-              }
-            }));
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_SUFFOCATION_TIME,
+        () -> readIntServer("muzzlerConfig", "suffocationTime", 60),
+        ConfigHelper::setMuzzlerSuffocationTime);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_TAPE_TEAR_CHECK_COUNT,
+        () -> readIntServer("muzzlerConfig", "tapeTearCheckCount", 5),
+        ConfigHelper::setMuzzlerTapeTearCheckCount);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_TAPE_TEAR_MOOD_CHANGE,
+        () -> readFloatServer("muzzlerConfig", "tapeTearMoodChange", 0.1f),
+        ConfigHelper::setMuzzlerTapeTearMoodChange);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_KILL_IF_CHECKED_AT_ZERO,
+        () -> readBoolServer("muzzlerConfig", "killIfCheckedAtZero", true),
+        ConfigHelper::setMuzzlerKillIfCheckedAtZero);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_DISPLAY_SILENCED_TIP_DELAY,
+        () -> readIntServer("muzzlerConfig", "displaySilencedTipDelay", 120),
+        ConfigHelper::setMuzzlerDisplaySilencedTipDelay);
 
     // Allergic
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.nothingChance",
-            3,
-            () -> readIntServer("allergicConfig", "nothingChance", 3),
-            value -> {
-              try {
-                writeIntServer("allergicConfig", "nothingChance", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.instinctChance",
-            1,
-            () -> readIntServer("allergicConfig", "instinctChance", 1),
-            value -> {
-              try {
-                writeIntServer("allergicConfig", "instinctChance", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.armorChance",
-            1,
-            () -> readIntServer("allergicConfig", "armorChance", 1),
-            value -> {
-              try {
-                writeIntServer("allergicConfig", "armorChance", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.poisonChance",
-            1,
-            () -> readIntServer("allergicConfig", "poisonChance", 1),
-            value -> {
-              try {
-                writeIntServer("allergicConfig", "poisonChance", value);
-              } catch (Throwable ignored) {
-              }
-            }));
-    ServerConfig.register(
-        Entry.globalInt(
-            "starexpress.instinctDuration",
-            3,
-            () -> readIntServer("allergicConfig", "instinctDuration", 3),
-            value -> {
-              try {
-                writeIntServer("allergicConfig", "instinctDuration", value);
-              } catch (Throwable ignored) {
-              }
-            }));
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_NOTHING_CHANCE,
+        () -> readIntServer("allergicConfig", "nothingChance", 3),
+        ConfigHelper::setAllergicNothingChance);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_INSTINCT_CHANCE,
+        () -> readIntServer("allergicConfig", "instinctChance", 1),
+        ConfigHelper::setAllergicInstinctChance);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_ARMOR_CHANCE,
+        () -> readIntServer("allergicConfig", "armorChance", 1),
+        ConfigHelper::setAllergicArmorChance);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_POISON_CHANCE,
+        () -> readIntServer("allergicConfig", "poisonChance", 1),
+        ConfigHelper::setAllergicPoisonChance);
+    ConfigSchema.global(
+        ConfigSettings.STAREXPRESS_INSTINCT_DURATION,
+        () -> readIntServer("allergicConfig", "instinctDuration", 3),
+        ConfigHelper::setAllergicInstinctDuration);
   }
 
   public static boolean getStarstruckTaskReducesCooldown() {
-    return ConfigUtils.clientBool("starexpress.taskReducesCooldown", true);
+    return ConfigSettings.STAREXPRESS_TASK_REDUCES_COOLDOWN.get();
   }
 
-  public static void setStarstruckTaskReducesCooldown(boolean value) throws Exception {
-    ConfigUtils.apply("starexpress.taskReducesCooldown", value, null);
+  public static void setStarstruckTaskReducesCooldown(boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeBoolServer("starstruckConfig", "taskReducesCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getStarstruckTaskCooldownReduction() {
-    return ConfigUtils.clientInt("starexpress.taskCooldownReduction", 5);
+    return ConfigSettings.STAREXPRESS_TASK_COOLDOWN_REDUCTION.get();
   }
 
-  public static void setStarstruckTaskCooldownReduction(int value) throws Exception {
-    ConfigUtils.apply("starexpress.taskCooldownReduction", value, null);
+  public static void setStarstruckTaskCooldownReduction(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("starstruckConfig", "taskCooldownReduction", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getStarstruckAbilityCooldown() {
-    return ConfigUtils.clientInt("starexpress.abilityCooldown", 90);
+    return ConfigSettings.STAREXPRESS_ABILITY_COOLDOWN.get();
   }
 
-  public static void setStarstruckAbilityCooldown(int value) throws Exception {
-    ConfigUtils.apply("starexpress.abilityCooldown", value, null);
+  public static void setStarstruckAbilityCooldown(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("starstruckConfig", "abilityCooldown", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getStarstruckAbilityDuration() {
-    return ConfigUtils.clientInt("starexpress.abilityDuration", 15);
+    return ConfigSettings.STAREXPRESS_ABILITY_DURATION.get();
   }
 
-  public static void setStarstruckAbilityDuration(int value) throws Exception {
-    ConfigUtils.apply("starexpress.abilityDuration", value, null);
+  public static void setStarstruckAbilityDuration(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("starstruckConfig", "abilityDuration", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static boolean getStarstruckAbilityAffectsMovementSpeed() {
-    return ConfigUtils.clientBool("starexpress.abilityAffectsMovementSpeed", true);
+    return ConfigSettings.STAREXPRESS_ABILITY_AFFECTS_MOVEMENT_SPEED.get();
   }
 
-  public static void setStarstruckAbilityAffectsMovementSpeed(boolean value) throws Exception {
-    ConfigUtils.apply("starexpress.abilityAffectsMovementSpeed", value, null);
+  public static void setStarstruckAbilityAffectsMovementSpeed(boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeBoolServer("starstruckConfig", "abilityAffectsMovementSpeed", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static float getStarstruckAbilityWalkSpeed() {
-    return ConfigUtils.clientFloat("starexpress.abilityWalkSpeed", 0.12f);
+    return ConfigSettings.STAREXPRESS_ABILITY_WALK_SPEED.get();
   }
 
-  public static void setStarstruckAbilityWalkSpeed(float value) throws Exception {
-    ConfigUtils.apply("starexpress.abilityWalkSpeed", value, null);
+  public static void setStarstruckAbilityWalkSpeed(float value) {
+    if (!isLoaded()) return;
+    try {
+      writeFloatServer("starstruckConfig", "abilityWalkSpeed", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static float getStarstruckAbilitySprintSpeed() {
-    return ConfigUtils.clientFloat("starexpress.abilitySprintSpeed", 0.15f);
+    return ConfigSettings.STAREXPRESS_ABILITY_SPRINT_SPEED.get();
   }
 
-  public static void setStarstruckAbilitySprintSpeed(float value) throws Exception {
-    ConfigUtils.apply("starexpress.abilitySprintSpeed", value, null);
+  public static void setStarstruckAbilitySprintSpeed(float value) {
+    if (!isLoaded()) return;
+    try {
+      writeFloatServer("starstruckConfig", "abilitySprintSpeed", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getMuzzlerTapeCooldown() {
-    return ConfigUtils.clientInt("starexpress.tapeCooldown", 20);
+    return ConfigSettings.STAREXPRESS_TAPE_COOLDOWN.get();
   }
 
-  public static void setMuzzlerTapeCooldown(int value) throws Exception {
-    ConfigUtils.apply("starexpress.tapeCooldown", value, null);
+  public static void setMuzzlerTapeCooldown(int value) {
+    if (!isLoaded()) return;
+    WatheExtendedServerConfig.set("tapeCooldown", value);
+    ItemCooldowns.applyAll();
   }
 
   public static void applyMuzzlerTapeCooldown(int value) {
@@ -381,82 +270,122 @@ public final class ConfigHelper {
   }
 
   public static int getMuzzlerSuffocationTime() {
-    return ConfigUtils.clientInt("starexpress.suffocationTime", 60);
+    return ConfigSettings.STAREXPRESS_SUFFOCATION_TIME.get();
   }
 
-  public static void setMuzzlerSuffocationTime(int value) throws Exception {
-    ConfigUtils.apply("starexpress.suffocationTime", value, null);
+  public static void setMuzzlerSuffocationTime(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("muzzlerConfig", "suffocationTime", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getMuzzlerTapeTearCheckCount() {
-    return ConfigUtils.clientInt("starexpress.tapeTearCheckCount", 5);
+    return ConfigSettings.STAREXPRESS_TAPE_TEAR_CHECK_COUNT.get();
   }
 
-  public static void setMuzzlerTapeTearCheckCount(int value) throws Exception {
-    ConfigUtils.apply("starexpress.tapeTearCheckCount", value, null);
+  public static void setMuzzlerTapeTearCheckCount(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("muzzlerConfig", "tapeTearCheckCount", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static float getMuzzlerTapeTearMoodChange() {
-    return ConfigUtils.clientFloat("starexpress.tapeTearMoodChange", 0.1f);
+    return ConfigSettings.STAREXPRESS_TAPE_TEAR_MOOD_CHANGE.get();
   }
 
-  public static void setMuzzlerTapeTearMoodChange(float value) throws Exception {
-    ConfigUtils.apply("starexpress.tapeTearMoodChange", value, null);
+  public static void setMuzzlerTapeTearMoodChange(float value) {
+    if (!isLoaded()) return;
+    try {
+      writeFloatServer("muzzlerConfig", "tapeTearMoodChange", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static boolean getMuzzlerKillIfCheckedAtZero() {
-    return ConfigUtils.clientBool("starexpress.killIfCheckedAtZero", true);
+    return ConfigSettings.STAREXPRESS_KILL_IF_CHECKED_AT_ZERO.get();
   }
 
-  public static void setMuzzlerKillIfCheckedAtZero(boolean value) throws Exception {
-    ConfigUtils.apply("starexpress.killIfCheckedAtZero", value, null);
+  public static void setMuzzlerKillIfCheckedAtZero(boolean value) {
+    if (!isLoaded()) return;
+    try {
+      writeBoolServer("muzzlerConfig", "killIfCheckedAtZero", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getMuzzlerDisplaySilencedTipDelay() {
-    return ConfigUtils.clientInt("starexpress.displaySilencedTipDelay", 120);
+    return ConfigSettings.STAREXPRESS_DISPLAY_SILENCED_TIP_DELAY.get();
   }
 
-  public static void setMuzzlerDisplaySilencedTipDelay(int value) throws Exception {
-    ConfigUtils.apply("starexpress.displaySilencedTipDelay", value, null);
+  public static void setMuzzlerDisplaySilencedTipDelay(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("muzzlerConfig", "displaySilencedTipDelay", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getAllergicNothingChance() {
-    return ConfigUtils.clientInt("starexpress.nothingChance", 3);
+    return ConfigSettings.STAREXPRESS_NOTHING_CHANCE.get();
   }
 
-  public static void setAllergicNothingChance(int value) throws Exception {
-    ConfigUtils.apply("starexpress.nothingChance", value, null);
+  public static void setAllergicNothingChance(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("allergicConfig", "nothingChance", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getAllergicInstinctChance() {
-    return ConfigUtils.clientInt("starexpress.instinctChance", 1);
+    return ConfigSettings.STAREXPRESS_INSTINCT_CHANCE.get();
   }
 
-  public static void setAllergicInstinctChance(int value) throws Exception {
-    ConfigUtils.apply("starexpress.instinctChance", value, null);
+  public static void setAllergicInstinctChance(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("allergicConfig", "instinctChance", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getAllergicArmorChance() {
-    return ConfigUtils.clientInt("starexpress.armorChance", 1);
+    return ConfigSettings.STAREXPRESS_ARMOR_CHANCE.get();
   }
 
-  public static void setAllergicArmorChance(int value) throws Exception {
-    ConfigUtils.apply("starexpress.armorChance", value, null);
+  public static void setAllergicArmorChance(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("allergicConfig", "armorChance", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getAllergicPoisonChance() {
-    return ConfigUtils.clientInt("starexpress.poisonChance", 1);
+    return ConfigSettings.STAREXPRESS_POISON_CHANCE.get();
   }
 
-  public static void setAllergicPoisonChance(int value) throws Exception {
-    ConfigUtils.apply("starexpress.poisonChance", value, null);
+  public static void setAllergicPoisonChance(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("allergicConfig", "poisonChance", value);
+    } catch (Throwable ignored) {
+    }
   }
 
   public static int getAllergicInstinctDuration() {
-    return ConfigUtils.clientInt("starexpress.instinctDuration", 3);
+    return ConfigSettings.STAREXPRESS_INSTINCT_DURATION.get();
   }
 
-  public static void setAllergicInstinctDuration(int value) throws Exception {
-    ConfigUtils.apply("starexpress.instinctDuration", value, null);
+  public static void setAllergicInstinctDuration(int value) {
+    if (!isLoaded()) return;
+    try {
+      writeIntServer("allergicConfig", "instinctDuration", value);
+    } catch (Throwable ignored) {
+    }
   }
 }

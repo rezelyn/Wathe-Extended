@@ -2,7 +2,7 @@ package cat.rezelyn.watheextended.client.render.hud.ability;
 
 import cat.rezelyn.watheextended.api.AssignedRole;
 import cat.rezelyn.watheextended.game.mood.DepressedMoodState;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -17,10 +17,6 @@ import pro.fazeclan.river.stupid_express.role.thief.packet.ThiefTakeItemC2SPacke
 
 /** Client-side role and targeting checks shared by ability input and HUD rendering */
 public final class AbilityConditions {
-  private static final String MOOD_DISABLE_ENABLED =
-      "watheextended.mood.depressedAbilityDisableEnabled";
-  private static final String MOOD_DISABLE_SECONDS =
-      "watheextended.mood.depressedAbilityDisableTime";
 
   private AbilityConditions() {}
 
@@ -42,9 +38,9 @@ public final class AbilityConditions {
   }
 
   public static boolean isDisabledByMood(PlayerEntity player, Role role) {
-    if (role.getMoodType() != Role.MoodType.REAL || !ClientConfig.getBool(MOOD_DISABLE_ENABLED, false)
+    if (role.getMoodType() != Role.MoodType.REAL || !ConfigSettings.MOOD_DEPRESSED_ABILITY_DISABLE_ENABLED.get()
         || !DepressedMoodState.isDepressed(player)) return false;
-    int delaySeconds = Math.max(0, ClientConfig.getInt(MOOD_DISABLE_SECONDS, 0));
+    int delaySeconds = Math.max(0, ConfigSettings.MOOD_DEPRESSED_ABILITY_DISABLE_TIME.get(0));
     return DepressedMoodState.ticks(player) >= delaySeconds * 20;
   }
 
@@ -53,7 +49,7 @@ public final class AbilityConditions {
 
     return safely(() -> {
       MinecraftClient client = MinecraftClient.getInstance();
-      int limit = ClientConfig.getInt("watheextended.cleaner.playerLimit", 0);
+      int limit = ConfigSettings.CLEANER_PLAYER_LIMIT.get(0);
       if (limit <= 0 || client.world == null) return false;
       if (!AssignedRole.hasRole(client.player, AbilityRoles.CLEANER)) return false;
 

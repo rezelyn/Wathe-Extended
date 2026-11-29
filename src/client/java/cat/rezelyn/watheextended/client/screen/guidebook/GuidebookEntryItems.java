@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.client.screen.guidebook;
 
 import cat.rezelyn.watheextended.client.screen.ScreenUtils;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.util.ShopEntry;
 import java.util.*;
 import java.util.function.Supplier;
@@ -41,7 +41,7 @@ public final class GuidebookEntryItems {
             List.of(
                 shop(
                     "noellesroles:defense_vial",
-                    ClientConfig.getInt("noellesroles.defenseVialPrice", 200))));
+                    ConfigSettings.NOELLESROLES_DEFENSE_VIAL_PRICE.get())));
     register(
         "noellesroles:noisemaker",
         () -> List.of(shop("wathe:firecracker", 75)));
@@ -51,7 +51,7 @@ public final class GuidebookEntryItems {
             List.of(
                 shop(
                     "noellesroles:role_mine",
-                    ClientConfig.getInt("noellesroles.roleMinePrice", 100))));
+                    ConfigSettings.NOELLESROLES_ROLE_MINE_PRICE.get())));
     register(
         "noellesroles:mimic",
         () -> framingRoleItems(starting("noellesroles:fake_knife")));
@@ -68,13 +68,13 @@ public final class GuidebookEntryItems {
                 starting("kinswathe:phone"),
                 shop(
                     "kinswathe:icon_weapon_cooldown_refresh",
-                    ClientConfig.getInt("watheextended.refreshWeaponCooldown.price", 300)),
+                    ConfigSettings.REFRESH_WEAPON_COOLDOWN_PRICE.get()),
                 shop(
                     "kinswathe:icon_ability_cooldown_refresh",
-                    ClientConfig.getInt("watheextended.refreshAbilityCooldown.price", 400)),
+                    ConfigSettings.REFRESH_ABILITY_COOLDOWN_PRICE.get()),
                 shop(
                     "kinswathe:icon_potion_effect_refresh",
-                    ClientConfig.getInt("watheextended.refreshPotionEffect.price", 200))));
+                    ConfigSettings.REFRESH_POTION_EFFECT_PRICE.get())));
     register(
         "kinswathe:cleaner",
         () -> List.of(starting("kinswathe:sulfuric_acid_barrel")));
@@ -84,7 +84,7 @@ public final class GuidebookEntryItems {
             List.of(
                 shop(
                     "kinswathe:pan",
-                    ClientConfig.getInt("watheextended.pan.price", 250)),
+                    ConfigSettings.PAN_PRICE.get()),
                 shop(Items.COOKED_BEEF.getDefaultStack(), 75),
                 shop(Items.COOKED_CHICKEN.getDefaultStack(), 75),
                 shop(Items.COOKED_PORKCHOP.getDefaultStack(), 75)));
@@ -97,17 +97,17 @@ public final class GuidebookEntryItems {
             List.of(
                 shop(
                     "kinswathe:poison_injector",
-                    ClientConfig.getInt("watheextended.poisonInjector.price", 125)),
+                    ConfigSettings.POISON_INJECTOR_PRICE.get()),
                 shop(
                     "kinswathe:blowgun",
-                    ClientConfig.getInt("watheextended.blowgun.price", 175))));
+                    ConfigSettings.BLOWGUN_PRICE.get())));
     register(
         "kinswathe:hunter",
         () ->
             List.of(
                 shop(
                     "kinswathe:hunting_knife",
-                    ClientConfig.getInt("watheextended.huntingKnife.price", 100))));
+                    ConfigSettings.HUNTING_KNIFE_PRICE.get())));
     EXCLUSIONS.put("kinswathe:hunter", Set.of("knife"));
     register(
         "kinswathe:kidnapper",
@@ -115,7 +115,7 @@ public final class GuidebookEntryItems {
             List.of(
                 shop(
                     "kinswathe:knockout_drug",
-                    ClientConfig.getInt("watheextended.knockoutDrug.price", 75))));
+                    ConfigSettings.KNOCKOUT_DRUG_PRICE.get())));
     register(
         "kinswathe:licensed_villain",
         () ->
@@ -123,7 +123,7 @@ public final class GuidebookEntryItems {
                 starting("wathe:lockpick"),
                 shop(
                     "wathe:revolver",
-                    ClientConfig.getInt("watheextended.revolver.price", 300))));
+                    ConfigSettings.REVOLVER_PRICE.get())));
     register(
         "kinswathe:physician",
         () ->
@@ -131,20 +131,20 @@ public final class GuidebookEntryItems {
                 starting("kinswathe:medical_kit"),
                 shop(
                     "kinswathe:pill",
-                    ClientConfig.getInt("watheextended.pill.price", 300))));
+                    ConfigSettings.PILL_PRICE.get())));
     register(
         "kinswathe:technician",
         () ->
             List.of(
                 shop(
                     "kinswathe:wrench",
-                    ClientConfig.getInt("watheextended.wrench.price", 100)),
+                    ConfigSettings.WRENCH_PRICE.get()),
                 shop(
                     "kinswathe:capture_device",
-                    ClientConfig.getInt("watheextended.captureDevice.price", 100)),
+                    ConfigSettings.CAPTURE_DEVICE_PRICE.get()),
                 shop(
                     "kinswathe:icon_power_restoration",
-                    ClientConfig.getInt("watheextended.powerRestoration.price", 300))));
+                    ConfigSettings.POWER_RESTORATION_PRICE.get())));
     register(
         "stupid_express:arsonist",
         () ->
@@ -158,7 +158,7 @@ public final class GuidebookEntryItems {
             List.of(
                 shop(
                     "starexpress:tape",
-                    ClientConfig.getInt("starexpress.tape.price", 75))));
+                    ConfigSettings.STAREXPRESS_TAPE_PRICE.get())));
   }
 
   private GuidebookEntryItems() {}
@@ -186,38 +186,38 @@ public final class GuidebookEntryItems {
 
   private static List<RoleItem> buildGlobalKillerShop() {
     return List.of(
-        shop("wathe:knife", ClientConfig.getInt("watheextended.knife.price", 100)),
+        shop("wathe:knife", ConfigSettings.KNIFE_PRICE.get()),
         shop(
             "wathe:revolver",
-            ClientConfig.getInt("watheextended.revolver.price", 300)),
+            ConfigSettings.REVOLVER_PRICE.get()),
         shop(
             "wathe:grenade",
-            ClientConfig.getInt("watheextended.grenade.price", 350)),
+            ConfigSettings.GRENADE_PRICE.get()),
         shop(
             "wathe:psycho_mode",
-            ClientConfig.getInt("watheextended.psychoMode.price", 300)),
+            ConfigSettings.PSYCHO_MODE_PRICE.get()),
         shop(
             "wathe:poison_vial",
-            ClientConfig.getInt("watheextended.poisonVial.price", 100)),
+            ConfigSettings.POISON_VIAL_PRICE.get()),
         shop(
             "wathe:scorpion",
-            ClientConfig.getInt("watheextended.scorpion.price", 50)),
+            ConfigSettings.SCORPION_PRICE.get()),
         shop(
             "wathe:firecracker",
-            ClientConfig.getInt("watheextended.firecracker.price", 10)),
+            ConfigSettings.FIRECRACKER_PRICE.get()),
         shop(
             "wathe:lockpick",
-            ClientConfig.getInt("watheextended.lockpick.price", 50)),
+            ConfigSettings.LOCKPICK_PRICE.get()),
         shop(
             "wathe:crowbar",
-            ClientConfig.getInt("watheextended.crowbar.price", 25)),
+            ConfigSettings.CROWBAR_PRICE.get()),
         shop(
             "wathe:body_bag",
-            ClientConfig.getInt("watheextended.bodyBag.price", 200)),
+            ConfigSettings.BODY_BAG_PRICE.get()),
         shop(
             "wathe:blackout",
-            ClientConfig.getInt("watheextended.blackout.price", 200)),
-        shop("wathe:note", ClientConfig.getInt("watheextended.note.price", 10)));
+            ConfigSettings.BLACKOUT_PRICE.get()),
+        shop("wathe:note", ConfigSettings.NOTE_PRICE.get()));
   }
 
   private static void register(String id, Supplier<List<RoleItem>> supplier) {
@@ -247,7 +247,7 @@ public final class GuidebookEntryItems {
       var stack = entry.stack();
       int price =
           stack.isOf(org.agmas.noellesroles.ModItems.DELUSION_VIAL)
-              ? ClientConfig.getInt("noellesroles.delusionVialPrice", entry.price())
+              ? ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE.get(entry.price())
               : entry.price();
       items.add(shop(stack, price));
     }
@@ -258,10 +258,10 @@ public final class GuidebookEntryItems {
     return List.of(
         shop(
             "wathe:lockpick",
-            ClientConfig.getInt("watheextended.lockpick.price", 50)),
+            ConfigSettings.LOCKPICK_PRICE.get()),
         shop(
             "noellesroles:delusion_vial",
-            ClientConfig.getInt("noellesroles.delusionVialPrice", 30)));
+            ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE.get()));
   }
 
   private static List<RoleItem> safeGet(Supplier<List<RoleItem>> supplier) {

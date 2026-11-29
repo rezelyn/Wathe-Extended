@@ -10,7 +10,6 @@ import cat.rezelyn.watheextended.client.screen.GuidebookScreen;
 import cat.rezelyn.watheextended.client.utils.CopyPositionHandler;
 import cat.rezelyn.watheextended.client.utils.PronounsCache;
 import cat.rezelyn.watheextended.index.WatheExtendedItems;
-import cat.rezelyn.watheextended.network.ClientConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -66,23 +65,19 @@ public class WatheExtendedClient implements ClientModInitializer {
   }
 
   private static void registerConnectionEvents() {
-    ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> onJoin(client));
+    ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> onJoin());
     ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> onDisconnect());
   }
 
-  private static void onJoin(MinecraftClient client) {
+  private static void onJoin() {
     InstinctClient.reset();
     ProneClient.reset();
-    if (client.isIntegratedServerRunning()) {
-      ClientConfig.setRemoteServer(false);
-    }
   }
 
   private static void onDisconnect() {
     InstinctClient.reset();
     ProneClient.reset();
 
-    ClientConfig.clear();
     PronounsCache.clear();
     LastStandRenderer.stop();
   }

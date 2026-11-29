@@ -15,6 +15,7 @@ import cat.rezelyn.watheextended.api.MapVariables;
 import cat.rezelyn.watheextended.client.screen.ScreenUtils;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.game.utils.TeleportationSlot;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.client.MinecraftClient;
@@ -40,45 +41,45 @@ public final class MapCategory {
 
     /// WORLD PROTECTION
     builder.option(
-        SettingKey.of("watheextended.blockProtection", Boolean.class),
+        ConfigSettings.BLOCK_PROTECTION.key(),
         option ->
             option
                 .name(text("category.map.opt.worldprotection"))
                 .description(text("category.map.opt.worldprotection.desc"))
-                .defaultValue(false)
+                .defaultValue(ConfigSettings.BLOCK_PROTECTION.fallback())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// RTP
     builder.option(
-        SettingKey.of("watheextended.rtpEnabled", Boolean.class),
+        ConfigSettings.RTP_ENABLED.key(),
         option ->
             option
                 .name(text("category.map.opt.rtp"))
                 .description(text("category.map.opt.rtp.desc"))
-                .defaultValue(false)
+                .defaultValue(ConfigSettings.RTP_ENABLED.fallback())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// ITEM BOUNDS CHECK
     builder.option(
-        SettingKey.of("watheextended.itemBoundsCheck", Boolean.class),
+        ConfigSettings.ITEM_BOUNDS_CHECK.key(),
         option ->
             option
                 .name(text("category.map.opt.itemboundscheck"))
                 .description(text("category.map.opt.itemboundscheck.desc"))
-                .defaultValue(true)
+                .defaultValue(ConfigSettings.ITEM_BOUNDS_CHECK.fallback())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// JUMP MODE
     builder.option(
-        SettingKey.of("watheextended.jumpMode", String.class),
+        ConfigSettings.JUMP_MODE.key(),
         option ->
             option
                 .name(text("category.map.opt.jumpmode"))
                 .description(text("category.map.opt.jumpmode.desc"))
-                .defaultValue("LOBBY")
+                .defaultValue(ConfigSettings.JUMP_MODE.fallback())
                 .controller(
                     Controllers.selection(
                         java.util.List.of("DEFAULT", "LOBBY", "EVERYWHERE"),
@@ -115,12 +116,12 @@ public final class MapCategory {
 
           /// GAMEMODE
           mapEffect.option(
-              SettingKey.of("watheextended.map.gameMode", String.class),
+              ConfigSettings.MAP_GAME_MODE.key(),
               option ->
                   option
                       .name(text("category.map.group.map_effect.opt.gamemode"))
                       .description(text("category.map.group.map_effect.opt.gamemode.desc"))
-                      .defaultValue("MODDED_MURDER")
+                      .defaultValue(ConfigSettings.MAP_GAME_MODE.fallback())
                       .controller(
                           Controllers.selection(
                               java.util.List.of(
@@ -152,7 +153,7 @@ public final class MapCategory {
 
           /// SECRET MURDER ROUND CHANCE
           mapEffect.option(
-              SettingKey.of("watheextended.secretMurderChance", Integer.class),
+              ConfigSettings.SECRET_MURDER_CHANCE.key(),
               option ->
                   option
                       .name(text("category.map.group.map_effect.opt.secretmurder"))
@@ -165,12 +166,12 @@ public final class MapCategory {
 
           /// USE GENERIC MAP EFFECT
           mapEffect.option(
-              SettingKey.of("watheextended.map.generic", Boolean.class),
+              ConfigSettings.MAP_GENERIC.key(),
               option ->
                   option
                       .name(text("category.map.group.map_effect.opt.generic"))
                       .description(text("category.map.group.map_effect.opt.generic.desc"))
-                      .defaultValue(false)
+                      .defaultValue(ConfigSettings.MAP_GENERIC.fallback())
                       .controller(Controllers.bool(true))
                       .formatter(ConfigText::onOff));
 
@@ -182,12 +183,12 @@ public final class MapCategory {
 
           /// ROUND DURATION
           mapEffect.option(
-              SettingKey.of("watheextended.map.duration", Integer.class),
+              ConfigSettings.MAP_DURATION.key(),
               option ->
                   option
                       .name(text("category.map.group.map_effect.opt.duration"))
                       .description(text("category.map.group.map_effect.opt.duration.desc"))
-                      .defaultValue(10)
+                      .defaultValue(ConfigSettings.MAP_DURATION.fallback())
                       .controller(Controllers.numberSlider(Integer.class, 1, 60, 1, false))
                       .formatter(value -> Text.literal(value + "m"))
                       .validator(value -> range(value, 1, 60)));

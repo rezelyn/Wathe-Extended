@@ -7,7 +7,8 @@ import cat.rezelyn.orelib.api.network.ClientConfigEditor;
 import cat.rezelyn.orelib.api.network.ClientConfigNetwork;
 import cat.rezelyn.orelib.api.setting.SettingKey;
 import cat.rezelyn.watheextended.client.screen.config.*;
-import cat.rezelyn.watheextended.network.ServerConfig;
+import cat.rezelyn.watheextended.network.ConfigSchema;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import com.mojang.serialization.Codec;
 import java.math.BigDecimal;
 import java.util.*;
@@ -47,7 +48,7 @@ public final class ConfigScreen {
     }
 
     var catalogue = builder.catalogue();
-    var network = new ClientConfigNetwork(ServerConfig.CONFIG_ID);
+    var network = new ClientConfigNetwork(ConfigSettings.ID);
     catalogue.settings().forEach(setting -> registerRemote(network, setting.key()));
     var editor = network.open(catalogue, capability -> capability.equals("op") && isOp());
 
@@ -78,6 +79,11 @@ public final class ConfigScreen {
   private static <T> void registerRemote(ClientConfigNetwork network, SettingKey<T> key) {
     String id = key.id();
     if (id.startsWith("client.")) return;
+    var shared = ConfigSchema.codec(key);
+    if (shared.isPresent() && !INSTINCT_TIMERS.contains(id)) {
+      network.remote(key, shared.get());
+      return;
+    }
     Codec<?> codec;
     if (id.startsWith("role.enabled.") || id.startsWith("modifier.enabled.")) codec = Codec.BOOL;
     else if (INSTINCT_TIMERS.contains(id))

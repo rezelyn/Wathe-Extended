@@ -24,7 +24,7 @@ import org.slf4j.LoggerFactory;
  * Only wires things together, the actual logic lives in:
  *
  * <ul>
- *   <li>{@link ConfigEntries} - every setting exposed through {@code ServerConfig}
+ *   <li>{@link ConfigEntries} - settings exposed through OreLib
  *   <li>{@link ServerNetworking} - payload types, receivers and join sync
  *   <li>{@link ServerTick} - the world tick loop
  * </ul>

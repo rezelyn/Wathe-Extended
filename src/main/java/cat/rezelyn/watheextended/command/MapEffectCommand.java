@@ -1,7 +1,8 @@
 package cat.rezelyn.watheextended.command;
 
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
-import cat.rezelyn.watheextended.network.ServerConfig;
+import cat.rezelyn.orelib.api.network.ServerConfigs;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import dev.doctor4t.wathe.api.GameMode;
@@ -123,7 +124,7 @@ public final class MapEffectCommand {
     WatheExtendedWorldComponent.KEY.get(source.getWorld()).setConfiguredGameMode(selection);
     Harpymodloader.wantsToStartVannila = vanilla;
     game.sync();
-    sync(source);
+    ServerConfigs.invalidate(ConfigSettings.ID);
     return 1;
   }
 
@@ -131,20 +132,13 @@ public final class MapEffectCommand {
     WatheExtendedWorldComponent component = WatheExtendedWorldComponent.KEY.get(source.getWorld());
     if (lobby) component.setLobbyTimeOfDay(value);
     else component.setGameTimeOfDay(value);
-    sync(source);
+    ServerConfigs.invalidate(ConfigSettings.ID);
     return 1;
   }
 
   private static int setDuration(ServerCommandSource source, int minutes) {
     WatheExtendedWorldComponent.KEY.get(source.getWorld()).setGameDurationMinutes(minutes);
-    sync(source);
+    ServerConfigs.invalidate(ConfigSettings.ID);
     return 1;
-  }
-
-  private static void sync(ServerCommandSource source) {
-    try {
-      ServerConfig.broadcastToAll(source.getServer());
-    } catch (Throwable ignored) {
-    }
   }
 }

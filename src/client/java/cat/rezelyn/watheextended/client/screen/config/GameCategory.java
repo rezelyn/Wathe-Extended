@@ -9,7 +9,7 @@ import cat.rezelyn.orelib.api.model.EntryDefinition;
 import cat.rezelyn.orelib.api.setting.SettingKey;
 import cat.rezelyn.watheextended.api.GameComponents;
 import cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
 import net.minecraft.world.World;
@@ -40,35 +40,35 @@ public final class GameCategory {
 
     /// PLAYER COLLISIONS
     group.option(
-        SettingKey.of("watheextended.playerCollisions", Boolean.class),
+        ConfigSettings.PLAYER_COLLISIONS.key(),
         option ->
             option
                 .name(text("category.game.group.gamerules.opt.collisions"))
                 .description(text("category.game.group.gamerules.opt.collisions.desc"))
-                .defaultValue(ClientConfig.getBool("watheextended.playerCollisions", true))
+                .defaultValue(ConfigSettings.PLAYER_COLLISIONS.get())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// SUPPRESS ABILITY VFX/SFX
     group.option(
-        SettingKey.of("watheextended.suppressAbilityVfxSfx", Boolean.class),
+        ConfigSettings.SUPPRESS_ABILITY_VFX_SFX.key(),
         option ->
             option
                 .name(text("category.game.group.gamerules.opt.suppressabilityvfxsfx"))
                 .description(text("category.game.group.gamerules.opt.suppressabilityvfxsfx.desc"))
-                .defaultValue(ClientConfig.getBool("watheextended.suppressAbilityVfxSfx", false))
+                .defaultValue(ConfigSettings.SUPPRESS_ABILITY_VFX_SFX.get())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// MORPH PSYCHOSIS
     if (ConfigHelper.isLoaded()) {
       group.option(
-          SettingKey.of("noellesroles.insanePlayersSeeMorphs", Boolean.class),
+          ConfigSettings.NOELLESROLES_INSANE_PLAYERS_SEE_MORPHS.key(),
           option ->
               option
                   .name(text("category.game.group.gamerules.opt.morphpsychosis"))
                   .description(text("category.game.group.gamerules.opt.morphpsychosis.desc"))
-                  .defaultValue(false)
+                  .defaultValue(ConfigSettings.NOELLESROLES_INSANE_PLAYERS_SEE_MORPHS.fallback())
                   .controller(Controllers.bool(true))
                   .formatter(ConfigText::onOff));
     }
@@ -84,23 +84,23 @@ public final class GameCategory {
 
     /// STATE
     group.option(
-        SettingKey.of("watheextended.lastStand.enabled", Boolean.class),
+        ConfigSettings.LAST_STAND_ENABLED.key(),
         option ->
             option
                 .name(text("text.enabled"))
                 .description(text("category.game.group.gamerules.opt.laststand.desc"))
-                .defaultValue(ClientConfig.getBool("watheextended.lastStand.enabled", false))
+                .defaultValue(ConfigSettings.LAST_STAND_ENABLED.get())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// COOLDOWN
     group.option(
-        SettingKey.of("watheextended.lastStand.cooldown", Integer.class),
+        ConfigSettings.LAST_STAND_COOLDOWN.key(),
         option ->
             option
                 .name(text("category.game.group.gamerules.opt.laststandcooldown"))
                 .description(text("category.game.group.gamerules.opt.laststandcooldown.desc"))
-                .defaultValue(30)
+                .defaultValue(ConfigSettings.LAST_STAND_COOLDOWN.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
 
@@ -114,7 +114,7 @@ public final class GameCategory {
 
     /// CAPACITY
     group.option(
-        SettingKey.of("watheextended.instinct.capacity", Float.class),
+        ConfigSettings.INSTINCT_CAPACITY.key(),
         option ->
             option
                 .name(text("category.game.group.gamerules.opt.instinctcapacity"))
@@ -127,7 +127,7 @@ public final class GameCategory {
 
     /// DRAIN RATE
     group.option(
-        SettingKey.of("watheextended.instinct.drainRate", Float.class),
+        ConfigSettings.INSTINCT_DRAIN_RATE.key(),
         option ->
             option
                 .name(text("category.game.group.gamerules.opt.instinctdrainrate"))
@@ -140,7 +140,7 @@ public final class GameCategory {
 
     /// RELOAD RATE
     group.option(
-        SettingKey.of("watheextended.instinct.reloadRate", Float.class),
+        ConfigSettings.INSTINCT_RELOAD_RATE.key(),
         option ->
             option
                 .name(text("category.game.group.gamerules.opt.instinctreloadrate"))
@@ -167,7 +167,7 @@ public final class GameCategory {
 
       /// STATE
       group.option(
-          SettingKey.of("kinswathe.EnableStartSafeTime", Boolean.class),
+          ConfigSettings.KINSWATHE_ENABLE_START_SAFE_TIME.key(),
           option ->
               option
                   .name(text("text.enabled"))
@@ -178,12 +178,12 @@ public final class GameCategory {
 
       /// COOLDOWN
       group.option(
-          SettingKey.of("kinswathe.StartingCooldown", Integer.class),
+          ConfigSettings.KINSWATHE_STARTING_COOLDOWN.key(),
           option ->
               option
                   .name(text("category.game.group.gamerules.opt.safeprepcooldown"))
                   .description(text("category.game.group.gamerules.opt.safeprepcooldown.desc"))
-                  .defaultValue(30)
+                  .defaultValue(ConfigSettings.KINSWATHE_STARTING_COOLDOWN.fallback())
                   .controller(Controllers.numberSlider(Integer.class, 0, 60, 1, false))
                   .formatter(
                       value -> Text.literal(String.format(java.util.Locale.ROOT, "%ds", value)))
@@ -211,12 +211,12 @@ public final class GameCategory {
 
     /// KILL TIME INCREASE
     group.option(
-        SettingKey.of("watheextended.killIncreaseTime", Integer.class),
+        ConfigSettings.KILL_INCREASE_TIME.key(),
         option ->
             option
                 .name(text("category.game.group.gamerules.opt.killincreasetime"))
                 .description(text("category.game.group.gamerules.opt.killincreasetime.desc"))
-                .defaultValue(60)
+                .defaultValue(ConfigSettings.KILL_INCREASE_TIME.fallback())
                 .controller(Controllers.numberSlider(Integer.class, 0, 60, 1, false))
                 .formatter(
                     value -> Text.literal(String.format(java.util.Locale.ROOT, "%ds", value)))
@@ -224,12 +224,12 @@ public final class GameCategory {
 
     /// SHOOTER PUNISHEMENT MODE
     group.option(
-        SettingKey.of("watheextended.shootInnocentPunishmentMode", String.class),
+        ConfigSettings.SHOOT_INNOCENT_PUNISHMENT_MODE.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.shooterpunishment"))
                 .description(text("category.game.group.wathe_options.opt.shooterpunishment.desc"))
-                .defaultValue("DEFAULT")
+                .defaultValue(ConfigSettings.SHOOT_INNOCENT_PUNISHMENT_MODE.fallback())
                 .controller(
                     Controllers.selection(
                         java.util.List.of("DEFAULT", "PREVENT_PICKUP", "KILL_SHOOTER", "KILL_BOTH"),
@@ -272,18 +272,18 @@ public final class GameCategory {
 
     /// PREVENT SPRINT WHILE DEPRESSED
     group.option(
-        SettingKey.of("watheextended.mood.depressedPreventSprintEnabled", Boolean.class),
+        ConfigSettings.MOOD_DEPRESSED_PREVENT_SPRINT_ENABLED.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.preventsprint"))
                 .description(text("category.game.group.wathe_options.opt.preventsprint.desc"))
-                .defaultValue(true)
+                .defaultValue(ConfigSettings.MOOD_DEPRESSED_PREVENT_SPRINT_ENABLED.fallback())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// PREVENT ABILITY WHILE DEPRESSED
     group.option(
-        SettingKey.of("watheextended.mood.depressedAbilityDisableEnabled", Boolean.class),
+        ConfigSettings.MOOD_DEPRESSED_ABILITY_DISABLE_ENABLED.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.disableability"))
@@ -294,7 +294,7 @@ public final class GameCategory {
 
     /// PREVENT ABILITY WHILE DEPRESSED TIME
     group.option(
-        SettingKey.of("watheextended.mood.depressedAbilityDisableTime", Integer.class),
+        ConfigSettings.MOOD_DEPRESSED_ABILITY_DISABLE_TIME.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.disableabilitytime"))
@@ -352,24 +352,24 @@ public final class GameCategory {
 
     /// MAXIMUM MODIFIERS
     group.option(
-        SettingKey.of("hml.modifierMaximum", Integer.class),
+        ConfigSettings.HML_MODIFIER_MAXIMUM.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.modifiers_maximum"))
                 .description(text("category.game.group.wathe_options.opt.modifiers_maximum.desc"))
-                .defaultValue(1)
+                .defaultValue(ConfigSettings.HML_MODIFIER_MAXIMUM.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
 
     /// MODIFIER MULTIPLIER
     group.option(
-        SettingKey.of("hml.modifierMultiplier", Integer.class),
+        ConfigSettings.HML_MODIFIER_MULTIPLIER.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.modifiers_multiplier"))
                 .description(
                     text("category.game.group.wathe_options.opt.modifiers_multiplier.desc"))
-                .defaultValue(1)
+                .defaultValue(ConfigSettings.HML_MODIFIER_MULTIPLIER.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
 
@@ -384,36 +384,36 @@ public final class GameCategory {
 
     /// BASE PASSIVE INCOME
     group.option(
-        SettingKey.of("watheextended.balance.basePassiveIncome", Integer.class),
+        ConfigSettings.BALANCE_BASE_PASSIVE_INCOME.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.base_passive_income"))
                 .description(text("category.game.group.wathe_options.opt.base_passive_income.desc"))
-                .defaultValue(5)
+                .defaultValue(ConfigSettings.BALANCE_BASE_PASSIVE_INCOME.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
 
     /// ADJUST PASSIVE INCOME
     group.option(
-        SettingKey.of("watheextended.balance.adjustPassiveIncome", Boolean.class),
+        ConfigSettings.BALANCE_ADJUST_PASSIVE_INCOME.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.adjust_passive_income"))
                 .description(
                     text("category.game.group.wathe_options.opt.adjust_passive_income.desc"))
-                .defaultValue(false)
+                .defaultValue(ConfigSettings.BALANCE_ADJUST_PASSIVE_INCOME.fallback())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
     /// MAX PASSIVE INCOME DISTANCE
     group.option(
-        SettingKey.of("watheextended.balance.maxPassiveIncomeDistance", Integer.class),
+        ConfigSettings.BALANCE_MAX_PASSIVE_INCOME_DISTANCE.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.max_passive_income_distance"))
                 .description(
                     text("category.game.group.wathe_options.opt.max_passive_income_distance.desc"))
-                .defaultValue(10)
+                .defaultValue(ConfigSettings.BALANCE_MAX_PASSIVE_INCOME_DISTANCE.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE))
                 .availability(ctx ->
@@ -424,12 +424,12 @@ public final class GameCategory {
 
     /// MIN PASSIVE INCOME DISTANCE
     group.option(
-        SettingKey.of("watheextended.balance.minPassiveIncome", Integer.class),
+        ConfigSettings.BALANCE_MIN_PASSIVE_INCOME.key(),
         option ->
             option
                 .name(text("category.game.group.wathe_options.opt.min_passive_income"))
                 .description(text("category.game.group.wathe_options.opt.min_passive_income.desc"))
-                .defaultValue(0)
+                .defaultValue(ConfigSettings.BALANCE_MIN_PASSIVE_INCOME.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE))
                 .availability(ctx ->
@@ -450,111 +450,111 @@ public final class GameCategory {
 
     /// ENABLE WATHE MODIFIERS
     group.option(
-        SettingKey.of("kinswathe.EnableWatheModify", Boolean.class),
+        ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.wathetweaks"))
                 .description(text("category.game.group.extra_options.opt.wathetweaks.desc"))
-                .defaultValue(false)
+                .defaultValue(ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY.fallback())
                 .controller(Controllers.tickBox()));
 
     /// INITIAL CIVILIAN INCOME
     group.option(
-        SettingKey.of("kinswathe.InitialCivilianIncome", Integer.class),
+        ConfigSettings.KINSWATHE_INITIAL_CIVILIAN_INCOME.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.initialcivilianincome"))
                 .description(
                     text("category.game.group.extra_options.opt.initialcivilianincome.desc"))
-                .defaultValue(0)
+                .defaultValue(ConfigSettings.KINSWATHE_INITIAL_CIVILIAN_INCOME.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE))
                 .availability(ctx ->
                     Boolean.TRUE.equals(
-                        ctx.get(SettingKey.of("kinswathe.EnableWatheModify", Boolean.class)))));
+                        ctx.get(ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY.key()))));
 
     /// INITIAL NEUTRAL INCOME
     group.option(
-        SettingKey.of("kinswathe.InitialNeutralIncome", Integer.class),
+        ConfigSettings.KINSWATHE_INITIAL_NEUTRAL_INCOME.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.initialnnetralincome"))
                 .description(
                     text("category.game.group.extra_options.opt.initialnnetralincome.desc"))
-                .defaultValue(0)
+                .defaultValue(ConfigSettings.KINSWATHE_INITIAL_NEUTRAL_INCOME.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE))
                 .availability(ctx ->
                     Boolean.TRUE.equals(
-                        ctx.get(SettingKey.of("kinswathe.EnableWatheModify", Boolean.class)))));
+                        ctx.get(ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY.key()))));
 
     /// INITIAL KILLER INCOME
     group.option(
-        SettingKey.of("kinswathe.InitialKillerIncome", Integer.class),
+        ConfigSettings.KINSWATHE_INITIAL_KILLER_INCOME.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.initialkillerncome"))
                 .description(text("category.game.group.extra_options.opt.initialkillerncome.desc"))
-                .defaultValue(100)
+                .defaultValue(ConfigSettings.KINSWATHE_INITIAL_KILLER_INCOME.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE))
                 .availability(ctx ->
                     Boolean.TRUE.equals(
-                        ctx.get(SettingKey.of("kinswathe.EnableWatheModify", Boolean.class)))));
+                        ctx.get(ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY.key()))));
 
     /// KILL INCOME
     group.option(
-        SettingKey.of("kinswathe.IncreaseMoneyWhenKill", Integer.class),
+        ConfigSettings.KINSWATHE_INCREASE_MONEY_WHEN_KILL.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.increasemoneywhenkilll"))
                 .description(
                     text("category.game.group.extra_options.opt.increasemoneywhenkilll.desc"))
-                .defaultValue(100)
+                .defaultValue(ConfigSettings.KINSWATHE_INCREASE_MONEY_WHEN_KILL.fallback())
                 .controller(
                     Controllers.numberField(Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE))
                 .availability(ctx ->
                     Boolean.TRUE.equals(
-                        ctx.get(SettingKey.of("kinswathe.EnableWatheModify", Boolean.class)))));
+                        ctx.get(ConfigSettings.KINSWATHE_ENABLE_WATHE_MODIFY.key()))));
 
     /// ENABLE NOELLES ROLES MODIFIERS
     group.option(
-        SettingKey.of("kinswathe.EnableNoellesRolesModify", Boolean.class),
+        ConfigSettings.KINSWATHE_ENABLE_NOELLES_ROLES_MODIFY.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.noellestweaks"))
                 .description(text("category.game.group.extra_options.opt.noellestweaks.desc"))
-                .defaultValue(false)
+                .defaultValue(ConfigSettings.KINSWATHE_ENABLE_NOELLES_ROLES_MODIFY.fallback())
                 .controller(Controllers.tickBox()));
 
     /// CONDUCTOR INSTINCT
     group.option(
-        SettingKey.of("kinswathe.ConductorInstinctModify", Boolean.class),
+        ConfigSettings.KINSWATHE_CONDUCTOR_INSTINCT_MODIFY.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.conductorinstinct"))
                 .description(text("category.game.group.extra_options.opt.conductorinstinct.desc"))
-                .defaultValue(false)
+                .defaultValue(ConfigSettings.KINSWATHE_CONDUCTOR_INSTINCT_MODIFY.fallback())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff)
                 .availability(ctx ->
                     Boolean.TRUE.equals(
                         ctx.get(
-                            SettingKey.of("kinswathe.EnableNoellesRolesModify", Boolean.class)))));
+                            ConfigSettings.KINSWATHE_ENABLE_NOELLES_ROLES_MODIFY.key()))));
 
     /// CORONER INSTINCT
     group.option(
-        SettingKey.of("kinswathe.CoronerInstinctModify", Boolean.class),
+        ConfigSettings.KINSWATHE_CORONER_INSTINCT_MODIFY.key(),
         option ->
             option
                 .name(text("category.game.group.extra_options.opt.coronerinstinct"))
                 .description(text("category.game.group.extra_options.opt.coronerinstinct.desc"))
-                .defaultValue(false)
+                .defaultValue(ConfigSettings.KINSWATHE_CORONER_INSTINCT_MODIFY.fallback())
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff)
                 .availability(ctx ->
                     Boolean.TRUE.equals(
                         ctx.get(
-                            SettingKey.of("kinswathe.EnableNoellesRolesModify", Boolean.class)))));
+                            ConfigSettings.KINSWATHE_ENABLE_NOELLES_ROLES_MODIFY.key()))));
   }
 }

@@ -4,7 +4,7 @@ import cat.rezelyn.watheextended.client.WatheExtendedClientConfig;
 import cat.rezelyn.watheextended.client.sound.InstinctLoopSound;
 import cat.rezelyn.watheextended.game.compat.InstinctAccess;
 import cat.rezelyn.watheextended.index.WatheExtendedSounds;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.client.WatheClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.PositionedSoundInstance;
@@ -23,29 +23,16 @@ import net.minecraft.sound.SoundEvent;
  * </ul>
  */
 public final class InstinctClient {
-
-  private static final String CAPACITY_KEY = "watheextended.instinct.capacity";
-  private static final String DRAIN_RATE_KEY = "watheextended.instinct.drainRate";
-  private static final String RELOAD_RATE_KEY = "watheextended.instinct.reloadRate";
-
   private static final int ZERO_BLOCK_TICKS = 60; // 3s
-  private static final int HUD_HIDE_DELAY_TICKS = 20; // 1s
-  private static final float HUD_FADE_STEP = 0.1f;
-  private static final float SOUND_VOLUME = 0.8f;
-  private static final float TICKS_PER_SECOND = 20.0f;
-
-  private static final float DEFAULT_CAPACITY_TICKS = 1200.0f;
-  private static final float DEFAULT_DRAIN_RATE_TICKS_PER_SECOND = 60.0f;
-  private static final float DEFAULT_RELOAD_RATE_TICKS_PER_SECOND = 20.0f;
-  private static final float MAX_CAPACITY_TICKS = 1200.0f;
 
   private static boolean toggled;
   private static boolean keyWasDown;
   private static boolean previousActive;
-  private static float charge = DEFAULT_CAPACITY_TICKS;
+  private static float charge = 1200.0f;
   private static int blockedTicks;
   private static int hudIdleTicks;
   private static float hudOpacity;
+
   private static InstinctLoopSound loopSound;
 
   private InstinctClient() {}
@@ -136,17 +123,17 @@ public final class InstinctClient {
 
   private static float getCapacity() {
     return Math.clamp(
-        ClientConfig.getFloat(CAPACITY_KEY, DEFAULT_CAPACITY_TICKS), 0.0f, MAX_CAPACITY_TICKS);
+        ConfigSettings.INSTINCT_CAPACITY.get(), 0.0f, charge);
   }
 
   private static float getDrainRate() {
     return Math.max(
-        0.0f, ClientConfig.getFloat(DRAIN_RATE_KEY, DEFAULT_DRAIN_RATE_TICKS_PER_SECOND));
+        0.0f, ConfigSettings.INSTINCT_DRAIN_RATE.get());
   }
 
   private static float getReloadRate() {
     return Math.max(
-        0.0f, ClientConfig.getFloat(RELOAD_RATE_KEY, DEFAULT_RELOAD_RATE_TICKS_PER_SECOND));
+        0.0f, ConfigSettings.INSTINCT_RELOAD_RATE.get());
   }
 
   private static void pollKey() {
@@ -183,9 +170,9 @@ public final class InstinctClient {
 
     if (blockedTicks > 0) blockedTicks--;
     if (active) {
-      charge -= getDrainRate() / TICKS_PER_SECOND;
+      charge -= getDrainRate() / 20;
     } else {
-      charge += getReloadRate() / TICKS_PER_SECOND;
+      charge += getReloadRate() / 20;
     }
     charge = Math.clamp(charge, 0.0f, capacity);
 
@@ -197,14 +184,14 @@ public final class InstinctClient {
 
   /**
    * Fades the HUD towards its target opacity. It stays visible while Instinct is active, for
-   * {@value #HUD_HIDE_DELAY_TICKS} ticks afterward, or permanently if the client is using the
+   * 20 ticks afterward, or permanently if the client is using the
    * "always show" option
    */
   private static void updateHud(boolean activeBeforeTick, boolean activeAfterTick) {
     if (activeBeforeTick || activeAfterTick) {
       hudIdleTicks = 0;
     } else {
-      hudIdleTicks = Math.min(HUD_HIDE_DELAY_TICKS + 1, hudIdleTicks + 1);
+      hudIdleTicks = Math.min(20 + 1, hudIdleTicks + 1);
     }
 
     boolean shouldShowHud =
@@ -212,13 +199,13 @@ public final class InstinctClient {
             && canUse()
             && (WatheExtendedClientConfig.alwaysShowInstinctHud
                 || activeAfterTick
-                || hudIdleTicks <= HUD_HIDE_DELAY_TICKS);
+                || hudIdleTicks <= 20);
 
     if (shouldShowHud) {
       hudOpacity =
-          Math.min(WatheExtendedClientConfig.instinctHudOpacity, hudOpacity + HUD_FADE_STEP);
+          Math.min(WatheExtendedClientConfig.instinctHudOpacity, hudOpacity + 0.1f);
     } else {
-      hudOpacity = Math.max(0.0f, hudOpacity - HUD_FADE_STEP);
+      hudOpacity = Math.max(0.0f, hudOpacity - 0.1f);
     }
   }
 
@@ -240,6 +227,6 @@ public final class InstinctClient {
   }
 
   private static void playSound(MinecraftClient client, SoundEvent sound) {
-    client.getSoundManager().play(PositionedSoundInstance.ambient(sound, SOUND_VOLUME, 1.0f));
+    client.getSoundManager().play(PositionedSoundInstance.ambient(sound, 0.8f, 1.0f));
   }
 }
