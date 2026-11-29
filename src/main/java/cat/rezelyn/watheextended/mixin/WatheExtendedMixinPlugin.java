@@ -115,7 +115,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
           "game.roles.jester.JesterGunshotMixin",
           "game.roles.physician.PhysicianInfectionAlertMixin",
           "game.roles.robot.RobotAbilityMixin",
-          "game.shop.AddonsPlayerShopComponentMixin");
+          "game.shop.AddonsPlayerShopComponentMixin",
+          "keybinds.AddonsAbilityKeyMixin");
 
   /** Mixins that need the Wathe Extra Items add-on (mod id {@code watheextraitems} */
   private static final Set<String> WATHE_EXTRA_ITEMS_MIXINS =

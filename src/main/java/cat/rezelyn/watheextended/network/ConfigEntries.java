@@ -244,6 +244,16 @@ public final class ConfigEntries {
         () -> WatheExtendedServerConfig.morphlingAbilityCooldown,
         "morphlingAbilityCooldown");
 
+    // Avaricious
+    registerInt("watheextended.avaricious.abilityCooldown", 60,
+        () -> WatheExtendedServerConfig.avariciousAbilityCooldown, "avariciousAbilityCooldown");
+    registerInt("watheextended.avaricious.baseIncome", 30,
+        () -> WatheExtendedServerConfig.avariciousBaseIncome, "avariciousBaseIncome");
+    registerFloat("watheextended.avaricious.maxDistance", 5.5f,
+        () -> WatheExtendedServerConfig.avariciousMaxDistance, "avariciousMaxDistance");
+    registerFloat("watheextended.avaricious.incomeStep", 0.5f,
+        () -> WatheExtendedServerConfig.avariciousIncomeStep, "avariciousIncomeStep");
+
     // Necromancer
     registerInt(
         "watheextended.necromancer.abilityCooldown",

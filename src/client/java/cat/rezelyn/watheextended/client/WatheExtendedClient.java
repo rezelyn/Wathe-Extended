@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.client;
 
 import cat.rezelyn.watheextended.client.api.InstinctClient;
+import cat.rezelyn.watheextended.client.api.AbilityClient;
 import cat.rezelyn.watheextended.client.api.ProneClient;
 import cat.rezelyn.watheextended.client.network.ClientNetworking;
 import cat.rezelyn.watheextended.client.render.ClientRendering;
@@ -128,6 +129,7 @@ public class WatheExtendedClient implements ClientModInitializer {
     WatheExtendedClientConfig.load();
 
     ProneClient.registerKeybind();
+    AbilityClient.register();
     ClientRendering.register();
     registerLifecycle();
     registerTick();

@@ -60,6 +60,7 @@
     "item.MedicalKitVisibilityMixin",
     "item.ModelLoaderMixin",
     "keybinds.AbilityKeyMixin",
+    "keybinds.AddonsAbilityKeyMixin",
     "keybinds.ChatKeyMixin",
     "keybinds.InstinctKeyMixin",
     "keybinds.InventoryScreenKeyMixin",

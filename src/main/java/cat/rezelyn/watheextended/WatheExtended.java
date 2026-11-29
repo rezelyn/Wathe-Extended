@@ -3,6 +3,7 @@ package cat.rezelyn.watheextended;
 import cat.rezelyn.watheextended.command.*;
 import cat.rezelyn.watheextended.game.*;
 import cat.rezelyn.watheextended.game.modifiers.WatheExtendedModifiers;
+import cat.rezelyn.watheextended.game.roles.avaricious.PickpocketAbility;
 import cat.rezelyn.watheextended.game.roles.arsonist.ArsonistDousedNotification;
 import cat.rezelyn.watheextended.index.*;
 import cat.rezelyn.watheextended.network.PronounsManager;
@@ -10,6 +11,7 @@ import cat.rezelyn.watheextended.network.ConfigEntries;
 import cat.rezelyn.watheextended.network.ServerNetworking;
 import cat.rezelyn.watheextended.network.ServerTick;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -94,7 +96,11 @@ public class WatheExtended implements ModInitializer {
 
         GameEvents.register();
         LastStand.register();
-        ArsonistDousedNotification.register();
+
+        if (FabricLoader.getInstance().isModLoaded("stupid_express")) {
+            ArsonistDousedNotification.register();
+            PickpocketAbility.register();
+        }
 
         registerCommands();
 

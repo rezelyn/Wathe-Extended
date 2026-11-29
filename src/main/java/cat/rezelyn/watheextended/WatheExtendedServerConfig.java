@@ -60,6 +60,12 @@ public final class WatheExtendedServerConfig {
   public static boolean morphlingCanCancelAbility = true;
   public static int morphlingAbilityDuration = 35;
   public static int morphlingAbilityCooldown = 60;
+  // Avaricious
+  public static int avariciousAbilityCooldown = 60;
+  public static int avariciousBaseIncome = 30;
+  public static float avariciousMaxDistance = 5.5f;
+  public static float avariciousIncomeStep = 0.5f;
+
   // Necromancer
   public static int necromancerAbilityCooldown = 180;
   // Phantom

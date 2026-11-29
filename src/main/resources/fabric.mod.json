@@ -31,6 +31,7 @@
       "cat.rezelyn.watheextended.compat.sodium.IrisMixinAdjuster"
     ],
     "mixinsquared": [
+      "cat.rezelyn.watheextended.compat.MixinCanceller",
       "cat.rezelyn.watheextended.compat.sodium.SceneryCompat"
     ],
     "fabric-datagen": [

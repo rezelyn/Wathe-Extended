@@ -765,6 +765,52 @@ public final class RolesCategory {
                     .controller(Controllers.bool(true))
                     .formatter(ConfigText::onOff));
       }
+
+      case "stupid_express:avaricious" -> {
+        builder.entry(
+            new EntryDefinition.FullWidthLabel(
+                "roles.stupid_express:avaricious.text.ability",
+                text("text.ability").styled(style -> style.withColor(0xAAAAAA)),
+                Text.empty(),
+                ctx -> true));
+
+        builder.option(
+            SettingKey.of("watheextended.avaricious.abilityCooldown", Integer.class),
+            option ->
+                option
+                    .name(text("text.cooldown"))
+                    .description(text("category.roles.opt.avaricious.cooldown.desc"))
+                    .defaultValue(60)
+                    .controller(Controllers.numberField(Integer.class, 0, Integer.MAX_VALUE / 20)));
+
+        builder.option(
+            SettingKey.of("watheextended.avaricious.baseIncome", Integer.class),
+            option ->
+                option
+                    .name(text("category.roles.opt.avaricious.baseIncome"))
+                    .description(text("category.roles.opt.avaricious.baseIncome.desc"))
+                    .defaultValue(30)
+                    .controller(Controllers.numberField(Integer.class, 1, Integer.MAX_VALUE)));
+
+        builder.option(
+            SettingKey.of("watheextended.avaricious.maxDistance", Float.class),
+            option ->
+                option
+                    .name(text("category.roles.opt.avaricious.maxDistance"))
+                    .description(text("category.roles.opt.avaricious.maxDistance.desc"))
+                    .defaultValue(5.5f)
+                    .controller(Controllers.numberField(Float.class, 0f, Float.MAX_VALUE)));
+
+        builder.option(
+            SettingKey.of("watheextended.avaricious.incomeMult", Float.class),
+            option ->
+                option
+                    .name(text("category.roles.opt.avaricious.incomeMult"))
+                    .description(text("category.roles.opt.avaricious.incomeMult.desc"))
+                    .defaultValue(0.5f)
+                    .controller(Controllers.numberField(Float.class, 0f, Float.MAX_VALUE)));
+      }
+
       // Necromancer
       case "stupid_express:necromancer" -> {
         if (!ConfigHelper.isLoaded()) return;
