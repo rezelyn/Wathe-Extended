@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.mixin.game.roles.cook;
 
 import cat.rezelyn.watheextended.game.roles.cook.CookPan;
-import cat.rezelyn.watheextended.game.utils.SoundUtils;
+import cat.rezelyn.watheextended.api.SoundPlayer;
 import dev.doctor4t.wathe.game.GameConstants;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.sound.SoundEvents;
@@ -35,7 +35,7 @@ public class PanShotBlockMixin {
         || !CookPan.canBlockShot(victim)) return;
 
     KinsWatheItems.setItemAfterUsing(victim, KinsWatheItems.PAN, Hand.MAIN_HAND);
-    SoundUtils.playAtEntity(victim, SoundEvents.ENTITY_ITEM_BREAK, 1.5f, 1f, 5);
+    SoundPlayer.atEntitySchedule(victim, SoundEvents.ENTITY_ITEM_BREAK, 1.5f, 1f, 5);
     cir.setReturnValue(false);
   }
 }

@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.network;
 
 import cat.rezelyn.watheextended.api.GameStatus;
+import cat.rezelyn.watheextended.api.SoundPlayer;
 import cat.rezelyn.watheextended.command.PronounsCommand;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.game.*;
@@ -22,6 +23,7 @@ public final class ServerNetworking {
 
   public static void register() {
     ConfigSchema.register();
+    PayloadTypeRegistry.playS2C().register(SoundPlayer.Payload.ID, SoundPlayer.Payload.CODEC);
     PayloadTypeRegistry.playS2C().register(SwapperTeleportPayload.ID, SwapperTeleportPayload.CODEC);
     PayloadTypeRegistry.playS2C().register(ServerConfig.SyncPayload.ID, ServerConfig.SyncPayload.CODEC);
     PayloadTypeRegistry.playC2S().register(PronounsManager.UpdatePayload.ID, PronounsManager.UpdatePayload.CODEC);
