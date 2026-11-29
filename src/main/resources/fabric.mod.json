@@ -32,7 +32,8 @@
     ],
     "mixinsquared": [
       "cat.rezelyn.watheextended.compat.MixinCanceller",
-      "cat.rezelyn.watheextended.compat.sodium.SceneryCompat"
+      "cat.rezelyn.watheextended.compat.sodium.SceneryCompat",
+      "cat.rezelyn.watheextended.compat.sodium.VeilFluidCompat"
     ],
     "fabric-datagen": [
       "cat.rezelyn.watheextended.client.WatheExtendedDataGenerator"
@@ -66,8 +67,9 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "orelib": ">=${orelib_version}",
-    "wathe": ">=1.4-1.21.1",
-    "harpymodloader": ">=1.2.5-h1.4"
+    "wathe": ">=${wathe_version}",
+    "harpymodloader": ">=${harpymodloader_version}",
+    "veil": ">=${veil_version}"
   },
   "custom": {
     "cardinal-components": [

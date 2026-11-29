@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.mixin;
 
 import cat.rezelyn.watheextended.compat.sodium.SceneryCompat;
+import cat.rezelyn.watheextended.compat.sodium.VeilFluidCompat;
 import cat.rezelyn.watheextended.mixin.compat.LegacyWatheImportsMixin;
 import java.util.List;
 import java.util.Set;
@@ -148,6 +149,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
     if (mixinClassName.contains(".client.mixin.dev.")) return loader.isDevelopmentEnvironment();
 
     if (mixinClassName.contains(".client.mixin.compat.sodium.")) {
+      if (mixinClassName.endsWith(".VeilFluidNormalMixin")) return VeilFluidCompat.REQUIRED;
       if (!SceneryCompat.WATHE) return false;
       if (mixinClassName.contains(".sodium.render.")) return SceneryCompat.SODIUM;
       if (mixinClassName.endsWith(".VanillaSceneryMixin")) return !loader.isModLoaded("sodium");

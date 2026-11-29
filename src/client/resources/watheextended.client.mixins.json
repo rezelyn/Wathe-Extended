@@ -9,6 +9,7 @@
     "compat.GuidebookButtonMixin",
     "compat.sodium.TrainShakeMixin",
     "compat.sodium.VanillaSceneryMixin",
+    "compat.sodium.VeilFluidNormalMixin",
     "compat.sodium.render.ChunkRendererMixin",
     "compat.sodium.render.SectionManagerMixin",
     "compat.sodium.render.TerrainGraphMixin",
