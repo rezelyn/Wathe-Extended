@@ -804,8 +804,8 @@ public final class RolesCategory {
             ConfigSettings.AVARICIOUS_INCOME_STEP.key(),
             option ->
                 option
-                    .name(text("category.roles.opt.avaricious.incomeMult"))
-                    .description(text("category.roles.opt.avaricious.incomeMult.desc"))
+                    .name(text("category.roles.opt.avaricious.incomeStep"))
+                    .description(text("category.roles.opt.avaricious.incomeStep.desc"))
                     .defaultValue(ConfigSettings.AVARICIOUS_INCOME_STEP.fallback())
                     .controller(Controllers.numberField(Float.class, 0f, Float.MAX_VALUE)));
       }
