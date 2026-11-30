@@ -52,6 +52,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
           "client.game.roles.morphling.MorphlingActiveRowMixin",
           "client.game.roles.swapper.SwapperHudMixin",
           "client.game.roles.swapper.SwapperSlotTextureMixin",
+		  "client.game.roles.voodoo.VoodooHudMixin",
+          "client.game.roles.voodoo.VoodooPlayerWidgetMixin",
           "client.game.modifiers.guesser.GuesserRolePickerMixin",
           "client.game.modifiers.guesser.GuesserSlotTextureMixin",
           "client.game.roles.awesomebinglus.BinglusShopRendererMixin",
@@ -65,7 +67,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
           "game.roles.jester.JesterGunshotMixin",
           "game.roles.morphling.MorphlingCooldownMixin",
           "game.roles.recaller.RecallerTeleportMixin",
-          "game.roles.swapper.SwapperTeleportMixin");
+          "game.roles.swapper.SwapperTeleportMixin",
+		  "game.roles.voodoo.VoodooTargetDeathMixin");
 
   /** Mixins that need the Starry Express add-on (mod id {@code starexpress}) */
   private static final Set<String> STARRY_EXPRESS_MIXINS =

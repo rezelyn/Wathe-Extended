@@ -119,7 +119,7 @@ public final class PlayerRowPagination {
   }
 
   public static void resetWidgetVisibility(ClickableWidget widget, boolean visible) {
-    PAGE_STATES.remove(widget);
+    PAGE_STATES.put(widget, new PageState(visible));
     widget.visible = visible;
   }
 

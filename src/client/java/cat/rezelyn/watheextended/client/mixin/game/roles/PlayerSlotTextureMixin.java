@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(
     targets = {
       "org.agmas.noellesroles.client.ui.MorphlingPlayerWidget",
-      "org.agmas.noellesroles.client.ui.VoodooPlayerWidget",
       "org.BsXinQin.kinswathe.client.roles.judge.JudgePlayerWidget",
       "org.BsXinQin.kinswathe.client.roles.bodymaker.BodymakerPlayerWidget",
       "org.BsXinQin.kinswathe.client.roles.bodymaker.BodymakerDeathReasonWidget"

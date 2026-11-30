@@ -4,6 +4,7 @@ import cat.rezelyn.watheextended.api.AssignedRole;
 import cat.rezelyn.watheextended.client.widget.PlayerRowLayout;
 import cat.rezelyn.watheextended.client.widget.PlayerRowPagination;
 import cat.rezelyn.watheextended.client.widget.RolePickerWidget;
+import cat.rezelyn.watheextended.client.widget.PlayerPickerTarget;
 import cat.rezelyn.watheextended.compat.AddonModCompat;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
 import java.util.ArrayList;
@@ -168,6 +169,14 @@ public abstract class AbilityRowsMixin extends Screen {
     List<ClickableWidget> widgets = new ArrayList<>();
     for (Element element : this.children()) {
       if (type.isInstance(element) && element instanceof ClickableWidget widget) {
+        if (widget instanceof PlayerPickerTarget target) {
+          boolean available = target.watheextended$isAvailableTarget();
+          if (widget.active != available) {
+            widget.active = available;
+            PlayerRowPagination.resetWidgetVisibility(widget, available);
+          }
+          if (!available) continue;
+        }
         widgets.add(widget);
       }
     }

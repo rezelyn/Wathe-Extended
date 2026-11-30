@@ -73,6 +73,7 @@
     "game.roles.starstruck.StarstruckAbilityMixin",
     "game.roles.starstruck.StarstruckComponentMixin",
     "game.roles.swapper.SwapperTeleportMixin",
+    "game.roles.voodoo.VoodooTargetDeathMixin",
     "game.shop.AddonsPlayerShopComponentMixin",
     "game.shop.PlayerShopComponentAdaptiveMixin",
     "game.shop.PlayerShopComponentTaxedMixin",

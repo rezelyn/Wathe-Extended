@@ -42,6 +42,8 @@
     "game.roles.swapper.SwapperHudMixin",
     "game.roles.swapper.SwapperSlotTextureMixin",
     "game.roles.swapper.SwapperTextSuppressMixin",
+    "game.roles.voodoo.PlayerPlayerWidgetMixin",
+    "game.roles.voodoo.VoodooHudMixin",
     "game.roles.voodoo.VoodooTextSuppressMixin",
     "game.shop.BinglusShopMixin",
     "hud.ability.AbilityRowsMixin",

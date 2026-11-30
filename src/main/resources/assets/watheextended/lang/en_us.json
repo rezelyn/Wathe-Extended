@@ -630,7 +630,8 @@
   "gui.watheextended.hud.ability.disabled": "Ability disabled!",
   "gui.watheextended.hud.ability.vulture": "bodies eaten",
   "gui.watheextended.hud.ability.dreamer": "dreams collected",
-  "tip.watheextended.arsonist.doused": "You have been doused!",
+
+  "gui.watheextended.hud.voodoo.doll": "Your current doll is %s",
 
   "gui.watheextended.guidebook.title": "Guidebook",
   "gui.watheextended.guidebook.tab.game_guide": "Game Guide",
