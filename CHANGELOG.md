@@ -84,6 +84,13 @@
 - **Voodoo** being able to see dead players in its player picker
 - **Voodoo** player picker row not being affected by its custom colored slot textures 
 - Previously selected Voodoo Doll not being unselected after its death
+- *Tape* that couldn't be torn off a player by right-clicking on it after the Muzzler applied it
+- Dream Imprint sound playing when Imprint Notification option was disabled or when Suppress Ability Effects was enabled.
+- **Dreamer** seeing "Player has left a mark on you" imprint action-bar tip. Only the imprinted player sees it.
+- Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the game showed "Purchase failed" and that *Psycho Mode* did not trigger
+- Incorrect item entries and listing in the Guidebook for some specific roles
+- Ability to pickup multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases.
+- Player stamina not being reset to max at the start of a game
 
 ## [4.0.0-h1.4] - TBD
 
@@ -248,6 +255,11 @@
 - Players briefly receiving **Lovers** at round start before it switched to someone else when **Forbidden Lovers** triggered
 - **Forbidden Lovers** are now forcely required to be the last two players alive to win, regardless of the regular **Lovers** win conditions settings
 - Potion effect particles being visible, any potion effect particles are now completely hidden
+- **Dreamer** seeing "Player has left a mark on you" imprint action-bar tip. Only the imprinted player sees it.
+- Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the game showed "Purchase failed" and that *Psycho Mode* did not trigger
+- Incorrect item entries and listing in the Guidebook for some specific roles
+- Ability to pickup multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases.
+- Player stamina not being reset to max at the start of a game
 
 ## [stable-3.8.141] - Sep 27, 2026
 
