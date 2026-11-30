@@ -13,6 +13,7 @@
     "fix.InitiateRemoteDeathMixin",
     "fix.KillShieldConditionMixin",
     "fix.PersistentTaskNbtMixin",
+    "fix.PsychoModePurchaseMixin",
     "fix.RevivalItemGivingMixin",
     "fix.StatusEffectParticlesMixin",
     "game.roles.necromancer.RevivalChunkTrackingAccessor",
