@@ -50,6 +50,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
           "client.game.roles.infected.InfectedInstinctMixin",
           "client.game.roles.morphling.MorphlingHudMixin",
           "client.game.roles.morphling.MorphlingActiveRowMixin",
+          "client.game.roles.swapper.SwapperHudMixin",
           "client.game.roles.swapper.SwapperSlotTextureMixin",
           "client.game.modifiers.guesser.GuesserRolePickerMixin",
           "client.game.modifiers.guesser.GuesserSlotTextureMixin",

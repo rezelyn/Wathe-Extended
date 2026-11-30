@@ -39,6 +39,7 @@
     "game.roles.phantom.PhantomHudMixin",
     "game.roles.physician.PhysicianDeathReasonTextMixin",
     "game.roles.physician.PhysicianInfectionHighlightMixin",
+    "game.roles.swapper.SwapperHudMixin",
     "game.roles.swapper.SwapperSlotTextureMixin",
     "game.roles.swapper.SwapperTextSuppressMixin",
     "game.roles.voodoo.VoodooTextSuppressMixin",
