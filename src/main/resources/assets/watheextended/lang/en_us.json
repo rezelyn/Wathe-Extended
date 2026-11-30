@@ -130,6 +130,7 @@
   "message.watheextended.copy_position.mode.point": "Switched to Point mode",
   "message.watheextended.copy_position.mode.box": "Switched to Box mode",
   "message.watheextended.fake_players.unavailable": "Fake players require the Carpet mod",
+  "message.watheextended.arsonist.doused": "You have been doused!",
 
   "gui.watheextended.config.title": "Wathe Extended Options",
   "gui.watheextended.config.text.enabled": "Enabled",
