@@ -14,6 +14,7 @@
     "fix.KillShieldConditionMixin",
     "fix.PersistentTaskNbtMixin",
     "fix.RevivalItemGivingMixin",
+    "fix.StatusEffectParticlesMixin",
     "game.roles.necromancer.RevivalChunkTrackingAccessor",
     "game.roles.necromancer.RevivalCooldownMixin",
     "game.roles.necromancer.RevivalEntityTrackerAccessor",
