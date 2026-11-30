@@ -586,7 +586,7 @@
   "gui.watheextended.config.category.modifiers.opt.guesser.wrongguessmode": "Wrong Guess Outcome",
   "gui.watheextended.config.category.modifiers.opt.guesser.wrongguessmode.desc": "What happens to a Guesser after an incorrect guess.\n\n• None - Cooldown\n• Death - Voodoo death\n• Explode - Kills nearby players",
   "gui.watheextended.config.category.modifiers.opt.lovers.forbidden": "Forbidden Lovers",
-  "gui.watheextended.config.category.modifiers.opt.lovers.forbidden.desc": "When enabled, the Lovers pair will always consist of one Killer/Neutral and one Non-Killer.",
+  "gui.watheextended.config.category.modifiers.opt.lovers.forbidden.desc": "When Forbidden Lovers triggers, one Killer/Neutral and one Non-Killer become Lovers. They win only if they are the last two players alive.",
   "gui.watheextended.config.category.modifiers.opt.lovers.forbidden.chance": "Forbidden Lovers Chance",
   "gui.watheextended.config.category.modifiers.opt.lovers.forbidden.chance.desc": "Probability that Forbidden Lovers are actually assigned each game.",
   "gui.watheextended.config.category.modifiers.opt.lovers.knowimmediately": "Know Immediately",

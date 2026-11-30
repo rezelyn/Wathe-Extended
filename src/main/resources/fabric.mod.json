@@ -73,7 +73,8 @@
   },
   "custom": {
     "cardinal-components": [
-      "watheextended:mapvariables"
+      "watheextended:mapvariables",
+      "watheextended:forbidden_lovers_round"
     ]
   }
 }

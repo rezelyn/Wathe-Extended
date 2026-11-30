@@ -1,10 +1,8 @@
 package cat.rezelyn.watheextended.game;
 
-import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.game.modifiers.adaptive.AdaptiveModifier;
 import cat.rezelyn.watheextended.game.modifiers.feather.SlowFallingFix;
-import cat.rezelyn.watheextended.game.modifiers.lovers.ForbiddenLovers;
 import cat.rezelyn.watheextended.game.modifiers.taxed.TaxedModifier;
 import cat.rezelyn.watheextended.game.roles.awesomebinglus.AwesomeBinglusNote;
 import cat.rezelyn.watheextended.mixin.game.PlayerSprintTimeAccessor;
@@ -55,16 +53,6 @@ public final class GameEvents {
                 }
               } catch (Throwable ignored) {
               }
-            }
-          }
-
-          if (cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper.isLoaded()) {
-            try {
-              WatheExtendedWorldComponent wec = WatheExtendedWorldComponent.KEY.get(world);
-              if (wec.isForbiddenLoversEnabled()) {
-                ForbiddenLovers.apply(world, gameWorldComponent);
-              }
-            } catch (Throwable ignored) {
             }
           }
         });
