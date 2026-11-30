@@ -19,6 +19,11 @@
     - **Judge**
         - Display required price
         - Display cooldown & ready states
+    - **Swapper**
+        - Display cooldown & ready states
+    - **Voodoo**
+        - Display cooldown & ready states
+        - Display the current selected player
 - New role options:
     - **Avaricious**
         - **Ability cooldown** (Default: 60s)
@@ -32,6 +37,9 @@
     - **Necromancer**
         - **Ability cooldown** (Default: 180s)
           *How long the Necromancer must wait after reviving a player.*
+    - **Physician**
+        - **Self Heal** (Default: Enabled)
+          *Choose whenever the Physician can cure themselves from poison. Self-healing will double the configured Medical Kit cooldown.*
 - Added Veil support and dependency (WIP)
 
 ### Changed
@@ -70,6 +78,12 @@
 - *Pan* & ***Defense Shield*** not blocking incoming shot while held in the main hand
 - Ability tips not being properly hidden when the "Show HUD" option is disabled and when spectating
 - Civilian Guessers not being able to guess killer roles
+- Players briefly receiving **Lovers** at round start before it switched to someone else when **Forbidden Lovers** triggered
+- **Forbidden Lovers** are now forcely required to be the last two players alive to win, regardless of the regular **Lovers** win conditions settings
+- Potion effect particles being visible, any potion effect particles are now completely hidden
+- **Voodoo** being able to see dead players in its player picker
+- **Voodoo** player picker row not being affected by its custom colored slot textures 
+- Previously selected Voodoo Doll not being unselected after its death
 
 ## [4.0.0-h1.4] - TBD
 
@@ -100,7 +114,10 @@
         - **Medical Kit Visible Player Count** (Default: 10)
           *Sets the minimum number of players required for the Medical Kit to look like a Medical Kit instead of a Lockpick.*
         - **Hide Death Info** (Default: Disabled)
-          *Enables or disables the Physician's Autopsy ability, hiding the death reason and time of death when looking at a dead body.*
+          *Enables or disables the Physician's Autopsy ability, hiding the death reason and time of death when looking at a dead body.*    - **Physician**
+        - **Self Heal** (Default: Enabled)
+          *Choose whenever the Physician can cure themselves from poison.*
+          *Self-healing will double the configured medical kit cooldown*
     - **Amnesiac**
         - **Keeps the game going** (Default: Enabled)
           *When enabled, the game won't end while the Amnesiac is still alive, meaning the Amnesiac can still pick a role even after all Killers are dead.*
@@ -228,6 +245,9 @@
 - Sleeping players staying asleep after getting swapped by the **Swapper** and returning to the bed position when waking up
 - **Guesser** player picker missing its labels, pagination system and role picker list for the **Necromancer** when its shop is disabled
 - Ability tips not being properly hidden when the "Show HUD" option is disabled and when spectating
+- Players briefly receiving **Lovers** at round start before it switched to someone else when **Forbidden Lovers** triggered
+- **Forbidden Lovers** are now forcely required to be the last two players alive to win, regardless of the regular **Lovers** win conditions settings
+- Potion effect particles being visible, any potion effect particles are now completely hidden
 
 ## [stable-3.8.141] - Sep 27, 2026
 
