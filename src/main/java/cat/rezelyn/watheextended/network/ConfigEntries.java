@@ -116,6 +116,10 @@ public final class ConfigEntries {
   /** Registers the global entries, grouped by feature */
   private static void registerGlobalEntries() {
     // General
+    ConfigSchema.global(
+        ConfigSettings.JUMP_MODE,
+        () -> WatheExtendedServerConfig.jumpMode,
+        value -> WatheExtendedServerConfig.set("jumpMode", value));
     ConfigSchema.editorGlobal(
         ConfigSettings.FORBIDDEN_LOVERS_CHANCE,
         () -> WatheExtendedServerConfig.forbiddenLoversChance,
