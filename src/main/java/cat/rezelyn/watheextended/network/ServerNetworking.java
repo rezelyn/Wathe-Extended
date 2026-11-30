@@ -49,6 +49,7 @@ public final class ServerNetworking {
         });
 
     ConfigSchema.register();
+    PayloadTypeRegistry.playS2C().register(StaminaResetPayload.ID, StaminaResetPayload.CODEC);
     PayloadTypeRegistry.playS2C().register(SoundPlayer.Payload.ID, SoundPlayer.Payload.CODEC);
     PayloadTypeRegistry.playS2C().register(SwapperTeleportPayload.ID, SwapperTeleportPayload.CODEC);
     PayloadTypeRegistry.playC2S().register(PronounsManager.UpdatePayload.ID, PronounsManager.UpdatePayload.CODEC);

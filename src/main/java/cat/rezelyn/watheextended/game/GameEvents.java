@@ -6,8 +6,10 @@ import cat.rezelyn.watheextended.game.modifiers.feather.SlowFallingFix;
 import cat.rezelyn.watheextended.game.modifiers.taxed.TaxedModifier;
 import cat.rezelyn.watheextended.game.roles.awesomebinglus.AwesomeBinglusNote;
 import cat.rezelyn.watheextended.mixin.game.PlayerSprintTimeAccessor;
+import cat.rezelyn.watheextended.network.StaminaResetPayload;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import org.agmas.noellesroles.Noellesroles;
@@ -22,10 +24,11 @@ public final class GameEvents {
           if (world instanceof ServerWorld server) {
             for (var player : server.getPlayers()) {
               Role role = gameWorldComponent.getRole(player);
-              if (role != null && role.getMaxSprintTime() >= 0) {
-                ((PlayerSprintTimeAccessor) player)
-                    .watheextended$setSprintingTicks(role.getMaxSprintTime());
-              }
+              if (role == null) continue;
+              int maxSprintTime = role.getMaxSprintTime();
+              if (maxSprintTime < 0) continue;
+              ((PlayerSprintTimeAccessor) player).watheextended$setSprintingTicks(maxSprintTime);
+              ServerPlayNetworking.send(player, new StaminaResetPayload(maxSprintTime));
             }
           }
           try {

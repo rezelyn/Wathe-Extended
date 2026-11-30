@@ -8,6 +8,8 @@ import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.watheextended.network.PronounsManager;
 import cat.rezelyn.watheextended.network.ConfigSettings;
 import cat.rezelyn.watheextended.network.ServerNetworking;
+import cat.rezelyn.watheextended.network.StaminaResetPayload;
+import cat.rezelyn.watheextended.mixin.game.PlayerSprintTimeAccessor;
 import cat.rezelyn.watheextended.game.roles.swapper.SwapperTeleportPayload;
 import cat.rezelyn.watheextended.api.SoundPlayer;
 import java.util.concurrent.CompletableFuture;
@@ -28,6 +30,9 @@ public final class ClientNetworking {
             PacketByteBufs.create().writeString(ServerNetworking.MOD_VERSION)));
     ClientPlayNetworking.registerGlobalReceiver(
         SoundPlayer.Payload.ID, ClientNetworking::handleSound);
+    ClientPlayNetworking.registerGlobalReceiver(
+        StaminaResetPayload.ID, (payload, context) ->
+            ((PlayerSprintTimeAccessor) context.player()).watheextended$setSprintingTicks(payload.sprintTicks()));
     ClientPlayNetworking.registerGlobalReceiver(
         SwapperTeleportPayload.ID, ClientNetworking::handleSwapperTeleport);
     ClientPlayNetworking.registerGlobalReceiver(
