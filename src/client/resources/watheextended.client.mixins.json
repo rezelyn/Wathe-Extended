@@ -29,7 +29,6 @@
     "game.roles.awesomebinglus.BinglusShopRendererMixin",
     "game.roles.bodymaker.BodymakerRolePickerMixin",
     "game.roles.dreamer.DreamerInstinctMixin",
-    "game.roles.dreamer.DreamImprintLabelMixin",
     "game.roles.infected.InfectedInstinctMixin",
     "game.roles.judge.JudgeHudMixin",
     "game.roles.judge.JudgePickerTooltipMixin",
