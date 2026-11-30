@@ -10,6 +10,7 @@
     "compat.SpectatorVoiceGameModeMixin",
     "fix.CursorSlotMixin",
     "fix.DisabledKillerRoleConversionMixin",
+    "fix.FoodPlatterPickupMixin",
     "fix.InitiateRemoteDeathMixin",
     "fix.KillShieldConditionMixin",
     "fix.PersistentTaskNbtMixin",
