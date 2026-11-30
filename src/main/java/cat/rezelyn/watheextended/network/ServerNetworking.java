@@ -1,5 +1,6 @@
 package cat.rezelyn.watheextended.network;
 
+import cat.rezelyn.watheextended.WatheExtended;
 import cat.rezelyn.watheextended.api.GameStatus;
 import cat.rezelyn.watheextended.api.SoundPlayer;
 import cat.rezelyn.watheextended.command.PronounsCommand;
@@ -10,19 +11,43 @@ import cat.rezelyn.watheextended.game.roles.swapper.SwapperTeleportPayload;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.MapVariablesWorldComponent;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.TeleportTarget;
 
 /** Registers Wathe gameplay payloads and restores state when a player joins. */
 public final class ServerNetworking {
+  public static final Identifier VERSION_CHECK = WatheExtended.id("version_check");
+  public static final String MOD_VERSION = FabricLoader.getInstance()
+      .getModContainer(WatheExtended.MOD_ID).orElseThrow().getMetadata().getVersion().getFriendlyString();
+
   private ServerNetworking() {}
 
   public static void register() {
+    ServerLoginConnectionEvents.QUERY_START.register(
+			(handler, server, sender, synchronizer) -> sender.sendPacket(VERSION_CHECK, PacketByteBufs.empty()));
+    ServerLoginNetworking.registerGlobalReceiver(VERSION_CHECK,
+        (server, handler, understood, buf, synchronizer, sender) -> {
+          if (!understood || !MOD_VERSION.equals(buf.readString())) {
+            handler.disconnect(
+					Text.literal("Mod version mismatch!")
+						.formatted(Formatting.RED)
+						.append(Text.literal("This server runs on Wathe: Extended " + MOD_VERSION + " !")
+									.formatted(Formatting.YELLOW)));
+          }
+        });
+
     ConfigSchema.register();
     PayloadTypeRegistry.playS2C().register(SoundPlayer.Payload.ID, SoundPlayer.Payload.CODEC);
     PayloadTypeRegistry.playS2C().register(SwapperTeleportPayload.ID, SwapperTeleportPayload.CODEC);

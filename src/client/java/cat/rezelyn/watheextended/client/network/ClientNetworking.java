@@ -7,9 +7,13 @@ import cat.rezelyn.watheextended.game.LastStand;
 import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.watheextended.network.PronounsManager;
 import cat.rezelyn.watheextended.network.ConfigSettings;
+import cat.rezelyn.watheextended.network.ServerNetworking;
 import cat.rezelyn.watheextended.game.roles.swapper.SwapperTeleportPayload;
 import cat.rezelyn.watheextended.api.SoundPlayer;
+import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
 
@@ -19,6 +23,9 @@ public final class ClientNetworking {
   private ClientNetworking() {}
 
   public static void register() {
+    ClientLoginNetworking.registerGlobalReceiver(ServerNetworking.VERSION_CHECK,
+        (client, handler, buf, listener) -> CompletableFuture.completedFuture(
+            PacketByteBufs.create().writeString(ServerNetworking.MOD_VERSION)));
     ClientPlayNetworking.registerGlobalReceiver(
         SoundPlayer.Payload.ID, ClientNetworking::handleSound);
     ClientPlayNetworking.registerGlobalReceiver(
