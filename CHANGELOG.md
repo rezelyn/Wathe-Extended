@@ -8,31 +8,77 @@
 
 ## [Unreleased]
 
+### Added
+
+- New ability tips HUD:
+    - **Necromancer**
+        - Shows available revives count
+        - Display cooldown & ready states
+    - **Detective**
+        - Display cooldown & ready states
+    - **Judge**
+        - Display required price
+        - Display cooldown & ready states
+- New role options:
+    - **Avaricious**
+        - **Ability cooldown** (Default: 60s)
+          *How long the Avaricious must wait after using Pickpocket.*
+        - **Ability range** (Default: 5.5 blocks)
+          *The radius in blocks where players are counted in for the Pickpocket.*
+        - **Base Income** (Default: 30)
+          *The default amount of coins the Avaricious gains per players within the effective range*
+        - Income Multiplier (Default: +0.5x)
+          *The multiplier added to the default 1x that would increment the base income depending on the remaining alive innocents count.*
+    - **Necromancer**
+        - **Ability cooldown** (Default: 180s)
+          *How long the Necromancer must wait after reviving a player.*
+- Added Veil support and dependency (WIP)
+
 ### Changed
 
-- Changed some configuration screen options controllers, mostly enum cycles to enum dropdowns for accessibility purposes.
+- Ported **Sodium 0.8** support to **Wathe 1.4**
+    - Vanilla and Sodium now skip moving scenery outside the camera view. Sodium also skips block faces that point away from the camera, using each section's position as it moves past the train Benchmark went from about **~80 FPS** on Sodium `0.6` to **~270 FPS** on Sodium `0.8` and with the optimization enabled
+      > Credits to **[zn0n3](https://github.com/zn0n3)** for the original work in [Update to Sodium 0.8 & "Major" performance improvements #147](https://github.com/doctor4t/Wathe/pull/147), which introduced the screen-shake transform, moving-scenery and block-face culling, and section-based terrain graph updates.
+      > Wathe: Extended adapted thoses algorithms and the mixin targets with MixinSquared, rewrote the vanilla rendering hooks and Sodium buffer handling, and added its own Iris shader behavior and compatibility checks for Wathe 1.4.
+- OreLib is now fully responsible to save client and server settings and keep gameplay settings in sync. Players receive them on join and when an OP player changes them.
+    - *Existing `client.json`, `server.json`, and saved presets keep their current formats*
+- Reworked **Avaricious** role:
+    - Use the ability key to activate ***Pickpocket*** and earn coins for each nearby living innocent
+    - Cooldown, income, range, and multiplier increase per remaining alive players are configurable.
+    - Remaining innocents player tiers are fixed. At the default settings, each nearby innocent pays **30 coins** while more than 2/3 of the starting innocents are alive, **45 coins** at or below 2/3, and **60 coins** at or below 1/3.
+    - New ability HUD replaces the action-bar timer with the bound key and remaining cooldown.
+- Role ability & HUD tips improvements:
+    - Now show the remaining cooldown or required coin price above a "Not Ready" label
+    - Abilities that requires a specific conditions to be triggered will stay gray until its condition is reached, which will turn green
+    - The **Detective** ability now uses <kbd>RMB</kbd> instead of the default ability key, making it similar to the **Thief**, **Necromancer** and **Vulture** abilities
+- Changed some configuration screen options controllers, mostly enum cycles to enum dropdowns for accessibility purposes
+- Prone keybind now has a 1-second cooldown in Toggle mode to prevent spamming
+- *Revolvers* no longer drops after shooting at players having a ***Defense Shield*** and shooting at the **Cook**'s *Pan*
+- Updated Gradle to `9.9.2`
 
 ### Fixed
 
 - **Licensed Villain** triggering **Jester** psychosis instead of killing them on sight (#122)
 - Players joining mid-round not being placed at the spectator spawn point and added to the spectators' voice chat group (#123)
+- Dead players staying in the spectators voice chat group after being revived (or when switching gamemode)
 - Players briefly seeing inside each other's heads when swapped by the **Swapper** (#124)
 - Players revived by the **Necromancer** briefly appearing where they were spectating before reappearing at their body (#124)
 - Sleeping players staying asleep after getting swapped by the **Swapper** and returning to the bed position when waking up
 - Dead players appearing in the **Guesser** player picker or remaining selected after dying (#125)
 - **Guesser** player picker missing its labels, pagination system and role picker list for the **Necromancer** when its shop is disabled
 - Various wrong defaults and broken options in the configuration screen
+- *Pan* & ***Defense Shield*** not blocking incoming shot while held in the main hand
+- Ability tips not being properly hidden when the "Show HUD" option is disabled and when spectating
+- Civilian Guessers not being able to guess killer roles
 
 ## [4.0.0-h1.4] - TBD
 
 <!-- THIS IS THE CHANGELOG FOR THE STABLE RELEASE, IT CONTAINS RELEVANT ENTRIES FROM PRE-RELEASES AND SHOULD BE UPDATED ALONGSIDE BETA RELEASES -->
 
 > [!WARNING]
-> **This update may break older instances of the modpack!**
-> A fresh installation of the modpack is recommended, and the same applies to dedicated servers.
+> **This update will break older instances of the modpack!**
+> A fresh installation of the modpack is required, for both clients and dedicated servers.
 > Client and server configurations and presets from prior versions are not compatible.
-> A lot of changes have been made to the backend of the mod. If you encounter any issues, please report them on
-> GitHub. Thank you!
 
 ### Added
 
@@ -44,36 +90,50 @@
 - New role options:
     - **Dreamer**
         - **Imprint notification** (Default: Disabled)
-          <br> *Displays a message in the action bar whenever a player is imprinted by the Dreamer.*
+          *Displays a message in the action bar whenever a player is imprinted by the Dreamer.*
     - **Arsonist**
         - **Doused notification** (Default: Enabled)
-          <br> *Displays a message in the action bar whenever a player is doused by the Arsonist.*
+          *Displays a message in the action bar whenever a player is doused by the Arsonist.*
         - **Doused notification delay** (Default: 10s)
-          <br> *Sets how long to wait before the message is sent to the doused player.*
+          *Sets how long to wait before the message is sent to the doused player.*
     - **Physician** (#63)
         - **Medical Kit Visible Player Count** (Default: 10)
-          <br> *Sets the minimum number of players required for the Medical Kit to look like a Medical Kit instead of
-          a Lockpick.*
+          *Sets the minimum number of players required for the Medical Kit to look like a Medical Kit instead of a Lockpick.*
         - **Hide Death Info** (Default: Disabled)
-          <br> *Enables or disables the Physician's Autopsy ability, hiding the death reason and time of death when
-          looking at a dead body.*
+          *Enables or disables the Physician's Autopsy ability, hiding the death reason and time of death when looking at a dead body.*
     - **Amnesiac**
         - **Keeps the game going** (Default: Enabled)
-          <br> *When enabled, the game won't end while the Amnesiac is still alive, meaning the Amnesiac can still
-          pick a role even after all Killers are dead.*
+          *When enabled, the game won't end while the Amnesiac is still alive, meaning the Amnesiac can still pick a role even after all Killers are dead.*
+    - **Avaricious**
+        - **Ability cooldown** (Default: 60s)
+          *How long the Avaricious must wait after using Pickpocket.*
+        - **Ability range** (Default: 5.5 blocks)
+          *The radius in blocks where players are counted in for the Pickpocket.*
+        - **Base Income** (Default: 30)
+          *The default amount of coins the Avaricious gains per players within the effective range*
+        - Income Multiplier (Default: +0.5x)
+          *The multiplier added to the default 1x that would increment the base income depending on the remaining alive innocents count.*
+    - **Necromancer**
+        - **Ability cooldown** (Default: 180s)
+          *How long the Necromancer must wait after reviving a player.*
 - New configurable options:
     - **Prevent sprinting while depressed** (Default: Enabled)
     - **Disable role abilities while depressed** after a configurable delay in seconds (Default: Enabled, 0s)
     - **Per role/modifiers appearance chance percentage** (@Albarnie)
-- New proning mechanic, allowing players to crawl on the ground with the <kbd>C</kbd> key, with a configurable
-  keybind option to switch between **Hold** and **Toggle** modes (Default: Toggle)
+- New ability tips HUD:
+    - **Necromancer**
+        - Shows available revives count
+        - Display cooldown & ready states
+    - **Detective**
+        - Display cooldown & ready states
+    - **Judge**
+        - Display required price
+        - Display cooldown & ready states
+- New proning mechanic, allowing players to crawl on the ground with the <kbd>C</kbd> key, with a configurable keybind option to switch between **Hold** and **Toggle** modes (Default: Toggle)
 - New unified player name renderer, replacing the separate Wathe and HarpyModLoader name overlays:
-    - Spectators can see the current role, modifier(s), player name, pronouns, Killer Cohort label, and some
-      role/modifier-specific labels, all in one shared adaptive overlay
+    - Spectators can see the current role, modifier(s), player name, pronouns, Killer Cohort label, and some role/modifier-specific labels, all in one shared adaptive overlay
 - New inventory ability row pagination system
-    - Instead of splitting player picker rows into multiple lines, rows now fold into multiple pages when there are
-      more than 12 players, keeping them on a single line. This should fix rows going off-screen, notably the
-      **Guesser** player picker row
+    - Instead of splitting player picker rows into multiple lines, rows now fold into multiple pages when there are more than 12 players, keeping them on a single line. This should fix rows going off-screen, notably the **Guesser** player picker row
 - New creative item:
     - **Copy Position** (@yoy333)
         - Left-click to switch between point and box modes
@@ -84,42 +144,46 @@
 - Pressing the inventory key while spectating now opens the Guidebook screen
 - Visual debugger showing every configured spawn position (Lobby, Ready Area, and Play Area)
 - GitHub issue templates and contributor guidelines
+- Added Veil support and dependency (WIP)
 
 ### Changed
 
-- **Breaking:** simplified the client and server config accessors and switched to pretty-printed JSON configuration
-  files. Old config files and saved presets are no longer supported
-- **Breaking:** refactored a large part of the project's codebase and packages to improve maintainability and
-  readability, which may break other mods that depend on Wathe: Extended's code
-- Improved optional add-on compatibility: mixins for optional add-ons are now skipped when the corresponding mod is
-  absent, fixing related crashes (#100)
+- Simplified the client and server config accessors and switched to pretty-printed JSON configuration files. Old config files and saved presets are no longer supported
+- Refactored a large part of the project's codebase and packages to improve maintainability and readability, which may break other mods that depend on Wathe: Extended's code
+- Improved optional add-on compatibility: mixins for optional add-ons are now skipped when the corresponding mod is absent, fixing related crashes (#100)
+- Ported **Sodium 0.8** support to **Wathe 1.4**
+    - Vanilla and Sodium now skip moving scenery outside the camera view. Sodium also skips block faces that point away from the camera, using each section's position as it moves past the train Benchmark went from about **~80 FPS** on Sodium `0.6` to **~270 FPS** on Sodium `0.8` and with the optimization enabled
+      > Credits to **[zn0n3](https://github.com/zn0n3)** for the original work in [Update to Sodium 0.8 & "Major" performance improvements #147](https://github.com/doctor4t/Wathe/pull/147), which introduced the screen-shake transform, moving-scenery and block-face culling, and section-based terrain graph updates.
+      > Wathe: Extended adapted thoses algorithms and the mixin targets with MixinSquared, rewrote the vanilla rendering hooks and Sodium buffer handling, and added its own Iris shader behavior and compatibility checks for Wathe 1.4.
+- Reworked **Avaricious** role:
+    - Use the ability key to activate ***Pickpocket*** and earn coins for each nearby living innocent
+    - Cooldown, income, range, and multiplier increase per remaining alive players are configurable.
+    - Remaining innocents player tiers are fixed. At the default settings, each nearby innocent pays **30 coins** while more than 2/3 of the starting innocents are alive, **45 coins** at or below 2/3, and **60 coins** at or below 1/3.
+    - New ability HUD replaces the action-bar timer with the bound key and remaining cooldown.
+- Role ability & HUD tips improvements:
+    - Now show the remaining cooldown or required coin price above a "Not Ready" label
+    - Abilities that requires a specific conditions to be triggered will stay gray until its condition is reached, which will turn green
+    - The **Detective** ability now uses <kbd>RMB</kbd> instead of the default ability key, making it similar to the **Thief**, **Necromancer** and **Vulture** abilities
+- *Revolvers* no longer drops after shooting at players having a ***Defense Shield*** and shooting at the **Cook**'s *Pan*
 - World protection improvements:
     - Players can no longer break or place blocks inside the lobby, ready, and play area boundaries
-    - Added Wathe's Privacy Glasses and the blocks from [Wathe Extra Items](https://modrinth.com/mod/watheextraitems)
-      and [WathExtras](https://modrinth.com/mod/wathextras) to the list of protected blocks
+    - Added Wathe's Privacy Glasses and the blocks from [Wathe Extra Items](https://modrinth.com/mod/watheextraitems) and [WathExtras](https://modrinth.com/mod/wathextras) to the list of protected blocks
 - Changed and added some visual effects:
     - A vignette now darkens the screen edges of the **Introverted** when inside a crowd of players
-    - A vignette now darkens the screen edges of depressed players, increasing in intensity over time while
-      depressed and disappearing once the player is no longer depressed
+    - A vignette now darkens the screen edges of depressed players, increasing in intensity over time while depressed and disappearing once the player is no longer depressed
     - Improved Last Stand vignette rendering and coloring
 - Custom plushie sounds now use a randomized pitch when squashed (yes, even Ish's meow)
-- Changed the `/pronouns set <field>` command to allow selecting a target with `/pronouns set <field> [target]`,
-  primarily made for testing and available to OP players only
-- Abstracted custom slot texture replacements to use one shared grayscale texture, tinted with a color mask based on
-  the current role's color
-- Set an ordering on lobby items and creative utility items: the Guidebook is always given in the first slot, followed
-  by the Teleport to Ready Area item. Creative items are now always given on the opposite side of the hotbar
-- The **Morphling** ability row now stays visible when the ability is triggered; its buttons are grayed out and not
-  interactable
+- Changed the `/pronouns set <field>` command to allow selecting a target with `/pronouns set <field> [target]`, primarily made for testing and available to OP players only
+- Abstracted custom slot texture replacements to use one shared grayscale texture, tinted with a color mask based on the current role's color
+- Set an ordering on lobby items and creative utility items: the Guidebook is always given in the first slot, followed by the Teleport to Ready Area item. Creative items are now always given on the opposite side of the hotbar
+- The **Morphling** ability row now stays visible when the ability is triggered; its buttons are grayed out and not interactable
 - Added in-line enabled/disabled icons in the configuration screen for roles & modifiers states (@Albarnie)
 - Presets now saves map variables, allowing for multiple maps presets within the same world (#78)
 - Role and modifier group headers now show an enabled or disabled icon that updates as soon as the toggle changes (@Albarnie)
 - Updated Chinese translation (@haiman233)
-- Updated Gradle to `9.9.0`
+- Updated Gradle to `9.9.2`
 - Updated Fabric Loader to `0.20.1`
 - Updated Fabric Loom to `1.19.4`
-    - > [!WARNING]
-      > The project now requires **Java 25**. Gradle itself still runs on **Java 21** to compile it.
 - Updated Fabric API support to `0.116.17`
 - Updated Stupid Express support to `2026.10.1-h1.4`
     - [Stupid Express Changelog](https://modrinth.com/mod/stupid-express/version/2026.10.1-h1.4)
@@ -131,44 +195,39 @@
 
 - Removed the mood HUD shaking animations when the **Introverted** was inside a crowd of players
 - Reverted the mixin patches for Stupid Express stale imports and the **Lovers** modifier spectator crash
-- Removed the RTP management creative items (**Create RTP Slot** and **Trigger RTP**) in favor of the **Copy Position**
-  item
-- Removed custom Minecraft asset textures, in favor of them being bundled within the modpack rather than the mod
-  itself
+- Removed the RTP management creative items (**Create RTP Slot** and **Trigger RTP**) in favor of the **Copy Position** item
+- Removed custom Minecraft asset textures, in favor of them being bundled within the modpack rather than the mod itself
 - YACL integration and dependency
 
 ### Fixed
 
-- Configured map effects not applying correctly at game start, and the default gamemode not being restored correctly
-  after Secret Murder rounds and server restarts
+- Configured map effects not applying correctly at game start, and the default gamemode not being restored correctly after Secret Murder rounds and server restarts
 - Secret Murder chance option not being synced with Wathe's world NBT setting; it now follows that setting
-- Killer Cohort overlay appearing for roles that shouldn't see it (**Arsonist**, **Executioner**, **Jester**, etc.)
-  (#99)
+- Killer Cohort overlay appearing for roles that shouldn't see it (**Arsonist**, **Executioner**, **Jester**, etc.) (#99)
 - **Dreamer** having access to Instinct
 - **Licensed Villain** dropping their *Revolver* when shooting innocents
 - **Introverted** modifier being assigned to the **Licensed Villain**
 - **Recaller** ability not teleporting them if they were seated
 - **Swapper** ability not teleporting one of the selected players if they were seated
 - Players' stamina not being reset to maximum when a game starts
-- Players sitting outside the ready area when a game starts being put into the game instead of being set as
-  spectators (#84)
+- Players sitting outside the ready area when a game starts being put into the game instead of being set as spectators (#84)
 - Wathe Extra Items mixin that randomizes enabled items at round start not being applied (@yoy333)
 - **Mimic** and **Awesome Binglus** being able to see Killer Cohorts (#105)
-- `poisonedTicks` and `initialPoisonedTicks` not being triggered and updated upon consuming poisoned drinks or food,
-  which broke poison methods (#102)
+- `poisonedTicks` and `initialPoisonedTicks` not being triggered and updated upon consuming poisoned drinks or food, which broke poison methods (#102)
 - Guidebook Game Guide tab state icons being drawn next to entries
-- Lobby items (Guidebook, Teleport to Ready Area) and creative utility items being duplicated when picking them up
-  with the cursor
+- Lobby items (Guidebook, Teleport to Ready Area) and creative utility items being duplicated when picking them up with the cursor
 - Newly converted killers and players revived by the **Necromancer** missing their phones when a **Hacker** is in play (#115)
 - **Physician** Poison Sense ability not working with players that have been infected by the **Infected** (#114)
 - **Licensed Villain** compatibility with the limited Instinct mechanic
 - Various wrong, outdated and missing Guidebook entries (#116)
 - **Licensed Villain** triggering **Jester** psychosis instead of killing them on sight (#122)
 - Players joining mid-round not being placed at the spectator spawn point and added to the spectators' voice chat group (#123)
+- Dead players staying in the spectators voice chat group after being revived (or when switching gamemode)
 - Players briefly seeing inside each other's heads when swapped by the **Swapper** (#124)
 - Players revived by the **Necromancer** briefly appearing where they were spectating before reappearing at their body (#124)
 - Sleeping players staying asleep after getting swapped by the **Swapper** and returning to the bed position when waking up
 - **Guesser** player picker missing its labels, pagination system and role picker list for the **Necromancer** when its shop is disabled
+- Ability tips not being properly hidden when the "Show HUD" option is disabled and when spectating
 
 ## [stable-3.8.141] - Sep 27, 2026
 
@@ -181,7 +240,7 @@
     - **Lobby Time** (Day, Night, Sundown)
     - **Game Duration** (Default: 10m)
     - **Use Generic Map Effect** (Default: False)
-      <br> *Intended for use with custom maps.*
+      *Intended for use with custom maps.*
 - New configurable option:
     - **Secret Murder Rounds Chance** (Default: 0%)
 - Preset manager improvements:
@@ -192,20 +251,15 @@
 
 ### Changed
 
-- Secret Murder rounds now inherit the Modded ruleset by default when the active gamemode is Murder (Modded). If the
-  base Murder gamemode is active instead, Secret Murder rounds are played without modded roles or modifiers
-- Instinct configuration values are now defined in ticks and displayed as seconds (previously percentages) in the
-  configuration screen
-- Fog, Snowflakes, and HUD settings are now fully client-side and can be adjusted between rounds by any player via the
-  Client configuration category
+- Secret Murder rounds now inherit the Modded ruleset by default when the active gamemode is Murder (Modded). If the base Murder gamemode is active instead, Secret Murder rounds are played without modded roles or modifiers
+- Instinct configuration values are now defined in ticks and displayed as seconds (previously percentages) in the configuration screen
+- Fog, Snowflakes, and HUD settings are now fully client-side and can be adjusted between rounds by any player via the Client configuration category
 
 ### Fixed
 
 - **Phantom** ability cooldown defaulting to 0 seconds instead of 60 seconds
-- **Dreamer** not receiving a new *Dream Imprint* after successfully saving a player from a hit, which could prevent
-  them from converting into a Killer role when more than 2 players needed to be imprinted
-- **Dreamer** role conversion always resulting in **Cleaner**; it now correctly converts into a random enabled Killer
-  role
+- **Dreamer** not receiving a new *Dream Imprint* after successfully saving a player from a hit, which could prevent them from converting into a Killer role when more than 2 players needed to be imprinted
+- **Dreamer** role conversion always resulting in **Cleaner**; it now correctly converts into a random enabled Killer role
 - Ability UI text still being displayed while spectating
 - "Killer Cohorts" text not being drawn when looking at other Killers and some Killer-aligned Neutrals
 - **Thief** not being affected by the new Instinct mechanic
@@ -219,12 +273,9 @@
 ### Added
 
 - Configuration preset manager, found in the configuration screen under the "Presets" category:
-    - Presets store every value from the current config file, meaning anything under the "Map" or "Client" categories
-      is excluded
-    - Presets are stored server-side, so any player with full access to the configuration screen can load or delete
-      them
-- **Game Guide** tab in the Guidebook, providing an in-game reference for the game's mechanics, features, and how
-  gameplay works
+    - Presets store every value from the current config file, meaning anything under the "Map" or "Client" categories is excluded
+    - Presets are stored server-side, so any player with full access to the configuration screen can load or delete them
+- **Game Guide** tab in the Guidebook, providing an in-game reference for the game's mechanics, features, and how gameplay works
 - Option to change the Instinct keybind activation method: **Hold** or **Toggle** (Default: Hold)
 - Reworked Instinct mechanic, so it now plays a meaningful role for Killers and Neutrals:
     - Instinct is no longer unlimited (Default: 60s)
@@ -247,10 +298,8 @@
 
 - Updated Wathe to `1.4.1-1.21.1`
     - [Wathe Changelog](https://modrinth.com/mod/wathe/version/1.4-1.21.1)
-- Updated the "Backfire Chance" configuration screen option to be compatible with the new backfire-per-innocent-kill
-  mechanic
-- Replaced some raw **float** / **integer** settings with **sliders** on the configuration screen, which are slightly
-  less flexible but more accessible
+- Updated the "Backfire Chance" configuration screen option to be compatible with the new backfire-per-innocent-kill mechanic
+- Replaced some raw **float** / **integer** settings with **sliders** on the configuration screen, which are slightly less flexible but more accessible
 - Updated `README.md`
 
 ### Fixed
@@ -271,28 +320,25 @@
 
 - Creative, OP-only items to help set up and test a map:
     - **Create RTP Slot**
-        - Saves your current position and rotation as a new random teleportation slot, as long as you are standing
-          inside the Ready Area
+        - Saves your current position and rotation as a new random teleportation slot, as long as you are standing inside the Ready Area
     - **Trigger RTP**
         - Teleports every player to the registered teleportation slots
         - Useful when players are slow to board the train
     - **Add Players** / **Remove Players**
-        - Spawns and despawns fake players to test the game with (requires the [Carpet](https://modrinth.com/mod/carpet)
-          mod)
+        - Spawns and despawns fake players to test the game with (requires the [Carpet](https://modrinth.com/mod/carpet) mod)
 - New configurable options:
     - **Passive Income**
         - **Base Passive Income**
-          <br> *Changes the amount of coins granted by the vanilla passive income.*
+          *Changes the amount of coins granted by the vanilla passive income.*
         - **Adjust Passive Income**
-          <br> *When enabled, passive income scales with the distance to the nearest player (applies to non-Innocents
-          only).*
+          *When enabled, passive income scales with the distance to the nearest player (applies to non-Innocents only).*
         - **Max Passive Income Distance** (Default: 10)
-          <br> *Distance in blocks from the nearest player at which the scaled passive income drops to zero.*
+          *Distance in blocks from the nearest player at which the scaled passive income drops to zero.*
         - **Minimum Passive Income** (Default: 0)
-          <br> *Lower bound applied to the scaled passive income, so distant players still earn something.*
+          *Lower bound applied to the scaled passive income, so distant players still earn something.*
     - **Morphling**
         - **Morph Psychosis**
-          <br> *Insane players see morphed players as their real selves.*
+          *Insane players see morphed players as their real selves.*
     - **Bartender**
         - **Defense Vial Price** and **Defense Maximum Time**
     - **Trapper**
@@ -324,31 +370,26 @@
 
 ### Added
 
-- **Items** tab inside the Wathe: Extended configuration screen, letting you view and edit the prices and cooldowns of
-  every usable item from Wathe and supported add-ons
+- **Items** tab inside the Wathe: Extended configuration screen, letting you view and edit the prices and cooldowns of every usable item from Wathe and supported add-ons
 - `/pronouns clear <targets>` command, allowing OP players to clear other players' pronouns (@Basinity)
 - **Teleport to Scenery** item for creative OP players, teleporting them to the Spectator Spawn Position upon use
 - Moquette block color variants
 - HUD elements for the **Arsonist**, now showing the number of doused players required before being able to ignite
 - New configurable options:
     - **Kill Increase Time**
-      <br> *Changes the number of seconds added to the timer when a Killer gets a kill.*
+      *Changes the number of seconds added to the timer when a Killer gets a kill.*
     - **Jump Mode**
-      <br> *Changes the behavior of the jump restriction mechanic: **Default**, **Lobby Only**, or **Everywhere**.*
+      *Changes the behavior of the jump restriction mechanic: **Default**, **Lobby Only**, or **Everywhere**.*
     - **Item Prices & Cooldowns**
-      <br> *Configurable prices and cooldowns for every shop item from Wathe and supported add-ons (see the "Items"
-      tab in the configuration screen).*
+      *Configurable prices and cooldowns for every shop item from Wathe and supported add-ons (see the "Items" tab in the configuration screen).*
     - **Role Abilities**
         - **Cancel Ability** for the **Phantom** and **Morphling**
-          <br> *Allows them to cancel their ability at any time by pressing the ability key again, instead of waiting
-          for the full duration to end.*
+          *Allows them to cancel their ability at any time by pressing the ability key again, instead of waiting for the full duration to end.*
         - **Ability duration** for the **Phantom** and **Morphling**
         - **Ability cooldown** for the **Phantom** and **Morphling**
 - New optional mechanic: **Last Stand**
-    - If enabled, this changes the behavior of any remote death mechanic (e.g. a correct **Guesser** guess, a **Voodoo**
-      trigger on a Voodoo Doll, or **Lovers** heartbreak).
-      <br> Instead of being killed immediately, the damned player is notified and has a short period of time before
-      they actually die (Default: 30s)
+    - If enabled, this changes the behavior of any remote death mechanic (e.g. a correct **Guesser** guess, a **Voodoo** trigger on a Voodoo Doll, or **Lovers** heartbreak).
+      Instead of being killed immediately, the damned player is notified and has a short period of time before they actually die (Default: 30s)
 - New Guidebook entries:
     - **Awesome Binglus**
     - **The Insane Damned Paranoid Killer**
@@ -359,13 +400,11 @@
 ### Changed
 
 - Major rework of the configuration screen:
-    - Role- and modifier-specific options are now grouped into their own groups within the "Roles" and "Modifiers"
-      tabs, instead of being mixed together in the "Game" category
+    - Role- and modifier-specific options are now grouped into their own groups within the "Roles" and "Modifiers" tabs, instead of being mixed together in the "Game" category
     - Several visual and readability improvements
     - Renamed some options and descriptions to make it clearer what they do
 - Using the inventory key while inside the Guidebook screen now closes it
-- Improved item tooltips: they now explain more clearly what an item does and how to use it, and show styled
-  cooldowns where applicable
+- Improved item tooltips: they now explain more clearly what an item does and how to use it, and show styled cooldowns where applicable
 - Gameplay balancing:
     - Roles:
         - **Hunter**
@@ -376,8 +415,7 @@
             - The Pill is now invisible in hand to other players
         - **Cleaner**
             - No longer receives bonus coins by default for using the Sulfuric Acid Barrel on dead bodies (configurable)
-            - The bonus coin value for using the Sulfuric Acid Barrel on dead bodies is now configurable (Default: 50
-              coins)
+            - The bonus coin value for using the Sulfuric Acid Barrel on dead bodies is now configurable (Default: 50 coins)
         - **Awesome Binglus**
             - Now starts with 4 Notes
             - Gains 50 coins per completed task
@@ -385,19 +423,16 @@
             - Can stack up to 64 Notes
             - Can see Notes through walls using Instinct
         - **Morphling**
-            - Can now cancel their ability at any time by pressing the ability key again, instead of waiting for the
-              full duration to end
+            - Can now cancel their ability at any time by pressing the ability key again, instead of waiting for the full duration to end
         - **Phantom**
-            - Can now cancel their ability at any time by pressing the ability key again, instead of waiting for the
-              full duration to end
+            - Can now cancel their ability at any time by pressing the ability key again, instead of waiting for the full duration to end
     - Items:
         - **Grenade**
             - Is now put on cooldown after being thrown, preventing players from spamming it (Default: 1m30s)
 
 ### Removed
 
-- [WathExtras](https://modrinth.com/mod/wathextras)' LGBTQIA+ Pride-themed cocktail assets. Make sure to check out
-  their mod!
+- [WathExtras](https://modrinth.com/mod/wathextras)' LGBTQIA+ Pride-themed cocktail assets. Make sure to check out their mod!
 
 ### Fixed
 
@@ -405,15 +440,11 @@
 - Tasks not being completed even though the player had performed the required action
 - *Grenade* not being put on cooldown after being thrown
 - **Guesser** player picker row having a gap if the **Mimic** was present in a game
-- **Guesser** player picker row not wrapping into multiple rows when there were too many players in a game, causing it
-  to overflow off-screen
-- **Initiate** not correctly converting to **Amnesiac** when the other Initiate died from self-inflicted causes or was
-  killed by a non-Initiate, and the surviving **Initiate** not converting either in those cases (#52, #58)
+- **Guesser** player picker row not wrapping into multiple rows when there were too many players in a game, causing it to overflow off-screen
+- **Initiate** not correctly converting to **Amnesiac** when the other Initiate died from self-inflicted causes or was killed by a non-Initiate, and the surviving **Initiate** not converting either in those cases (#52, #58)
 - Neutral roles converting into Killer roles that were disabled in the configuration (#60, #68)
-- Role announcement displaying a different role than the one the player actually has after converting into a
-  different role
-- Role announcement displaying a different role than the one the player actually has when using the `/forceRole`
-  command
+- Role announcement displaying a different role than the one the player actually has after converting into a different role
+- Role announcement displaying a different role than the one the player actually has when using the `/forceRole` command
 - Pronouns not switching to the morphed player's pronouns when using the **Morphling** ability (#69)
 - **Introverted** modifier effect being active before receiving the first task of a game
 - Moquette block face culling issues (#57)
@@ -456,14 +487,11 @@
 
 - Improved inventory ability UIs:
     - New slot textures for each role's ability rows, depending on the role
-    - **Bodymaker** and **Guesser** UIs now show a clickable list of *every available* role you can choose from,
-      instead of requiring you to type them
+    - **Bodymaker** and **Guesser** UIs now show a clickable list of *every available* role you can choose from, instead of requiring you to type them
     - Rows are now split into multiple rows when they start to overflow off-screen
-    - Updated row placements to avoid overlapping with other UI elements (e.g. the **Guesser** row overlapping with
-      the player's role ability row)
+    - Updated row placements to avoid overlapping with other UI elements (e.g. the **Guesser** row overlapping with the player's role ability row)
     - Added labels above each ability row to clarify what the row is for inside the inventory screen
-    - Updated in-game HUD ability tip text styles to be more consistent and simple (e.g. cooldown, price, ready
-      state)
+    - Updated in-game HUD ability tip text styles to be more consistent and simple (e.g. cooldown, price, ready state)
 - Improved Kin's Wathe stamina bar visuals
 - Centralized the creative tab for Wathe: Extended blocks and items
 - Gameplay balancing:
@@ -473,8 +501,7 @@
             - The Deep Cleaning ability is now completely disabled under 10 players by default
         - **Bodymaker**
             - Fake Noisemaker bodies now glow when created
-            - The sound matching the chosen death reason is now played when the body is created (e.g. Revolver
-              sound, Grenade sound)
+            - The sound matching the chosen death reason is now played when the body is created (e.g. Revolver sound, Grenade sound)
         - **Bartender**
             - Default Maximum Defense Vials is now 1
             - Default Defense Vial price is now 200 coins
@@ -483,12 +510,10 @@
         - **Amnesiac**
             - No longer glows a different color to Killers by default
         - **Arsonist**
-            - By default, the game now continues even after all Killers have been eliminated, and victory requires
-              eliminating every player
+            - By default, the game now continues even after all Killers have been eliminated, and victory requires eliminating every player
     - Modifiers:
         - **Lovers**
-            - When the **Forbidden Lovers** option is enabled, the chance of having Lovers in the next game is
-              reduced by 75% (configurable)
+            - When the **Forbidden Lovers** option is enabled, the chance of having Lovers in the next game is reduced by 75% (configurable)
             - Lovers now see each other glowing through walls by default
         - **Taxed**
             - Tax no longer affects passive income
@@ -528,14 +553,13 @@
 - **Show Chat During Game** toggle in the configuration screen
     - Players cannot open the chat input or send messages/commands while in a game
     - Server admins (Permission Level >= 2) retain full chat and command access during a game
-- A new ***very special*** plushie :3 (thanks to [@Celemimphar](https://github.com/celemimphar/) for the amazing
-  model and texture!)
+- A new ***very special*** plushie :3 (thanks to [@Celemimphar](https://github.com/celemimphar/) for the amazing model and texture!)
 - New modifiers:
     - **Introverted** (suggested by @koniri.)
     - **Taxed** (suggested by @shxnji)
     - **Adaptive** (suggested by @koniri.)
 - **Lovers**: new configurable alternative option, **Forbidden Lovers** (suggested by @.anisla.)
-  <br> *The Lovers pair is always one Killer and one non-Killer when this option is enabled.*
+  *The Lovers pair is always one Killer and one non-Killer when this option is enabled.*
 - **Starstruck**: new ability effect particles and a new particle trail while the ability is active
 
 ### Changed
@@ -555,13 +579,10 @@
 - **Executioner** converting into a Killer when their target is attacked while protected by a Defense Shield (#18)
 - Dead players being automatically revived when disconnecting and reconnecting during an active game (#33)
 - Current task being reset to a new one when a player disconnects and reconnects (#34)
-- Role and modifier Enabled/Disabled icons in the Guidebook not being synchronized correctly for non-operator
-  players (#36)
+- Role and modifier Enabled/Disabled icons in the Guidebook not being synchronized correctly for non-operator players (#36)
 - Revived players not receiving their role's starting items when revived by the **Necromancer** (#40)
-- Roles such as **Executioner** and **Initiate** (and any other role that converts into a Killer role based on its
-  goal or condition) being able to convert into a Killer role that is disabled in the configuration (@mikrokimos)
-- Players being able to pick up a second gun from the ground by moving their existing gun with the cursor via the
-  inventory screen
+- Roles such as **Executioner** and **Initiate** (and any other role that converts into a Killer role based on its goal or condition) being able to convert into a Killer role that is disabled in the configuration (@mikrokimos)
+- Players being able to pick up a second gun from the ground by moving their existing gun with the cursor via the inventory screen
 - Status effects persisting after a game ended
 - Blood particles remaining after using Body Bags
 
@@ -570,8 +591,7 @@
 ### Added
 
 - Client-side options category within the configuration screen, accessible by anyone through the pause menu
-- Server-side options categories within the configuration screen, accessible by server admins (Permission Level 2)
-  through the pause menu
+- Server-side options categories within the configuration screen, accessible by server admins (Permission Level 2) through the pause menu
 - **Close** button in the Guidebook
 - **Lobby Area** map variable
 - Visual debuggers that can be enabled to show boundaries and placement (#26):
@@ -614,16 +634,13 @@
     - *Tape*
 - Coroner Instinct and Conductor Instinct are now disabled by default
 - Reworked the configuration screen layout to be more intuitive and better organized
-- Improved the World Protection function, which now applies only within the MapVariables areas (playArea, lobbyArea,
-  readyArea)
+- Improved the World Protection function, which now applies only within the MapVariables areas (playArea, lobbyArea, readyArea)
 - RTP slots can now only be created inside the readyArea
 - Improved RTP slot management: IDs are now constant and no longer change when other slots are deleted
 - Reworked the Wathe: Extended command tree parents
 - **Guidebook UI improvements:**
-    - Role item lists are now fully complete, covering everything a role can purchase or receive at the start of a
-      game
-    - Rewrote many entry descriptions to be more accurate and easier to understand, better explaining what roles and
-      modifiers do
+    - Role item lists are now fully complete, covering everything a role can purchase or receive at the start of a game
+    - Rewrote many entry descriptions to be more accurate and easier to understand, better explaining what roles and modifiers do
 - Improved hit detection for the *Blowgun*, *Hunting Knife*, and *Pan*
 
 ### Removed
@@ -649,8 +666,7 @@
 
 ## [stable-3.0.132] - Feb 28, 2026
 
-Stable release! This update introduces a wide range of new content, improvements, and fixes, including the brand-new
-**Wathe: Extended** mod.
+Stable release! This update introduces a wide range of new content, improvements, and fixes, including the brand-new **Wathe: Extended** mod.
 
 > [!WARNING]
 > **This update may break older instances of the modpack!**
@@ -692,8 +708,7 @@ Stable release! This update introduces a wide range of new content, improvements
 
 ### Changed
 
-- The default Letter item and Starry Express's Guidebook have been replaced with a brand new, redesigned Guidebook
-  item and UI **(WIP)**
+- The default Letter item and Starry Express's Guidebook have been replaced with a brand new, redesigned Guidebook item and UI **(WIP)**
 - Improved logic for randomized player teleportation at the start of a game
 - Gameplay balancing:
     - **Amnesiac**
@@ -706,8 +721,7 @@ Stable release! This update introduces a wide range of new content, improvements
         - Victory now requires eliminating every player
         - The game now continues even after all Killers have been eliminated
     - Removed *Poison* from the **Executioner** and **Vulture** upon converting into a Killer
-    - Players who drop their Revolver after shooting an innocent can no longer pick up another one for the rest of
-      the game
+    - Players who drop their Revolver after shooting an innocent can no longer pick up another one for the rest of the game
 
 ### Fixed
 
