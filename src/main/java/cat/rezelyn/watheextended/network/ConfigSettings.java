@@ -78,6 +78,8 @@ public final class ConfigSettings {
             integer("kinswathe.DetectiveAbilityCooldown", 90);
     public static final RuntimeSetting<Integer> KINSWATHE_DETECTIVE_ABILITY_PRICE =
             integer("kinswathe.DetectiveAbilityPrice", 200);
+    public static final RuntimeSetting<Boolean> KINSWATHE_PHYSICIAN_SELF_HEAL =
+            bool("kinswathe.PhysicianSelfHeal", true);
     public static final RuntimeSetting<Boolean> KINSWATHE_DISABLE_PHYSICIAN_DEATH_REASON =
             bool("kinswathe.DisablePhysicianDeathReason", false);
     public static final RuntimeSetting<Integer> KINSWATHE_DREAMER_INITIAL_ITEM_QUANTITY =

@@ -59,6 +59,8 @@
     "item.ItemRendererAccessor",
     "item.ItemRendererMixin",
     "item.ItemTooltipsMixin",
+    "item.MedicalKitCooldownTooltipMixin",
+    "item.MedicalKitInputMixin",
     "item.MedicalKitVisibilityMixin",
     "item.ModelLoaderMixin",
     "keybinds.AbilityKeyMixin",

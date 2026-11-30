@@ -104,6 +104,10 @@ public final class ConfigHelper {
         () -> ConfigUtils.readBool(CONFIG_CLASS, "HackerHasShop", true),
         value -> ConfigHelper.setHackerHasShop(null, value));
     ConfigSchema.global(
+        ConfigSettings.KINSWATHE_PHYSICIAN_SELF_HEAL,
+        () -> WatheExtendedServerConfig.physicianSelfHeal,
+        ConfigHelper::setPhysicianSelfHeal);
+    ConfigSchema.global(
         ConfigSettings.KINSWATHE_DISABLE_PHYSICIAN_DEATH_REASON,
         () -> WatheExtendedServerConfig.disablePhysicianDeathReason,
         ConfigHelper::setDisablePhysicianDeathReason);
@@ -388,6 +392,11 @@ public final class ConfigHelper {
 
   public static int getPhysicianPillPrice(World world) {
     return ConfigSettings.KINSWATHE_PHYSICIAN_PILL_PRICE.get();
+  }
+
+  public static void setPhysicianSelfHeal(boolean value) {
+    if (!isLoaded()) return;
+    WatheExtendedServerConfig.set("physicianSelfHeal", value);
   }
 
   public static boolean getDisablePhysicianDeathReason() {

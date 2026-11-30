@@ -4,6 +4,8 @@
   "package": "cat.rezelyn.watheextended.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "item.ItemCooldownEntryAccessor",
+    "item.ItemCooldownManagerAccessor",
     "hud.DrawContextAccessor"
   ],
   "injectors": {

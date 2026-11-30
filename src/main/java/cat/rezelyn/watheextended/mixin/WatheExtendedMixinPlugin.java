@@ -100,6 +100,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
   private static final Set<String> KINS_WATHE_MIXINS =
       Set.of(
           "client.hud.DreamImprintOverlayMixin",
+          "client.item.MedicalKitCooldownTooltipMixin",
+          "client.item.MedicalKitInputMixin",
           "client.item.MedicalKitVisibilityMixin",
           "client.game.roles.bodymaker.BodymakerRolePickerMixin",
           "client.game.roles.detective.DetectiveAbilityKeyMixin",
@@ -120,6 +122,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
           "game.roles.dreamer.DreamerImprintRecoveryMixin",
           "game.roles.dreamer.DreamerKillerConversionMixin",
           "game.roles.jester.JesterGunshotMixin",
+          "game.roles.physician.MedicalKitSelfHealMixin",
           "game.roles.physician.PhysicianInfectionAlertMixin",
           "game.roles.robot.RobotAbilityMixin",
           "game.shop.AddonsPlayerShopComponentMixin",

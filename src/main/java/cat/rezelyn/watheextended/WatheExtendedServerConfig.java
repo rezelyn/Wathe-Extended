@@ -80,6 +80,7 @@ public final class WatheExtendedServerConfig {
   // Dreamer
   public static boolean dreamerImprintNotificationEnabled = true;
   // Physician
+  public static boolean physicianSelfHeal = true;
   public static boolean disablePhysicianDeathReason = false;
 
   // MODIFIERS

@@ -475,6 +475,16 @@ public class AddonsConfigCommand {
                                               IntegerArgumentType.getInteger(context, "value"))))))
 
               .then(
+                  CommandManager.literal("setPhysicianSelfHeal")
+                      .then(
+                          CommandManager.argument("enabled", BoolArgumentType.bool())
+                              .executes(
+                                  update(
+                                      context ->
+                                          cat.rezelyn.watheextended.api.config.kinswathe
+                                              .ConfigHelper.setPhysicianSelfHeal(
+                                              BoolArgumentType.getBool(context, "enabled"))))))
+              .then(
                   CommandManager.literal("setDisablePhysicianDeathReason")
                       .then(
                           CommandManager.argument("enabled", BoolArgumentType.bool())

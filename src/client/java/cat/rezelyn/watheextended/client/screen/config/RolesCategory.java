@@ -481,6 +481,15 @@ public final class RolesCategory {
       case "kinswathe:physician" -> {
         if (!cat.rezelyn.watheextended.api.config.kinswathe.ConfigHelper.isLoaded()) return;
         builder.option(
+            ConfigSettings.KINSWATHE_PHYSICIAN_SELF_HEAL.key(),
+            option ->
+                option
+                    .name(text("category.roles.opt.physician.selfheal"))
+                    .description(text("category.roles.opt.physician.selfheal.desc"))
+                    .defaultValue(ConfigSettings.KINSWATHE_PHYSICIAN_SELF_HEAL.fallback())
+                    .controller(Controllers.bool(true))
+                    .formatter(ConfigText::onOff));
+        builder.option(
             ConfigSettings.KINSWATHE_DISABLE_PHYSICIAN_DEATH_REASON.key(),
             option ->
                 option
