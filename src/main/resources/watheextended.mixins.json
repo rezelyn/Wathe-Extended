@@ -41,6 +41,7 @@
     "game.item.GrenadeItemUseMixin",
     "game.item.ThiefItemRulesMixin",
     "game.modifiers.AdaptiveModifierGameFunctionsMixin",
+    "game.modifiers.CivilianGuesserMixin",
     "game.modifiers.TaxedModifierGameFunctionsMixin",
     "game.mood.DepressedAbilityMixin",
     "game.mood.DepressedPlayerMixin",

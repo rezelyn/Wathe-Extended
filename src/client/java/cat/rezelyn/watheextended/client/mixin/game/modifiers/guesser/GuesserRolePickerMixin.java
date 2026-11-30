@@ -6,6 +6,7 @@ import cat.rezelyn.watheextended.client.widget.PlayerRowLayout;
 import cat.rezelyn.watheextended.client.widget.PlayerRowPagination;
 import cat.rezelyn.watheextended.client.widget.RolePickerWidget;
 import cat.rezelyn.watheextended.compat.AddonModCompat;
+import cat.rezelyn.watheextended.game.modifiers.guesser.GuesserRoles;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.doctor4t.wathe.api.Role;
@@ -29,7 +30,6 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.text.Text;
 import net.minecraft.world.GameMode;
-import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.client.ui.guesser.GuesserPlayerWidget;
 import org.agmas.noellesroles.packet.GuessC2SPacket;
@@ -54,13 +54,14 @@ public abstract class GuesserRolePickerMixin extends Screen {
   private final Set<GuesserPlayerWidget> watheextended$excludedTargets = new HashSet<>();
   private List<GuesserPlayerWidget> watheextended$guesserPlayerWidgets = List.of();
   private PlayerRowPagination watheextended$guesserPageControl;
+  private boolean watheextended$civilianGuesser;
   private int watheextended$guesserPlayersY;
 
   protected GuesserRolePickerMixin() {
     super(Text.empty());
   }
 
-  private static List<RolePickerWidget.RoleEntry> buildGuesserEntries(boolean guesserIsInnocent) {
+  private static List<RolePickerWidget.RoleEntry> buildGuesserEntries() {
     Map<String, RolesDisplay.RoleDisplay> display = RolesDisplay.get();
 
     List<RolePickerWidget.RoleEntry> killers = new ArrayList<>();
@@ -69,15 +70,7 @@ public abstract class GuesserRolePickerMixin extends Screen {
 
     for (Role role : WatheRoles.ROLES) {
       if (role == null || role.identifier() == null) continue;
-      if (Harpymodloader.SPECIAL_ROLES.contains(role)) continue;
-
-      if (guesserIsInnocent) {
-        if (role.canUseKiller()) continue;
-        try {
-          if (Noellesroles.KILLER_SIDED_NEUTRALS.contains(role)) continue;
-        } catch (Throwable ignored) {
-        }
-      }
+      if (GuesserRoles.excluded(role)) continue;
 
       String id = role.identifier().toString();
       String path = role.identifier().getPath();
@@ -208,6 +201,19 @@ public abstract class GuesserRolePickerMixin extends Screen {
               .filter(GuesserPlayerWidget.class::isInstance)
               .map(GuesserPlayerWidget.class::cast)
               .toList();
+
+      watheextended$civilianGuesser =
+          GameWorldComponent.KEY.get(this.client.world).isInnocent(this.client.player);
+      if (watheextended$civilianGuesser) {
+        for (var widget : watheextended$guesserCandidates) this.remove(widget);
+        var screen = (LimitedInventoryScreen) (Object) this;
+        watheextended$guesserCandidates = this.client.getNetworkHandler().getPlayerList().stream()
+            .filter(entry -> !entry.getProfile().getId().equals(this.client.player.getUuid()))
+            .map(entry -> this.addDrawableChild(
+                new GuesserPlayerWidget(screen, 0, 0, entry.getProfile().getId(), entry)))
+            .toList();
+      }
+
       watheextended$guesserPlayerWidgets = watheextended$guesserCandidates;
       for (var widget : watheextended$guesserPlayerWidgets) {
         PlayerRowPagination.resetWidgetVisibility(widget, true);
@@ -226,12 +232,7 @@ public abstract class GuesserRolePickerMixin extends Screen {
 
       this.remove(roleWidget);
 
-      MinecraftClient client = MinecraftClient.getInstance();
-      boolean guesserIsInnocent =
-          client.player != null
-              && GameWorldComponent.KEY.get(client.player.getWorld()).isInnocent(client.player);
-
-      List<RolePickerWidget.RoleEntry> entries = buildGuesserEntries(guesserIsInnocent);
+      List<RolePickerWidget.RoleEntry> entries = buildGuesserEntries();
 
       int pickerX = this.width / 2 - 100;
       int pickerY = (this.height - 32) / 2 + 32 + 20;
@@ -337,11 +338,12 @@ public abstract class GuesserRolePickerMixin extends Screen {
   private boolean watheextended$isGuesserTarget(UUID uuid) {
     if (uuid == null || this.client == null || this.client.world == null
         || this.client.getNetworkHandler() == null) return false;
-    // Wathe deaths switch the player to spectator mode. The player list carries that update
-    // even when the target is outside entity tracking range.
+
     var entry = this.client.getNetworkHandler().getPlayerListEntry(uuid);
     return entry != null && entry.getGameMode() != GameMode.SPECTATOR
-        && !GameWorldComponent.KEY.get(this.client.world).isRole(uuid, Noellesroles.MIMIC);
+        && (watheextended$civilianGuesser
+            ? !uuid.equals(this.client.player.getUuid())
+            : !GameWorldComponent.KEY.get(this.client.world).isRole(uuid, Noellesroles.MIMIC));
   }
 
   @Unique

@@ -58,6 +58,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
           "fix.InfectedNullGuardMixin",
           "game.AbilityCancelMixin",
           "game.AbilityDurationMixin",
+          "game.modifiers.CivilianGuesserMixin",
           "game.mood.DepressedAbilityMixin",
           "game.shop.ShopEntryBinglusMixin",
           "game.roles.jester.JesterGunshotMixin",
