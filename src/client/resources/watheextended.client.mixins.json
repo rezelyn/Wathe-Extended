@@ -6,7 +6,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "WatheVisualSettingsMixin",
-    "compat.GuidebookButtonMixin",
     "compat.orelib.InlineIconTextMixin",
     "compat.orelib.HeaderIconMixin",
     "compat.sodium.TrainShakeMixin",
@@ -15,6 +14,7 @@
     "compat.sodium.render.ChunkRendererMixin",
     "compat.sodium.render.SectionManagerMixin",
     "compat.sodium.render.TerrainGraphMixin",
+    "compat.starexpress.GuidebookButtonMixin",
     "dev.DebugHudMixin",
     "dev.KeyboardMixin",
     "fix.GraverobberCoronerHudMixin",
