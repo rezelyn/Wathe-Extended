@@ -1,4 +1,4 @@
-package cat.rezelyn.watheextended.client.mixin.game.roles;
+package cat.rezelyn.watheextended.client.mixin.hud;
 
 import cat.rezelyn.watheextended.client.render.hud.inventory.PlayerSlotRenderer;
 import net.fabricmc.api.EnvType;
