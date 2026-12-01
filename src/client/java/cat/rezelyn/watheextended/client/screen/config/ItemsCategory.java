@@ -665,8 +665,8 @@ public class ItemsCategory {
           "items.refreshweaponcooldown",
           group ->
               group
-                  .name(
-                      itemGroup("refreshweaponcooldown", "kinswathe:icon_weapon_cooldown_refresh"))
+                  .name(itemGroup("refreshweaponcooldown", "kinswathe:icon_weapon_cooldown_refresh"))
+                  .description(Text.empty())
                   .option(
                       ConfigSettings.REFRESH_WEAPON_COOLDOWN_PRICE.key(),
                       option ->
@@ -695,8 +695,8 @@ public class ItemsCategory {
           "items.refreshabilitycooldown",
           group ->
               group
-                  .name(
-                      itemGroup("refreshabilitycooldown", "kinswathe:icon_ability_cooldown_refresh"))
+                  .name(itemGroup("refreshabilitycooldown", "kinswathe:icon_ability_cooldown_refresh"))
+                  .description(Text.empty())
                   .option(
                       ConfigSettings.REFRESH_ABILITY_COOLDOWN_PRICE.key(),
                       option ->

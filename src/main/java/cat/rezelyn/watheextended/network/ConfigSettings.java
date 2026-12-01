@@ -442,6 +442,8 @@ public final class ConfigSettings {
             integer("watheextended.sulfuricAcidBarrel.cooldown", 60);
     public static final RuntimeSetting<Boolean> SUPPRESS_ABILITY_VFX_SFX =
             bool("watheextended.suppressAbilityVfxSfx", false);
+    public static final RuntimeSetting<Boolean> PLACED_TRAPS_VISIBLE =
+            bool("watheextended.placedTrapsVisible", true);
     public static final RuntimeSetting<Float> TAXED_COIN_REDUCTION =
             decimal("watheextended.taxed.coinReduction", 0.50f);
     public static final RuntimeSetting<Integer> TAXED_KILL_THRESHOLD =
@@ -458,6 +460,10 @@ public final class ConfigSettings {
 
     public static RuntimeSetting<Float> roleChance(String id) {
         return decimal("watheextended.roleChance." + id, 1.0f);
+    }
+
+    public static RuntimeSetting<Boolean> audibleAbilityCue(Identifier role) {
+        return bool("watheextended.audibleAbilityCues." + role, true);
     }
 
     public static RuntimeSetting<Float> modifierChance(String id) {

@@ -8,6 +8,9 @@ import net.minecraft.util.Identifier;
 
 public class WatheExtendedSounds {
 
+  // Pickpocket has its own event so spatial playback only applies to the ability.
+  public static final SoundEvent PICKPOCKET = register("ability.pickpocket");
+
   // Guidebook SFX
   public static final SoundEvent GUIDEBOOK_OPEN = register("guidebook.open");
   public static final SoundEvent GUIDEBOOK_CLOSE = register("guidebook.close");

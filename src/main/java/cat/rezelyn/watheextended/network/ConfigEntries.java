@@ -2,6 +2,7 @@ package cat.rezelyn.watheextended.network;
 
 import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
+import cat.rezelyn.watheextended.api.AbilityCue;
 import cat.rezelyn.watheextended.api.ModifiersId;
 import cat.rezelyn.watheextended.api.RolesId;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
@@ -128,6 +129,16 @@ public final class ConfigEntries {
         ConfigSettings.SUPPRESS_ABILITY_VFX_SFX,
         () -> WatheExtendedServerConfig.suppressAbilityVfxSfx,
         value -> WatheExtendedServerConfig.set("suppressAbilityVfxSfx", value));
+    ConfigSchema.global(
+        ConfigSettings.PLACED_TRAPS_VISIBLE,
+        () -> WatheExtendedServerConfig.placedTrapsVisible,
+        value -> WatheExtendedServerConfig.set("placedTrapsVisible", value));
+    for (AbilityCue cue : AbilityCue.values()) {
+      ConfigSchema.editorGlobal(ConfigSettings.audibleAbilityCue(cue.role), cue::isPublic, value -> {
+        WatheExtendedServerConfig.audibleAbilityCues.put(cue.role.toString(), value);
+        WatheExtendedServerConfig.save();
+      });
+    }
 
     ConfigSchema.editorGlobal(
         ConfigSettings.SHOOT_INNOCENT_PUNISHMENT_MODE,

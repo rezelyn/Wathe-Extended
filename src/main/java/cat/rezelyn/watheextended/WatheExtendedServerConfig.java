@@ -50,6 +50,8 @@ public final class WatheExtendedServerConfig {
   public static boolean moodDisableSprintingWhenDepressed = true;
   // Suppress ability VFX/SFX
   public static boolean suppressAbilityVfxSfx = false;
+  public static boolean placedTrapsVisible = true;
+  public static Map<String, Boolean> audibleAbilityCues = new LinkedHashMap<>();
   // Kill Time Increase
   public static int killIncreaseTime = 60;
 

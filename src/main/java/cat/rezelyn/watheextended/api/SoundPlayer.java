@@ -2,7 +2,6 @@ package cat.rezelyn.watheextended.api;
 
 import cat.rezelyn.watheextended.WatheExtended;
 import dev.doctor4t.wathe.util.Scheduler;
-import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
 import net.minecraft.network.RegistryByteBuf;
@@ -15,117 +14,126 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
-/** Plays sounds for selected players or at a position in the world. */
+import java.util.UUID;
+
+/**
+ * Plays sounds for selected players or at a position in the world.
+ */
 public final class SoundPlayer {
-  private SoundPlayer() {}
+    public static final float ABILITY_VOLUME = 0.25f;
+    public static final float TRAP_VOLUME = 0.15f;
 
-  public static void toPlayer(
-      ServerPlayerEntity player, SoundEvent sound, float volume, float pitch) {
-    toPlayer(player, sound, SoundCategory.MASTER, volume, pitch);
-  }
-
-  public static void toPlayer(
-      ServerPlayerEntity player,
-      SoundEvent sound,
-      SoundCategory category,
-      float volume,
-      float pitch) {
-    ServerPlayNetworking.send(player, new Payload(sound.getId(), category, volume, pitch));
-  }
-
-  public static void toPlayers(
-      Iterable<? extends ServerPlayerEntity> players, SoundEvent sound, float volume, float pitch) {
-    toPlayers(players, sound, SoundCategory.MASTER, volume, pitch);
-  }
-
-  public static void toPlayers(
-      Iterable<? extends ServerPlayerEntity> players,
-      SoundEvent sound,
-      SoundCategory category,
-      float volume,
-      float pitch) {
-    Payload payload = new Payload(sound.getId(), category, volume, pitch);
-    for (ServerPlayerEntity player : players) {
-      ServerPlayNetworking.send(player, payload);
+    private SoundPlayer() {
     }
-  }
 
-  public static void inWorld(
-      ServerWorld world,
-      Vec3d pos,
-      SoundEvent sound,
-      SoundCategory category,
-      float volume,
-      float pitch) {
-
-    world.playSound(null, pos.x, pos.y, pos.z, sound, category, volume, pitch);
-  }
-
-  public static void atEntity(Entity source, SoundEvent sound, float volume, float pitch) {
-    if (source.getWorld() instanceof ServerWorld world) {
-      inWorld(world, source.getPos(), sound, source.getSoundCategory(), volume, pitch);
+    public static void toPlayer(ServerPlayerEntity player, SoundEvent sound, float volume, float pitch) {
+        toPlayer(player, sound, SoundCategory.MASTER, volume, pitch);
     }
-  }
 
-  public static void atEntitySchedule(
-      Entity source, SoundEvent sound, float volume, float pitch, int delayTicks) {
+    public static void toPlayer(
+            ServerPlayerEntity player,
+            SoundEvent sound,
+            SoundCategory category,
+            float volume,
+            float pitch) {
+        ServerPlayNetworking.send(player, new Payload(sound.getId(), category, volume, pitch));
+    }
 
-    if (!(source.getWorld() instanceof ServerWorld world)) return;
+    public static void toPlayers(Iterable<? extends ServerPlayerEntity> players, SoundEvent sound, float volume, float pitch) {
+        toPlayers(players, sound, SoundCategory.MASTER, volume, pitch);
+    }
 
-    Vec3d pos = source.getPos();
-    SoundCategory category = source.getSoundCategory();
-    Scheduler.schedule(() -> inWorld(world, pos, sound, category, volume, pitch), delayTicks);
-  }
+    public static void toPlayers(
+            Iterable<? extends ServerPlayerEntity> players,
+            SoundEvent sound,
+            SoundCategory category,
+            float volume,
+            float pitch) {
+        Payload payload = new Payload(sound.getId(), category, volume, pitch);
+        for (ServerPlayerEntity player : players) {
+            ServerPlayNetworking.send(player, payload);
+        }
+    }
 
-  public static void atEntityFollow(
-      Entity source, SoundEvent sound, float volume, float pitch, int delayTicks) {
-    if (!(source.getWorld() instanceof ServerWorld world)) return;
+    public static void inWorld(
+            ServerWorld world,
+            Vec3d pos,
+            SoundEvent sound,
+            SoundCategory category,
+            float volume,
+            float pitch) {
+        world.playSound(null, pos.x, pos.y, pos.z, sound, category, volume, pitch);
+    }
 
-    var server = world.getServer();
-    UUID uuid = source.getUuid();
-    Scheduler.schedule(
-        () -> {
-          for (ServerWorld currentWorld : server.getWorlds()) {
-            Entity entity = currentWorld.getEntity(uuid);
-            if (entity != null) {
-              atEntity(entity, sound, volume, pitch);
-              return;
+    public static void atEntity(Entity source, SoundEvent sound, float volume, float pitch) {
+        atEntity(source, sound, source.getSoundCategory(), volume, pitch);
+    }
+
+    public static void atEntity(Entity source, SoundEvent sound, SoundCategory category, float volume, float pitch) {
+        if (source.getWorld() instanceof ServerWorld world) {
+            inWorld(world, source.getPos(), sound, category, volume, pitch);
+        }
+    }
+
+    public static void atEntitySchedule(Entity source, SoundEvent sound, float volume, float pitch, int delayTicks) {
+        if (!(source.getWorld() instanceof ServerWorld world)) return;
+
+        Vec3d pos = source.getPos();
+        SoundCategory category = source.getSoundCategory();
+        Scheduler.schedule(() -> inWorld(world, pos, sound, category, volume, pitch), delayTicks);
+    }
+
+    public static void atEntityFollow(Entity source, SoundEvent sound, float volume, float pitch, int delayTicks) {
+        if (!(source.getWorld() instanceof ServerWorld world)) return;
+
+        var server = world.getServer();
+        UUID uuid = source.getUuid();
+
+        Scheduler.schedule(() -> {
+            for (ServerWorld currentWorld : server.getWorlds()) {
+                Entity entity = currentWorld.getEntity(uuid);
+
+                if (entity != null) {
+                    atEntity(entity, sound, volume, pitch);
+                    return;
+                }
             }
-          }
-        },
-        delayTicks);
-  }
-
-  public record Payload(Identifier sound, SoundCategory category, float volume, float pitch)
-      implements CustomPayload {
-    public static final Id<Payload> ID = new Id<>(WatheExtended.id("client_sound"));
-    public static final PacketCodec<RegistryByteBuf, Payload> CODEC =
-        PacketCodec.of(Payload::write, Payload::read);
-
-    public Payload(Identifier sound, float volume, float pitch) {
-      this(sound, SoundCategory.MASTER, volume, pitch);
+        }, delayTicks);
     }
 
-    private void write(RegistryByteBuf buf) {
-      buf.writeIdentifier(sound);
-      buf.writeFloat(volume);
-      buf.writeFloat(pitch);
+    public record Payload(Identifier sound,
+                          SoundCategory category,
+                          float volume,
+                          float pitch) implements CustomPayload {
+        public static final Id<Payload> ID = new Id<>(WatheExtended.id("client_sound"));
+        public static final PacketCodec<RegistryByteBuf, Payload> CODEC = PacketCodec.of(Payload::write, Payload::read);
 
-      if (category != SoundCategory.MASTER) buf.writeEnumConstant(category);
-    }
+        public Payload(Identifier sound, float volume, float pitch) {
+            this(sound, SoundCategory.MASTER, volume, pitch);
+        }
 
-    private static Payload read(RegistryByteBuf buf) {
-      Identifier sound = buf.readIdentifier();
-      float volume = buf.readFloat();
-      float pitch = buf.readFloat();
-      SoundCategory category =
-          buf.isReadable() ? buf.readEnumConstant(SoundCategory.class) : SoundCategory.MASTER;
-      return new Payload(sound, category, volume, pitch);
-    }
+        private void write(RegistryByteBuf buf) {
+            buf.writeIdentifier(sound);
+            buf.writeFloat(volume);
+            buf.writeFloat(pitch);
 
-    @Override
-    public Id<Payload> getId() {
-      return ID;
+            if (category != SoundCategory.MASTER) buf.writeEnumConstant(category);
+        }
+
+        private static Payload read(RegistryByteBuf buf) {
+            Identifier sound = buf.readIdentifier();
+
+            float volume = buf.readFloat();
+            float pitch = buf.readFloat();
+
+            SoundCategory category = buf.isReadable() ? buf.readEnumConstant(SoundCategory.class) : SoundCategory.MASTER;
+
+            return new Payload(sound, category, volume, pitch);
+        }
+
+        @Override
+        public Id<Payload> getId() {
+            return ID;
+        }
     }
-  }
 }

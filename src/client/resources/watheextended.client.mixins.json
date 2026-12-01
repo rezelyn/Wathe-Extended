@@ -67,13 +67,16 @@
     "item.MedicalKitInputMixin",
     "item.MedicalKitVisibilityMixin",
     "item.ModelLoaderMixin",
+    "item.TrapRendererMixin",
     "keybinds.AbilityKeyMixin",
     "keybinds.AddonsAbilityKeyMixin",
     "keybinds.ChatKeyMixin",
     "keybinds.InstinctKeyMixin",
     "keybinds.InventoryScreenKeyMixin",
     "keybinds.JumpKeyMixin",
-    "keybinds.PerspectiveKeyMixin"
+    "keybinds.PerspectiveKeyMixin",
+    "sound.PositionalCueMixin",
+    "sound.SourceAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

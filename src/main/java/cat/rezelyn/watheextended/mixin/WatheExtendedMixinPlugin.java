@@ -67,14 +67,15 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             "fix.InfectedNullGuardMixin",
             "game.AbilityCancelMixin",
             "game.AbilityDurationMixin",
+            "game.item.RoleMineSoundMixin",
             "game.modifiers.CivilianGuesserMixin",
             "game.mood.DepressedAbilityMixin",
-            "game.shop.ShopEntryBinglusMixin",
             "game.roles.jester.JesterGunshotMixin",
             "game.roles.morphling.MorphlingCooldownMixin",
             "game.roles.recaller.RecallerTeleportMixin",
             "game.roles.swapper.SwapperTeleportMixin",
-            "game.roles.voodoo.VoodooTargetDeathMixin"
+            "game.roles.voodoo.VoodooTargetDeathMixin",
+            "game.shop.ShopEntryBinglusMixin"
     );
 
     /**
@@ -82,9 +83,10 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      */
     private static final Set<String> STARRY_EXPRESS_MIXINS = Set.of(
             "client.compat.GuidebookButtonMixin",
+            "game.item.TapeSoundMixin",
             "game.mood.StarryExpressAbilityMixin",
             "game.roles.starstruck.StarstruckAbilityMixin",
-            "game.roles.starstruck.StarstruckComponentMixin"
+            "game.roles.starstruck.StarstruckAbilityMixin$Component"
     );
 
     /**
@@ -128,7 +130,9 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             "client.game.roles.judge.JudgePickerTooltipMixin",
             "client.game.roles.physician.PhysicianDeathReasonTextMixin",
             "client.game.roles.physician.PhysicianInfectionHighlightMixin",
+            "game.item.CaptureDeviceSoundMixin",
             "game.roles.bellringer.BellringerAbilityMixin",
+            "game.roles.hunter.HunterAbilityMixin",
             "game.roles.cleaner.CleanerAbilityMixin",
             "game.roles.cook.PanShotBlockMixin",
             "game.mood.KinsBellringerAbilityMixin",

@@ -1,12 +1,11 @@
 package cat.rezelyn.watheextended.mixin.game.roles.dreamer;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
-import cat.rezelyn.watheextended.api.SoundPlayer;
+import cat.rezelyn.watheextended.api.AbilityCue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
@@ -31,9 +30,10 @@ public abstract class DreamImprintNotificationMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"),
 			require = 2)
-	private void watheextended$playImprintSound(PlayerEntity recipient, SoundEvent sound, SoundCategory category, float volume, float pitch) {
-		if (WatheExtendedServerConfig.dreamerImprintNotificationEnabled && !WatheExtendedServerConfig.suppressAbilityVfxSfx && recipient instanceof ServerPlayerEntity player) {
-			SoundPlayer.toPlayer(player, sound, category, volume, pitch);
+	private void watheextended$playImprintSound(PlayerEntity recipient, SoundEvent sound, SoundCategory category, float volume, float pitch,
+			@Local(argsOnly = true) PlayerEntity dreamer) {
+		if (recipient == dreamer && WatheExtendedServerConfig.dreamerImprintNotificationEnabled) {
+			AbilityCue.DREAMER.play(dreamer, sound, category, pitch);
 		}
 	}
 }

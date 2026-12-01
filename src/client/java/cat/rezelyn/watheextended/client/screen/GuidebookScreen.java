@@ -6,14 +6,14 @@ import cat.rezelyn.watheextended.client.screen.guidebook.GuidebookEntry;
 import cat.rezelyn.watheextended.client.screen.guidebook.GuidebookEntryBuilder;
 import cat.rezelyn.watheextended.client.screen.guidebook.GuidebookEntrySource;
 import cat.rezelyn.watheextended.client.screen.guidebook.GuidebookPageContent;
-import cat.rezelyn.watheextended.index.WatheExtendedSounds;
+import cat.rezelyn.watheextended.network.GuidebookSoundPayload;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -250,13 +250,13 @@ public class GuidebookScreen extends Screen {
 		if (firstOpen) {
 			firstOpen = false;
 			autoSelectPlayerRole();
-			playSound(WatheExtendedSounds.GUIDEBOOK_OPEN);
+			playSound(GuidebookSoundPayload.OPEN);
 		}
 	}
 
 	@Override
 	public void removed() {
-		playSound(WatheExtendedSounds.GUIDEBOOK_CLOSE);
+		playSound(GuidebookSoundPayload.CLOSE);
 		super.removed();
 	}
 
@@ -667,31 +667,38 @@ public class GuidebookScreen extends Screen {
 	}
 
 	private void selectTab(Tab tab) {
-		playSound(WatheExtendedSounds.GUIDEBOOK_PAGE);
+		playSound(GuidebookSoundPayload.PAGE);
+
 		activeTab = tab;
+
 		resetScrollBoth();
 		clearSelection();
 		refreshEntries();
 	}
 
 	private void selectEntry(GuidebookEntry entry) {
-		playSound(WatheExtendedSounds.GUIDEBOOK_PAGE);
+		playSound(GuidebookSoundPayload.PAGE);
+
 		selectedId = entry.id();
 		selectedTitle = Text.literal(entry.displayTitle().getString());
 		selectedColor = entry.color();
 		selectedDescKey = entry.descriptionKey();
 		selectedEntryId = entry.id();
 		selectedKillerSided = entry.killerSided();
+
 		currentPage = 0;
+
 		resetScrollRight();
 		loadPageContent();
 	}
 
 	private void changePage(int page) {
 		currentPage = page;
+
 		resetScrollRight();
 		loadPageContent();
-		playSound(WatheExtendedSounds.GUIDEBOOK_PAGE);
+
+		playSound(GuidebookSoundPayload.PAGE);
 	}
 
 	private void clearSelection() {
@@ -706,9 +713,16 @@ public class GuidebookScreen extends Screen {
 	}
 
 	private void loadPageContent() {
-		GuidebookPageContent.PageResult result = GuidebookPageContent.resolve(selectedDescKey, selectedEntryId, currentPage, selectedKillerSided);
-		rightPageLines = result.lines();
+		GuidebookPageContent.PageResult result = GuidebookPageContent.resolve(
+                selectedDescKey,
+                selectedEntryId,
+                currentPage,
+                selectedKillerSided
+        );
+
+        rightPageLines = result.lines();
 		rightPageNoContent = result.noContent();
+
 		recalcRightHeight();
 	}
 
@@ -895,6 +909,7 @@ public class GuidebookScreen extends Screen {
 		int hitX = filterTabX() + (hideDisabled ? 0 : TAB_UNSELECTED_X);
 		int hitW = hideDisabled ? TAB_SPRITE_W : TAB_SPRITE_W - TAB_UNSELECTED_X;
 		int tabY = filterTabY();
+
 		return mouseX >= hitX && mouseX <= hitX + hitW && mouseY >= tabY && mouseY <= tabY + TAB_SPRITE_H;
 	}
 
@@ -910,10 +925,13 @@ public class GuidebookScreen extends Screen {
 	}
 
 	private void toggleFilter() {
-		playSound(WatheExtendedSounds.GUIDEBOOK_PAGE);
+		playSound(GuidebookSoundPayload.PAGE);
+
 		hideDisabled = !hideDisabled;
+
 		resetScrollBoth();
 		refreshEntries();
+
 		if (selectedId != null && currentEntries().stream().noneMatch(entry -> selectedId.equals(entry.id()))) {
 			clearSelection();
 		}
@@ -975,11 +993,11 @@ public class GuidebookScreen extends Screen {
 		return rightPageY + scrollAreaH + NAV_BTN_MARGIN;
 	}
 
-	// @todo: use SoundPlayer api, maybe play the sound in world so others can hear it too?
-	private void playSound(SoundEvent sound) {
-		MinecraftClient client = MinecraftClient.getInstance();
-		if (client.player != null) {
-			client.player.playSound(sound, 1f, 1f);
+	private void playSound(GuidebookSoundPayload cue) {
+		if (client != null
+                && client.getNetworkHandler() != null
+                && ClientPlayNetworking.canSend(GuidebookSoundPayload.ID)) {
+            ClientPlayNetworking.send(cue);
 		}
 	}
 

@@ -60,6 +60,14 @@ public final class GameCategory {
                 .controller(Controllers.bool(true))
                 .formatter(ConfigText::onOff));
 
+      /// TRAP VISIBILITY
+      group.option(ConfigSettings.PLACED_TRAPS_VISIBLE.key(), option -> option
+              .name(text("category.game.group.gamerules.opt.trapvisibility"))
+              .description(text("category.game.group.gamerules.opt.trapvisibility.desc"))
+              .defaultValue(ConfigSettings.PLACED_TRAPS_VISIBLE.fallback())
+              .controller(Controllers.bool(true))
+              .formatter(ConfigText::onOff));
+
     /// MORPH PSYCHOSIS
     if (ConfigHelper.isLoaded()) {
       group.option(

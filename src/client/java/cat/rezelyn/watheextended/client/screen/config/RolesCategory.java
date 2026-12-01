@@ -7,6 +7,7 @@ import cat.rezelyn.orelib.api.config.ConfigBuilder.GroupBuilder;
 import cat.rezelyn.orelib.api.controller.Controllers;
 import cat.rezelyn.orelib.api.model.EntryDefinition;
 import cat.rezelyn.orelib.api.setting.SettingKey;
+import cat.rezelyn.watheextended.api.AbilityCue;
 import cat.rezelyn.watheextended.api.RolesDisplay;
 import cat.rezelyn.watheextended.api.RolesId;
 import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
@@ -107,6 +108,18 @@ public final class RolesCategory {
   }
 
   private static void roleOptions(String id, GroupBuilder builder) {
+    for (AbilityCue cue : AbilityCue.values()) {
+      if (!cue.role.toString().equals(id)) continue;
+      var setting = ConfigSettings.audibleAbilityCue(cue.role);
+      builder.option(setting.key(), option -> option
+          .name(text("category.roles.opt.audibleabilitysound"))
+          .description(text("category.roles.opt.audibleabilitysound.desc"))
+          .defaultValue(setting.fallback())
+          .controller(Controllers.bool(true))
+          .formatter(ConfigText::onOff));
+      break;
+    }
+
     switch (id) {
       // Bellringer
       case "kinswathe:bellringer" -> {
