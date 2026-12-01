@@ -263,10 +263,13 @@ public final class WatheExtendedServerConfig {
             "coal_coke",
             "flow_dust",
             "charge_dust",
-            "pocket_watch")) {
-      defaults.put(id, true);
-    }
-    for (String id : List.of("tmotl", "trhm", "asis", "tmrm", "tm", "tmotyr")) {
+            "pocket_watch",
+            "tmotl",
+            "trhm",
+            "asis",
+            "tmrm",
+            "tm",
+            "tmotyr")) {
       defaults.put(id, false);
     }
     return Collections.unmodifiableMap(defaults);
