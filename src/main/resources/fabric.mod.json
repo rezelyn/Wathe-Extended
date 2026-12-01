@@ -28,6 +28,7 @@
   "entrypoints": {
     "mixinsquared-adjuster": [
       "cat.rezelyn.watheextended.compat.AbilityHudLayerAdjuster",
+      "cat.rezelyn.watheextended.compat.InstinctInputAdjuster",
       "cat.rezelyn.watheextended.compat.sodium.IrisMixinAdjuster"
     ],
     "mixinsquared": [
