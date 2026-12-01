@@ -1,15 +1,14 @@
 package cat.rezelyn.watheextended.client.screen.config;
 
+import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
 import static cat.rezelyn.watheextended.client.screen.config.ConfigText.*;
 
 import cat.rezelyn.orelib.api.config.ConfigBuilder.CategoryBuilder;
 import cat.rezelyn.orelib.api.controller.Controllers;
 import cat.rezelyn.orelib.api.setting.SettingKey;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
-import cat.rezelyn.watheextended.client.screen.ScreenUtils;
 import cat.rezelyn.watheextended.network.ConfigSettings;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 
 public class ItemsCategory {
@@ -25,7 +24,7 @@ public class ItemsCategory {
           "items.roleplayItems",
           roleplayItems -> {
             roleplayItems
-                .name(withIcon("gui.watheextended.config.category.items.group.roleplay_items"))
+                .name(text("category.items.group.roleplay_items"))
                 .description(text("category.items.group.roleplay_items.tooltip"));
             WatheExtendedServerConfig.ROLEPLAY_ITEM_DEFAULTS.forEach((id, def) -> {
               var setting = ConfigSettings.roleplayItem(id, def);
@@ -33,7 +32,7 @@ public class ItemsCategory {
                   setting.key(),
                   option ->
                       option
-                          .name(Text.translatable("item.watheextraitems." + id))
+                          .name(IconRenderer.Item("watheextraitems:" + id, Text.translatable("item.watheextraitems." + id)))
                           .description(
                               Text.translatable(
                                   def
@@ -52,7 +51,7 @@ public class ItemsCategory {
         "items.knife",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.knife"))
+                .name(itemGroup("knife", "wathe:knife"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.KNIFE_PRICE.key(),
@@ -81,7 +80,7 @@ public class ItemsCategory {
         "items.revolver",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.revolver"))
+                .name(itemGroup("revolver", "wathe:revolver"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.REVOLVER_PRICE.key(),
@@ -115,7 +114,7 @@ public class ItemsCategory {
         "items.grenade",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.grenade"))
+                .name(itemGroup("grenade", "wathe:grenade"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.GRENADE_PRICE.key(),
@@ -144,7 +143,7 @@ public class ItemsCategory {
         "items.psychomode",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.psychomode"))
+                .name(itemGroup("psychomode", "wathe:psycho_mode"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.PSYCHO_MODE_PRICE.key(),
@@ -173,7 +172,7 @@ public class ItemsCategory {
         "items.poison_vial",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.poison_vial"))
+                .name(itemGroup("poison_vial", "wathe:poison_vial"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.POISON_VIAL_PRICE.key(),
@@ -192,7 +191,7 @@ public class ItemsCategory {
         "items.scorpion",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.scorpion"))
+                .name(itemGroup("scorpion", "wathe:scorpion"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.SCORPION_PRICE.key(),
@@ -211,7 +210,7 @@ public class ItemsCategory {
         "items.firecracker",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.firecracker"))
+                .name(itemGroup("firecracker", "wathe:firecracker"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.FIRECRACKER_PRICE.key(),
@@ -230,7 +229,7 @@ public class ItemsCategory {
         "items.note",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.note"))
+                .name(itemGroup("note", "wathe:note"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.NOTE_PRICE.key(),
@@ -249,7 +248,7 @@ public class ItemsCategory {
         "items.lockpick",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.lockpick"))
+                .name(itemGroup("lockpick", "wathe:lockpick"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.LOCKPICK_PRICE.key(),
@@ -278,7 +277,7 @@ public class ItemsCategory {
         "items.crowbar",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.crowbar"))
+                .name(itemGroup("crowbar", "wathe:crowbar"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.CROWBAR_PRICE.key(),
@@ -307,7 +306,7 @@ public class ItemsCategory {
         "items.bodybag",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.bodybag"))
+                .name(itemGroup("bodybag", "wathe:body_bag"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.BODY_BAG_PRICE.key(),
@@ -336,7 +335,7 @@ public class ItemsCategory {
         "items.blackout",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.blackout"))
+                .name(itemGroup("blackout", "wathe:blackout"))
                 .description(Text.empty())
                 .option(
                     ConfigSettings.BLACKOUT_PRICE.key(),
@@ -367,7 +366,7 @@ public class ItemsCategory {
           group ->
               group
                   .name(
-                      withIcon("gui.watheextended.config.category.items.group.sulfuricacidbarrel"))
+                      itemGroup("sulfuricacidbarrel", "kinswathe:sulfuric_acid_barrel"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.SULFURIC_ACID_BARREL_COOLDOWN.key(),
@@ -386,7 +385,7 @@ public class ItemsCategory {
           "items.huntingknife",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.huntingknife"))
+                  .name(itemGroup("huntingknife", "kinswathe:hunting_knife"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.HUNTING_KNIFE_PRICE.key(),
@@ -415,7 +414,7 @@ public class ItemsCategory {
           "items.medicalkit",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.medicalkit"))
+                  .name(itemGroup("medicalkit", "kinswathe:medical_kit"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.MEDICAL_KIT_COOLDOWN.key(),
@@ -434,7 +433,7 @@ public class ItemsCategory {
           "items.pan",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.pan"))
+                  .name(itemGroup("pan", "kinswathe:pan"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.PAN_PRICE.key(),
@@ -463,7 +462,7 @@ public class ItemsCategory {
           "items.poisoninjector",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.poisoninjector"))
+                  .name(itemGroup("poisoninjector", "kinswathe:poison_injector"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.POISON_INJECTOR_PRICE.key(),
@@ -492,7 +491,7 @@ public class ItemsCategory {
           "items.pill",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.pill"))
+                  .name(itemGroup("pill", "kinswathe:pill"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.PILL_PRICE.key(),
@@ -521,7 +520,7 @@ public class ItemsCategory {
           "items.blowgun",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.blowgun"))
+                  .name(itemGroup("blowgun", "kinswathe:blowgun"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.BLOWGUN_PRICE.key(),
@@ -550,7 +549,7 @@ public class ItemsCategory {
           "items.knockoutdrug",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.knockoutdrug"))
+                  .name(itemGroup("knockoutdrug", "kinswathe:knockout_drug"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.KNOCKOUT_DRUG_PRICE.key(),
@@ -579,7 +578,7 @@ public class ItemsCategory {
           "items.capturedevice",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.capturedevice"))
+                  .name(itemGroup("capturedevice", "kinswathe:capture_device"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.CAPTURE_DEVICE_PRICE.key(),
@@ -608,7 +607,7 @@ public class ItemsCategory {
           "items.wrench",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.wrench"))
+                  .name(itemGroup("wrench", "kinswathe:wrench"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.WRENCH_PRICE.key(),
@@ -637,7 +636,7 @@ public class ItemsCategory {
           "items.powerrestoration",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.powerrestoration"))
+                  .name(itemGroup("powerrestoration", "kinswathe:icon_power_restoration"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.POWER_RESTORATION_PRICE.key(),
@@ -667,8 +666,7 @@ public class ItemsCategory {
           group ->
               group
                   .name(
-                      withIcon(
-                          "gui.watheextended.config.category.items.group.refreshweaponcooldown"))
+                      itemGroup("refreshweaponcooldown", "kinswathe:icon_weapon_cooldown_refresh"))
                   .option(
                       ConfigSettings.REFRESH_WEAPON_COOLDOWN_PRICE.key(),
                       option ->
@@ -698,8 +696,7 @@ public class ItemsCategory {
           group ->
               group
                   .name(
-                      withIcon(
-                          "gui.watheextended.config.category.items.group.refreshabilitycooldown"))
+                      itemGroup("refreshabilitycooldown", "kinswathe:icon_ability_cooldown_refresh"))
                   .option(
                       ConfigSettings.REFRESH_ABILITY_COOLDOWN_PRICE.key(),
                       option ->
@@ -730,7 +727,7 @@ public class ItemsCategory {
           group ->
               group
                   .name(
-                      withIcon("gui.watheextended.config.category.items.group.refreshpotioneffect"))
+                      itemGroup("refreshpotioneffect", "kinswathe:icon_potion_effect_refresh"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.REFRESH_POTION_EFFECT_PRICE.key(),
@@ -762,7 +759,7 @@ public class ItemsCategory {
           "items.defense_vial",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.defense_vial"))
+                  .name(itemGroup("defense_vial", "noellesroles:defense_vial"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.NOELLESROLES_DEFENSE_VIAL_PRICE.key(),
@@ -781,7 +778,7 @@ public class ItemsCategory {
           "items.delusion_vial",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.delusion_vial"))
+                  .name(itemGroup("delusion_vial", "noellesroles:delusion_vial"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE.key(),
@@ -800,7 +797,7 @@ public class ItemsCategory {
           "items.role_mine",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.role_mine"))
+                  .name(itemGroup("role_mine", "noellesroles:role_mine"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.NOELLESROLES_ROLE_MINE_PRICE.key(),
@@ -821,7 +818,7 @@ public class ItemsCategory {
           "items.tape",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.tape"))
+                  .name(itemGroup("tape", "starexpress:tape"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.STAREXPRESS_TAPE_PRICE.key(),
@@ -906,7 +903,7 @@ public class ItemsCategory {
           "items.jerry_can",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.jerry_can"))
+                  .name(itemGroup("jerry_can", "stupid_express:jerry_can"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.STUPIDEXPRESS_JERRY_CAN_COOLDOWN.key(),
@@ -925,7 +922,7 @@ public class ItemsCategory {
           "items.lighter",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.lighter"))
+                  .name(itemGroup("lighter", "stupid_express:lighter"))
                   .description(Text.empty())
                   .option(
                       ConfigSettings.STUPIDEXPRESS_LIGHTER_COOLDOWN.key(),
@@ -941,38 +938,7 @@ public class ItemsCategory {
     }
   }
 
-  private static Text withIcon(String langKey) {
-    String text = Text.translatable(langKey).getString();
-    if (text.isEmpty()) return Text.empty();
-
-    MutableText result = Text.empty();
-    StringBuilder segment = new StringBuilder();
-    boolean isIcon = false;
-
-    for (int i = 0; i < text.length(); i++) {
-      char c = text.charAt(i);
-      boolean isIconChar = c >= '\uE000' && c <= '\uF8FF';
-
-      if (i == 0) {
-        isIcon = isIconChar;
-      } else if (isIconChar != isIcon) {
-        flush(result, segment.toString(), isIcon);
-        segment.setLength(0);
-        isIcon = isIconChar;
-      }
-      segment.append(c);
-    }
-
-    if (!segment.isEmpty()) flush(result, segment.toString(), isIcon);
-    return result;
-  }
-
-  private static void flush(MutableText into, String text, boolean isIcon) {
-    if (text.isEmpty()) return;
-    if (isIcon) {
-      into.append(Text.literal(text).setStyle(ScreenUtils.ICON_STYLE));
-    } else {
-      into.append(Text.literal(text).styled(style -> style.withColor(0xFFFFFF)));
-    }
+  private static Text itemGroup(String key, String itemId) {
+    return IconRenderer.Item(itemId, text("category.items.group." + key));
   }
 }

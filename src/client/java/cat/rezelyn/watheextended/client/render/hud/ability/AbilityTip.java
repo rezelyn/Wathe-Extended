@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.client.render.hud.ability;
 
+import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
 import cat.rezelyn.watheextended.client.WatheExtendedClientConfig;
-import cat.rezelyn.watheextended.client.screen.ScreenUtils;
 import dev.doctor4t.wathe.game.GameFunctions;
 import java.util.Arrays;
 import net.minecraft.client.MinecraftClient;
@@ -54,7 +54,7 @@ public final class AbilityTip {
     public static MutableText price(String price) {
         return Text.empty()
                 .append(Text.literal(price).formatted(Formatting.RED))
-                .append(ScreenUtils.icon("coin"))
+                .append(IconRenderer.Glyph("coin"))
                 .formatted(Formatting.RESET);
     }
 

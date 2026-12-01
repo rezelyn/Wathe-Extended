@@ -7,6 +7,8 @@
   "mixins": [
     "WatheVisualSettingsMixin",
     "compat.GuidebookButtonMixin",
+    "compat.orelib.InlineIconTextMixin",
+    "compat.orelib.HeaderIconMixin",
     "compat.sodium.TrainShakeMixin",
     "compat.sodium.VanillaSceneryMixin",
     "compat.sodium.VeilFluidNormalMixin",
