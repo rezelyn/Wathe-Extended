@@ -73,6 +73,11 @@ public final class UnifiedNameRenderer {
     if (looked != null) lastTarget = looked;
     PlayerEntity target = lastTarget;
 
+	if (lastTarget != null && lastTarget.isInvisibleTo(viewer)) {
+		lastTarget = null;
+		fade = 0f;
+	}
+
     float fadeStep = MathHelper.clamp(tickCounter.getLastFrameDuration() / 4f, 0f, 1f);
     fade = MathHelper.lerp(fadeStep, fade, looked != null ? 1f : 0f);
     if (fade <= 0.05f || target == null) return;
@@ -366,7 +371,7 @@ public final class UnifiedNameRenderer {
   private static PlayerEntity getTarget(ClientPlayerEntity viewer) {
     return findTarget(
         viewer,
-        entity -> entity instanceof PlayerEntity,
+        entity -> entity instanceof PlayerEntity && !entity.isInvisibleTo(viewer),
         isSpectating(viewer) ? PRIVILEGED_RANGE : NORMAL_RANGE);
   }
 
