@@ -51,7 +51,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
           "client.game.roles.morphling.MorphlingHudMixin",
           "client.game.roles.morphling.MorphlingActiveRowMixin",
           "client.game.roles.swapper.SwapperHudMixin",
-          "client.game.roles.swapper.SwapperSlotTextureMixin",
+          "client.game.roles.swapper.SwapperPlayerWidgetMixin",
 		  "client.game.roles.voodoo.VoodooHudMixin",
           "client.game.roles.voodoo.VoodooPlayerWidgetMixin",
           "client.game.modifiers.guesser.GuesserRolePickerMixin",
@@ -136,7 +136,6 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
       Set.of("compat.ExtraItemsRoundStartMixin");
 
   private static final String LEGACY_IMPORTS_MIXIN = "compat.LegacyWatheImportsMixin";
-  private static final String PLAYER_SLOT_TEXTURE_MIXIN = "client.game.roles.PlayerSlotTextureMixin";
 
   private static boolean matches(String mixinClassName, Set<String> suffixes) {
     return suffixes.stream().anyMatch(mixinClassName::endsWith);
@@ -169,10 +168,6 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
 
     if (mixinClassName.endsWith(".compat.SpectatorVoiceGameModeMixin"))
       return loader.isModLoaded("voicechat");
-
-    if (mixinClassName.endsWith(PLAYER_SLOT_TEXTURE_MIXIN)) {
-      return loader.isModLoaded("noellesroles") || loader.isModLoaded("kinswathe");
-    }
 
     if (matches(mixinClassName, NOELLES_ROLES_MIXINS) && !loader.isModLoaded("noellesroles"))
       return false;
