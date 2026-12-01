@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.client.mixin.keybinds;
 
 import cat.rezelyn.watheextended.api.GameStatus;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.doctor4t.wathe.client.WatheClient;
 import net.minecraft.client.MinecraftClient;
@@ -25,7 +25,7 @@ public abstract class JumpKeyMixin {
     if (!key.equals(client.options.jumpKey)) return input;
     if (!WatheClient.isPlayerAliveAndInSurvival()) return input;
 
-    String mode = ClientConfig.getString("watheextended.jumpMode", "LOBBY");
+    String mode = ConfigSettings.JUMP_MODE.get();
     if ("EVERYWHERE".equals(mode)) return this.pressed || input;
     if ("LOBBY".equals(mode)) return !GameStatus.State(client.world) && (this.pressed || input);
     return input;
@@ -40,7 +40,7 @@ public abstract class JumpKeyMixin {
     if (!key.equals(client.options.jumpKey)) return input;
     if (!WatheClient.isPlayerAliveAndInSurvival()) return input;
 
-    String mode = ClientConfig.getString("watheextended.jumpMode", "LOBBY");
+    String mode = ConfigSettings.JUMP_MODE.get();
     if ("EVERYWHERE".equals(mode)) return this.timesPressed > 0 || input;
     if ("LOBBY".equals(mode)) {
       if (GameStatus.State(client.world)) {

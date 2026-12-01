@@ -3,7 +3,8 @@ package cat.rezelyn.watheextended.game;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper;
 import cat.rezelyn.watheextended.mixin.game.shop.ShopEntryAccessor;
-import cat.rezelyn.watheextended.network.ServerConfig;
+import cat.rezelyn.watheextended.network.ConfigSchema;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.util.ShopEntry;
@@ -37,114 +38,90 @@ public final class ItemPrices {
           setWatheShopPrice(WatheItems.NOTE, WatheExtendedServerConfig.notePrice);
         });
 
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.knife.price",
-            100,
-            () -> WatheExtendedServerConfig.knifePrice,
-            value -> {
-              WatheExtendedServerConfig.set("knifePrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.revolver.price",
-            300,
-            () -> WatheExtendedServerConfig.revolverPrice,
-            value -> {
-              WatheExtendedServerConfig.set("revolverPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.grenade.price",
-            350,
-            () -> WatheExtendedServerConfig.grenadePrice,
-            value -> {
-              WatheExtendedServerConfig.set("grenadePrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.psychoMode.price",
-            300,
-            () -> WatheExtendedServerConfig.psychoModePrice,
-            value -> {
-              WatheExtendedServerConfig.set("psychoModePrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.poisonVial.price",
-            100,
-            () -> WatheExtendedServerConfig.poisonVialPrice,
-            value -> {
-              WatheExtendedServerConfig.set("poisonVialPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.scorpion.price",
-            50,
-            () -> WatheExtendedServerConfig.scorpionPrice,
-            value -> {
-              WatheExtendedServerConfig.set("scorpionPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.firecracker.price",
-            10,
-            () -> WatheExtendedServerConfig.firecrackerPrice,
-            value -> {
-              WatheExtendedServerConfig.set("firecrackerPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.lockpick.price",
-            50,
-            () -> WatheExtendedServerConfig.lockpickPrice,
-            value -> {
-              WatheExtendedServerConfig.set("lockpickPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.crowbar.price",
-            25,
-            () -> WatheExtendedServerConfig.crowbarPrice,
-            value -> {
-              WatheExtendedServerConfig.set("crowbarPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.bodyBag.price",
-            200,
-            () -> WatheExtendedServerConfig.bodyBagPrice,
-            value -> {
-              WatheExtendedServerConfig.set("bodyBagPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.blackout.price",
-            200,
-            () -> WatheExtendedServerConfig.blackoutPrice,
-            value -> {
-              WatheExtendedServerConfig.set("blackoutPrice", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.note.price",
-            10,
-            () -> WatheExtendedServerConfig.notePrice,
-            value -> {
-              WatheExtendedServerConfig.set("notePrice", value);
-              applyAll();
-            }));
+    ConfigSchema.global(
+        ConfigSettings.KNIFE_PRICE,
+        () -> WatheExtendedServerConfig.knifePrice,
+        value -> {
+          WatheExtendedServerConfig.set("knifePrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.REVOLVER_PRICE,
+        () -> WatheExtendedServerConfig.revolverPrice,
+        value -> {
+          WatheExtendedServerConfig.set("revolverPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.GRENADE_PRICE,
+        () -> WatheExtendedServerConfig.grenadePrice,
+        value -> {
+          WatheExtendedServerConfig.set("grenadePrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.PSYCHO_MODE_PRICE,
+        () -> WatheExtendedServerConfig.psychoModePrice,
+        value -> {
+          WatheExtendedServerConfig.set("psychoModePrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.POISON_VIAL_PRICE,
+        () -> WatheExtendedServerConfig.poisonVialPrice,
+        value -> {
+          WatheExtendedServerConfig.set("poisonVialPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.SCORPION_PRICE,
+        () -> WatheExtendedServerConfig.scorpionPrice,
+        value -> {
+          WatheExtendedServerConfig.set("scorpionPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.FIRECRACKER_PRICE,
+        () -> WatheExtendedServerConfig.firecrackerPrice,
+        value -> {
+          WatheExtendedServerConfig.set("firecrackerPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.LOCKPICK_PRICE,
+        () -> WatheExtendedServerConfig.lockpickPrice,
+        value -> {
+          WatheExtendedServerConfig.set("lockpickPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.CROWBAR_PRICE,
+        () -> WatheExtendedServerConfig.crowbarPrice,
+        value -> {
+          WatheExtendedServerConfig.set("crowbarPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.BODY_BAG_PRICE,
+        () -> WatheExtendedServerConfig.bodyBagPrice,
+        value -> {
+          WatheExtendedServerConfig.set("bodyBagPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.BLACKOUT_PRICE,
+        () -> WatheExtendedServerConfig.blackoutPrice,
+        value -> {
+          WatheExtendedServerConfig.set("blackoutPrice", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.NOTE_PRICE,
+        () -> WatheExtendedServerConfig.notePrice,
+        value -> {
+          WatheExtendedServerConfig.set("notePrice", value);
+          applyAll();
+        });
 
     if (cat.rezelyn.watheextended.api.config.kinswathe.ConfigHelper.isLoaded()) {
       register(
@@ -257,114 +234,90 @@ public final class ItemPrices {
                 WatheExtendedServerConfig.refreshPotionEffectPrice);
           });
 
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.huntingKnife.price",
-              100,
-              () -> WatheExtendedServerConfig.huntingKnifePrice,
-              value -> {
-                WatheExtendedServerConfig.set("huntingKnifePrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.poisonInjector.price",
-              125,
-              () -> WatheExtendedServerConfig.poisonInjectorPrice,
-              value -> {
-                WatheExtendedServerConfig.set("poisonInjectorPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.blowgun.price",
-              175,
-              () -> WatheExtendedServerConfig.blowgunPrice,
-              value -> {
-                WatheExtendedServerConfig.set("blowgunPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.knockoutDrug.price",
-              75,
-              () -> WatheExtendedServerConfig.knockoutDrugPrice,
-              value -> {
-                WatheExtendedServerConfig.set("knockoutDrugPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.pan.price",
-              250,
-              () -> WatheExtendedServerConfig.panPrice,
-              value -> {
-                WatheExtendedServerConfig.set("panPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.pill.price",
-              300,
-              () -> WatheExtendedServerConfig.pillPrice,
-              value -> {
-                WatheExtendedServerConfig.set("pillPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.captureDevice.price",
-              100,
-              () -> WatheExtendedServerConfig.captureDevicePrice,
-              value -> {
-                WatheExtendedServerConfig.set("captureDevicePrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.wrench.price",
-              100,
-              () -> WatheExtendedServerConfig.wrenchPrice,
-              value -> {
-                WatheExtendedServerConfig.set("wrenchPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.powerRestoration.price",
-              300,
-              () -> WatheExtendedServerConfig.powerRestorationPrice,
-              value -> {
-                WatheExtendedServerConfig.set("powerRestorationPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.refreshWeaponCooldown.price",
-              300,
-              () -> WatheExtendedServerConfig.refreshWeaponCooldownPrice,
-              value -> {
-                WatheExtendedServerConfig.set("refreshWeaponCooldownPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.refreshAbilityCooldown.price",
-              400,
-              () -> WatheExtendedServerConfig.refreshAbilityCooldownPrice,
-              value -> {
-                WatheExtendedServerConfig.set("refreshAbilityCooldownPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.refreshPotionEffect.price",
-              200,
-              () -> WatheExtendedServerConfig.refreshPotionEffectPrice,
-              value -> {
-                WatheExtendedServerConfig.set("refreshPotionEffectPrice", value);
-                applyAll();
-              }));
+      ConfigSchema.global(
+          ConfigSettings.HUNTING_KNIFE_PRICE,
+          () -> WatheExtendedServerConfig.huntingKnifePrice,
+          value -> {
+            WatheExtendedServerConfig.set("huntingKnifePrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.POISON_INJECTOR_PRICE,
+          () -> WatheExtendedServerConfig.poisonInjectorPrice,
+          value -> {
+            WatheExtendedServerConfig.set("poisonInjectorPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.BLOWGUN_PRICE,
+          () -> WatheExtendedServerConfig.blowgunPrice,
+          value -> {
+            WatheExtendedServerConfig.set("blowgunPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.KNOCKOUT_DRUG_PRICE,
+          () -> WatheExtendedServerConfig.knockoutDrugPrice,
+          value -> {
+            WatheExtendedServerConfig.set("knockoutDrugPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.PAN_PRICE,
+          () -> WatheExtendedServerConfig.panPrice,
+          value -> {
+            WatheExtendedServerConfig.set("panPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.PILL_PRICE,
+          () -> WatheExtendedServerConfig.pillPrice,
+          value -> {
+            WatheExtendedServerConfig.set("pillPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.CAPTURE_DEVICE_PRICE,
+          () -> WatheExtendedServerConfig.captureDevicePrice,
+          value -> {
+            WatheExtendedServerConfig.set("captureDevicePrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.WRENCH_PRICE,
+          () -> WatheExtendedServerConfig.wrenchPrice,
+          value -> {
+            WatheExtendedServerConfig.set("wrenchPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.POWER_RESTORATION_PRICE,
+          () -> WatheExtendedServerConfig.powerRestorationPrice,
+          value -> {
+            WatheExtendedServerConfig.set("powerRestorationPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.REFRESH_WEAPON_COOLDOWN_PRICE,
+          () -> WatheExtendedServerConfig.refreshWeaponCooldownPrice,
+          value -> {
+            WatheExtendedServerConfig.set("refreshWeaponCooldownPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.REFRESH_ABILITY_COOLDOWN_PRICE,
+          () -> WatheExtendedServerConfig.refreshAbilityCooldownPrice,
+          value -> {
+            WatheExtendedServerConfig.set("refreshAbilityCooldownPrice", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.REFRESH_POTION_EFFECT_PRICE,
+          () -> WatheExtendedServerConfig.refreshPotionEffectPrice,
+          value -> {
+            WatheExtendedServerConfig.set("refreshPotionEffectPrice", value);
+            applyAll();
+          });
     }
 
     if (ConfigHelper.isLoaded()) {
@@ -384,33 +337,18 @@ public final class ItemPrices {
                 WatheExtendedServerConfig.delusionVialPrice);
           });
 
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "noellesroles.defenseVialPrice",
-              200,
-              () -> WatheExtendedServerConfig.defenseVialPrice,
-              value -> {
-                WatheExtendedServerConfig.set("defenseVialPrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "noellesroles.roleMinePrice",
-              100,
-              () -> WatheExtendedServerConfig.roleMinePrice,
-              value -> {
-                WatheExtendedServerConfig.set("roleMinePrice", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "noellesroles.delusionVialPrice",
-              30,
-              () -> WatheExtendedServerConfig.delusionVialPrice,
-              value -> {
-                WatheExtendedServerConfig.set("delusionVialPrice", value);
-                applyAll();
-              }));
+      ConfigSchema.global(
+          ConfigSettings.NOELLESROLES_DEFENSE_VIAL_PRICE,
+          () -> WatheExtendedServerConfig.defenseVialPrice,
+          cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper::setDefenseVialPrice);
+      ConfigSchema.global(
+          ConfigSettings.NOELLESROLES_ROLE_MINE_PRICE,
+          () -> WatheExtendedServerConfig.roleMinePrice,
+          cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper::setRoleMinePrice);
+      ConfigSchema.global(
+          ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE,
+          () -> WatheExtendedServerConfig.delusionVialPrice,
+          cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper::setDelusionVialPrice);
     }
 
     if (cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.isLoaded()) {
@@ -421,15 +359,13 @@ public final class ItemPrices {
                   org.aussiebox.starexpress.item.StarryExpressItems.TAPE,
                   WatheExtendedServerConfig.tapePrice));
 
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "starexpress.tape.price",
-              75,
-              () -> WatheExtendedServerConfig.tapePrice,
-              value -> {
-                WatheExtendedServerConfig.set("tapePrice", value);
-                applyAll();
-              }));
+      ConfigSchema.global(
+          ConfigSettings.STAREXPRESS_TAPE_PRICE,
+          () -> WatheExtendedServerConfig.tapePrice,
+          value -> {
+            WatheExtendedServerConfig.set("tapePrice", value);
+            applyAll();
+          });
     }
   }
 

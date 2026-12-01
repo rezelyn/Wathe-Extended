@@ -1,12 +1,9 @@
 package cat.rezelyn.watheextended.api.config.hml;
 
-import cat.rezelyn.watheextended.network.ClientConfig;
-import cat.rezelyn.watheextended.network.ServerConfig;
-import cat.rezelyn.watheextended.network.ServerConfig.Entry;
-import java.util.Arrays;
+import cat.rezelyn.watheextended.network.ConfigSchema;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import java.util.Collections;
 import java.util.List;
-import java.util.function.Function;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import org.agmas.harpymodloader.config.HarpyModLoaderConfig;
@@ -26,98 +23,57 @@ public final class ConfigHelper {
   }
 
   public static void registerEntries() {
-    Function<List<String>, String> listSer =
-        list -> list == null || list.isEmpty() ? "" : String.join(",", list);
-    Function<String, List<String>> listDeser =
-        string ->
-            string == null || string.isEmpty() ? List.of() : Arrays.asList(string.split(",", -1));
+    ConfigSchema.membership(ConfigSettings.HML_DISABLED, ConfigHelper::readDisabledRoles);
 
-    ServerConfig.register(
-        Entry.global(
-            "hml.disabled",
-            List.<String>of(),
-            () -> {
-              try {
-                List<String> value = getInstance().disabled;
-                return value != null ? Collections.unmodifiableList(value) : List.of();
-              } catch (Throwable t) {
-                return List.of();
-              }
-            },
-            value -> {
-              try {
-                getInstance().disabled = new java.util.ArrayList<>(value);
-                save();
-              } catch (Throwable ignored) {
-              }
-            },
-            listSer,
-            listDeser));
+    ConfigSchema.membership(ConfigSettings.HML_DISABLED_MODIFIERS, ConfigHelper::readDisabledModifiers);
 
-    ServerConfig.register(
-        Entry.global(
-            "hml.disabledModifiers",
-            List.<String>of(),
-            () -> {
-              try {
-                List<String> value = getInstance().disabledModifiers;
-                return value != null ? Collections.unmodifiableList(value) : List.of();
-              } catch (Throwable t) {
-                return List.of();
-              }
-            },
-            value -> {
-              try {
-                getInstance().disabledModifiers = new java.util.ArrayList<>(value);
-                save();
-              } catch (Throwable ignored) {
-              }
-            },
-            listSer,
-            listDeser));
+    ConfigSchema.global(
+        ConfigSettings.HML_MODIFIER_MAXIMUM,
+        () -> {
+          try {
+            return getInstance().modifierMaximum;
+          } catch (Throwable t) {
+            return 1;
+          }
+        },
+        value -> {
+          try {
+            getInstance().modifierMaximum = value;
+            save();
+          } catch (Throwable ignored) {
+          }
+        });
 
-    ServerConfig.register(
-        Entry.globalInt(
-            "hml.modifierMaximum",
-            1,
-            () -> {
-              try {
-                return getInstance().modifierMaximum;
-              } catch (Throwable t) {
-                return 1;
-              }
-            },
-            value -> {
-              try {
-                getInstance().modifierMaximum = value;
-                save();
-              } catch (Throwable ignored) {
-              }
-            }));
+    ConfigSchema.global(
+        ConfigSettings.HML_MODIFIER_MULTIPLIER,
+        () -> {
+          try {
+            return getInstance().modifierMultiplier;
+          } catch (Throwable t) {
+            return 1;
+          }
+        },
+        value -> {
+          try {
+            getInstance().modifierMultiplier = value;
+            save();
+          } catch (Throwable ignored) {
+          }
+        });
+  }
 
-    ServerConfig.register(
-        Entry.globalInt(
-            "hml.modifierMultiplier",
-            1,
-            () -> {
-              try {
-                return getInstance().modifierMultiplier;
-              } catch (Throwable t) {
-                return 1;
-              }
-            },
-            value -> {
-              try {
-                getInstance().modifierMultiplier = value;
-                save();
-              } catch (Throwable ignored) {
-              }
-            }));
+  public static void setDisabledRoles(List<String> value) {
+    getInstance().disabled = new java.util.ArrayList<>(value);
+    save();
   }
 
   public static List<String> getDisabledRoles() {
     if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getStringList("hml.disabled");
+      return ConfigSettings.HML_DISABLED.get();
+    return readDisabledRoles();
+  }
+
+  public static List<String> readDisabledRoles() {
     try {
       List<String> value = getInstance().disabled;
       return value != null ? Collections.unmodifiableList(value) : List.of();
@@ -126,9 +82,18 @@ public final class ConfigHelper {
     }
   }
 
+  public static void setDisabledModifiers(List<String> value) {
+    getInstance().disabledModifiers = new java.util.ArrayList<>(value);
+    save();
+  }
+
   public static List<String> getDisabledModifiers() {
     if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getStringList("hml.disabledModifiers");
+      return ConfigSettings.HML_DISABLED_MODIFIERS.get();
+    return readDisabledModifiers();
+  }
+
+  public static List<String> readDisabledModifiers() {
     try {
       List<String> value = getInstance().disabledModifiers;
       return value != null ? Collections.unmodifiableList(value) : List.of();
@@ -139,7 +104,7 @@ public final class ConfigHelper {
 
   public static int getModifierMaximum() {
     if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getInt("hml.modifierMaximum", 1);
+      return ConfigSettings.HML_MODIFIER_MAXIMUM.get();
     try {
       return getInstance().modifierMaximum;
     } catch (Throwable t) {
@@ -157,7 +122,7 @@ public final class ConfigHelper {
 
   public static int getModifierMultiplier() {
     if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
-      return ClientConfig.getInt("hml.modifierMultiplier", 1);
+      return ConfigSettings.HML_MODIFIER_MULTIPLIER.get();
     try {
       return getInstance().modifierMultiplier;
     } catch (Throwable t) {

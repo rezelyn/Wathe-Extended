@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.mixin.fix;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
+import cat.rezelyn.watheextended.game.utils.ServingType;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.index.WatheExtendedItems;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -37,6 +38,10 @@ public class CursorSlotMixin {
     }
 
     if (player.isCreative()) return;
+	if (ServingType.wouldExceedLimit(player, groundStack)) {
+		ci.cancel();
+		return;
+	}
     if (!groundStack.isIn(WatheItemTags.GUNS)) return;
 
     GameWorldComponent game;

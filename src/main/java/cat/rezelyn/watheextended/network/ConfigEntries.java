@@ -1,17 +1,19 @@
 package cat.rezelyn.watheextended.network;
 
+import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
-import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
-import cat.rezelyn.watheextended.game.*;
-import cat.rezelyn.watheextended.index.*;
-import cat.rezelyn.watheextended.api.RolesId;
-import dev.doctor4t.wathe.cca.GameWorldComponent;
+import cat.rezelyn.watheextended.api.AbilityCue;
 import cat.rezelyn.watheextended.api.ModifiersId;
-
-import java.util.function.*;
+import cat.rezelyn.watheextended.api.RolesId;
+import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
+import cat.rezelyn.watheextended.game.ItemPrices;
+import dev.doctor4t.wathe.cca.GameWorldComponent;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
 
 /**
- * Exposes every setting of this mod through {@link ServerConfig}
+ * Exposes every setting of this mod through {@link ConfigSchema}
  *
  * <p>Two kinds of entries exist:
  *
@@ -33,100 +35,81 @@ public final class ConfigEntries {
 
     WatheExtendedServerConfig.ROLEPLAY_ITEM_DEFAULTS.forEach(
         (id, def) ->
-            ServerConfig.register(
-                ServerConfig.Entry.globalBool(
-                    "watheextended.roleplayItems." + id,
-                    def,
-                    () -> WatheExtendedServerConfig.isRoleplayItemEnabled(id),
-                    value -> WatheExtendedServerConfig.setRoleplayItemEnabled(id, value))));
+            ConfigSchema.editorGlobal(
+                ConfigSettings.roleplayItem(id, def),
+                () -> WatheExtendedServerConfig.isRoleplayItemEnabled(id),
+                value -> WatheExtendedServerConfig.setRoleplayItemEnabled(id, value)));
   }
 
-  static void registerChances(Consumer<ServerConfig.Entry<Float>> register) {
+  static void registerChances(Set<String> dynamicKeys) {
     for (String id : RolesId.get()) {
-      register.accept(ServerConfig.Entry.globalFloat(
-          "watheextended.roleChance." + id, 1.0f,
-          () -> WatheExtendedServerConfig.getRoleChance(id),
-          value -> WatheExtendedServerConfig.setRoleChance(id, value)));
+      var setting = ConfigSettings.roleChance(id);
+      if (!dynamicKeys.add(setting.key().id())) continue;
+      ConfigSchema.global(setting, () -> WatheExtendedServerConfig.getRoleChance(id),
+          value -> WatheExtendedServerConfig.setRoleChance(id, value));
     }
     for (String id : ModifiersId.get()) {
-      register.accept(ServerConfig.Entry.globalFloat(
-          "watheextended.modifierChance." + id, 1.0f,
-          () -> WatheExtendedServerConfig.getModifierChance(id),
-          value -> WatheExtendedServerConfig.setModifierChance(id, value)));
+      var setting = ConfigSettings.modifierChance(id);
+      if (!dynamicKeys.add(setting.key().id())) continue;
+      ConfigSchema.global(setting, () -> WatheExtendedServerConfig.getModifierChance(id),
+          value -> WatheExtendedServerConfig.setModifierChance(id, value));
     }
   }
 
   /** Registers the per-world entries (map setup and game rule toggles) */
   private static void registerWorldEntries() {
     // Map Effect
-    ServerConfig.register(
-        ServerConfig.Entry.worldString(
-            "watheextended.map.gameMode",
-            "MODDED_MURDER",
-            world -> WatheExtendedWorldComponent.KEY.get(world).getGameModeSelection(),
-            (world, value) ->
-                WatheExtendedWorldComponent.KEY.get(world).setConfiguredGameMode(value)));
-    ServerConfig.register(
-        ServerConfig.Entry.worldString(
-            "watheextended.map.gameTime",
-            "NIGHT",
-            world -> WatheExtendedWorldComponent.KEY.get(world).getGameTimeOfDay(),
-            (world, value) -> WatheExtendedWorldComponent.KEY.get(world).setGameTimeOfDay(value)));
-    ServerConfig.register(
-        ServerConfig.Entry.worldBool(
-            "watheextended.map.generic",
-            false,
-            world -> WatheExtendedWorldComponent.KEY.get(world).isGenericMapEffectEnabled(),
-            (world, value) ->
-                WatheExtendedWorldComponent.KEY.get(world).setGenericMapEffectEnabled(value)));
-    ServerConfig.register(
-        ServerConfig.Entry.worldString(
-            "watheextended.map.lobbyTime",
-            "DAY",
-            world -> WatheExtendedWorldComponent.KEY.get(world).getLobbyTimeOfDay(),
-            (world, value) -> WatheExtendedWorldComponent.KEY.get(world).setLobbyTimeOfDay(value)));
-    ServerConfig.register(
-        ServerConfig.Entry.worldInt(
-            "watheextended.map.duration",
-            10,
-            world -> WatheExtendedWorldComponent.KEY.get(world).getGameDurationMinutes(),
-            (world, value) ->
-                WatheExtendedWorldComponent.KEY.get(world).setGameDurationMinutes(value)));
-    ServerConfig.register(
-        ServerConfig.Entry.worldInt(
-            "watheextended.secretMurderChance",
-            10,
-            world ->
-                Math.round(GameWorldComponent.KEY.get(world).getSecretMurderRoundChance() * 100),
-            (world, value) ->
-                GameWorldComponent.KEY
-                    .get(world)
-                    .setSecretMurderRoundChance(Math.clamp(value, 0, 100) / 100.0f)));
+    ConfigSchema.editorWorld(
+        ConfigSettings.MAP_GAME_MODE,
+        world -> WatheExtendedWorldComponent.KEY.get(world).getGameModeSelection(),
+        (world, value) ->
+            WatheExtendedWorldComponent.KEY.get(world).setConfiguredGameMode(value));
+    ConfigSchema.editorWorld(
+        ConfigSettings.MAP_GAME_TIME,
+        world -> WatheExtendedWorldComponent.KEY.get(world).getGameTimeOfDay(),
+        (world, value) -> WatheExtendedWorldComponent.KEY.get(world).setGameTimeOfDay(value));
+    ConfigSchema.editorWorld(
+        ConfigSettings.MAP_GENERIC,
+        world -> WatheExtendedWorldComponent.KEY.get(world).isGenericMapEffectEnabled(),
+        (world, value) ->
+            WatheExtendedWorldComponent.KEY.get(world).setGenericMapEffectEnabled(value));
+    ConfigSchema.editorWorld(
+        ConfigSettings.MAP_LOBBY_TIME,
+        world -> WatheExtendedWorldComponent.KEY.get(world).getLobbyTimeOfDay(),
+        (world, value) -> WatheExtendedWorldComponent.KEY.get(world).setLobbyTimeOfDay(value));
+    ConfigSchema.editorWorld(
+        ConfigSettings.MAP_DURATION,
+        world -> WatheExtendedWorldComponent.KEY.get(world).getGameDurationMinutes(),
+        (world, value) ->
+            WatheExtendedWorldComponent.KEY.get(world).setGameDurationMinutes(value));
+    ConfigSchema.editorWorld(
+        ConfigSettings.SECRET_MURDER_CHANCE,
+        world ->
+            Math.round(GameWorldComponent.KEY.get(world).getSecretMurderRoundChance() * 100),
+        (world, value) ->
+            GameWorldComponent.KEY
+                .get(world)
+                .setSecretMurderRoundChance(Math.clamp(value, 0, 100) / 100.0f));
 
     // Gamerules
     registerWorldFlag(
-        "watheextended.playerCollisions",
-        true,
+        ConfigSettings.PLAYER_COLLISIONS, true,
         WatheExtendedWorldComponent::isPlayerCollisionsEnabled,
         WatheExtendedWorldComponent::setPlayerCollisionsEnabled);
     registerWorldFlag(
-        "watheextended.rtpEnabled",
-        false,
+        ConfigSettings.RTP_ENABLED, false,
         WatheExtendedWorldComponent::isRtpEnabled,
         WatheExtendedWorldComponent::setRtpEnabled);
     registerWorldFlag(
-        "watheextended.blockProtection",
-        false,
+        ConfigSettings.BLOCK_PROTECTION, false,
         WatheExtendedWorldComponent::isBlockInteractionsProtected,
         WatheExtendedWorldComponent::setBlockInteractionsProtected);
     registerWorldFlag(
-        "watheextended.itemBoundsCheck",
-        true,
+        ConfigSettings.ITEM_BOUNDS_CHECK, false,
         WatheExtendedWorldComponent::isItemBoundsCheckEnabled,
         WatheExtendedWorldComponent::setItemBoundsCheckEnabled);
     registerWorldFlag(
-        "watheextended.forbiddenLovers",
-        false,
+        ConfigSettings.FORBIDDEN_LOVERS, false,
         WatheExtendedWorldComponent::isForbiddenLoversEnabled,
         WatheExtendedWorldComponent::setForbiddenLoversEnabled);
   }
@@ -134,325 +117,235 @@ public final class ConfigEntries {
   /** Registers the global entries, grouped by feature */
   private static void registerGlobalEntries() {
     // General
-    registerFloat(
-        "watheextended.forbiddenLovers.chance",
-        0.25f,
+    ConfigSchema.global(
+        ConfigSettings.JUMP_MODE,
+        () -> WatheExtendedServerConfig.jumpMode,
+        value -> WatheExtendedServerConfig.set("jumpMode", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.FORBIDDEN_LOVERS_CHANCE,
         () -> WatheExtendedServerConfig.forbiddenLoversChance,
-        "forbiddenLoversChance");
-    registerBool(
-        "watheextended.suppressAbilityVfxSfx",
-        false,
+        value -> WatheExtendedServerConfig.set("forbiddenLoversChance", value));
+    ConfigSchema.global(
+        ConfigSettings.SUPPRESS_ABILITY_VFX_SFX,
         () -> WatheExtendedServerConfig.suppressAbilityVfxSfx,
-        "suppressAbilityVfxSfx");
-    registerString(
-        "watheextended.jumpMode", "LOBBY", () -> WatheExtendedServerConfig.jumpMode, "jumpMode");
-    registerString(
-        "watheextended.shootInnocentPunishmentMode",
-        "DEFAULT",
+        value -> WatheExtendedServerConfig.set("suppressAbilityVfxSfx", value));
+    ConfigSchema.global(
+        ConfigSettings.PLACED_TRAPS_VISIBLE,
+        () -> WatheExtendedServerConfig.placedTrapsVisible,
+        value -> WatheExtendedServerConfig.set("placedTrapsVisible", value));
+    for (AbilityCue cue : AbilityCue.values()) {
+      ConfigSchema.editorGlobal(ConfigSettings.audibleAbilityCue(cue.role), cue::isPublic, value -> {
+        WatheExtendedServerConfig.audibleAbilityCues.put(cue.role.toString(), value);
+        WatheExtendedServerConfig.save();
+      });
+    }
+
+    ConfigSchema.editorGlobal(
+        ConfigSettings.SHOOT_INNOCENT_PUNISHMENT_MODE,
         () -> WatheExtendedServerConfig.shootInnocentPunishmentMode,
-        "shootInnocentPunishmentMode");
-    registerInt(
-        "watheextended.killIncreaseTime",
-        60,
+        value -> WatheExtendedServerConfig.set("shootInnocentPunishmentMode", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.KILL_INCREASE_TIME,
         () -> WatheExtendedServerConfig.killIncreaseTime,
-        "killIncreaseTime");
+        value -> WatheExtendedServerConfig.set("killIncreaseTime", value));
 
     // Introverted Modifier
-    registerInt(
-        "watheextended.introverted.crowdCount",
-        3,
+    ConfigSchema.global(
+        ConfigSettings.INTROVERTED_CROWD_COUNT,
         () -> WatheExtendedServerConfig.introvertedCrowdCount,
-        "introvertedCrowdCount");
-    registerFloat(
-        "watheextended.introverted.crowdRange",
-        5.0f,
+        value -> WatheExtendedServerConfig.set("introvertedCrowdCount", value));
+    ConfigSchema.global(
+        ConfigSettings.INTROVERTED_CROWD_RANGE,
         () -> WatheExtendedServerConfig.introvertedCrowdRange,
-        "introvertedCrowdRange");
-    registerFloat(
-        "watheextended.introverted.crowdDrainMultiplier",
-        2.0f,
+        value -> WatheExtendedServerConfig.set("introvertedCrowdRange", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.INTROVERTED_CROWD_DRAIN_MULTIPLIER,
         () -> WatheExtendedServerConfig.introvertedCrowdDrainMultiplier,
-        "introvertedCrowdDrainMultiplier");
-    registerFloat(
-        "watheextended.introverted.aloneDrainMultiplier",
-        0.5f,
+        value -> WatheExtendedServerConfig.set("introvertedCrowdDrainMultiplier", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.INTROVERTED_ALONE_DRAIN_MULTIPLIER,
         () -> WatheExtendedServerConfig.introvertedAloneDrainMultiplier,
-        "introvertedAloneDrainMultiplier");
+        value -> WatheExtendedServerConfig.set("introvertedAloneDrainMultiplier", value));
 
     // Taxed Modifier
-    registerFloat(
-        "watheextended.taxed.coinReduction",
-        0.50f,
+    ConfigSchema.global(
+        ConfigSettings.TAXED_COIN_REDUCTION,
         () -> WatheExtendedServerConfig.taxedCoinReduction,
-        "taxedCoinReduction");
-    registerInt(
-        "watheextended.taxed.killThreshold",
-        1,
+        value -> WatheExtendedServerConfig.set("taxedCoinReduction", value));
+    ConfigSchema.global(
+        ConfigSettings.TAXED_KILL_THRESHOLD,
         () -> WatheExtendedServerConfig.taxedKillThreshold,
-        "taxedKillThreshold");
-    registerInt(
-        "watheextended.taxed.killWindowSeconds",
-        60,
+        value -> WatheExtendedServerConfig.set("taxedKillThreshold", value));
+    ConfigSchema.global(
+        ConfigSettings.TAXED_KILL_WINDOW_SECONDS,
         () -> WatheExtendedServerConfig.taxedKillWindowSeconds,
-        "taxedKillWindowSeconds");
+        value -> WatheExtendedServerConfig.set("taxedKillWindowSeconds", value));
 
     // Adaptive Modifier
-    registerFloat(
-        "watheextended.adaptive.penaltyReduction",
-        0.50f,
+    ConfigSchema.global(
+        ConfigSettings.ADAPTIVE_PENALTY_REDUCTION,
         () -> WatheExtendedServerConfig.adaptivePenaltyReduction,
-        "adaptivePenaltyReduction");
-    registerFloat(
-        "watheextended.adaptive.bonusMultiplier",
-        0.50f,
+        value -> WatheExtendedServerConfig.set("adaptivePenaltyReduction", value));
+    ConfigSchema.global(
+        ConfigSettings.ADAPTIVE_BONUS_MULTIPLIER,
         () -> WatheExtendedServerConfig.adaptiveBonusMultiplier,
-        "adaptiveBonusMultiplier");
+        value -> WatheExtendedServerConfig.set("adaptiveBonusMultiplier", value));
 
     // Cleaner
-    registerInt(
-        "watheextended.cleaner.playerLimit",
-        10,
+    ConfigSchema.global(
+        ConfigSettings.CLEANER_PLAYER_LIMIT,
         () -> WatheExtendedServerConfig.cleanerPlayerLimit,
-        "cleanerPlayerLimit");
-    registerInt(
-        "watheextended.cleaner.acidBarrelCoins",
-        50,
+        value -> WatheExtendedServerConfig.set("cleanerPlayerLimit", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.CLEANER_ACID_BARREL_COINS,
         () -> WatheExtendedServerConfig.cleanerAcidBarrelCoins,
-        "cleanerAcidBarrelCoins",
-        ItemPrices::applyAll);
-    registerBool(
-        "watheextended.cleaner.acidBarrelCoinBonusEnabled",
-        false,
+        value -> {
+          WatheExtendedServerConfig.set("cleanerAcidBarrelCoins", value);
+          ItemPrices.applyAll();
+        });
+    ConfigSchema.editorGlobal(
+        ConfigSettings.CLEANER_ACID_BARREL_COIN_BONUS_ENABLED,
         () -> WatheExtendedServerConfig.cleanerAcidBarrelCoinBonusEnabled,
-        "cleanerAcidBarrelCoinBonusEnabled",
-        ItemPrices::applyAll);
+        value -> {
+          WatheExtendedServerConfig.set("cleanerAcidBarrelCoinBonusEnabled", value);
+          ItemPrices.applyAll();
+        });
 
     // Morphling
-    registerBool(
-        "watheextended.morphling.canCancelAbility",
-        true,
+    ConfigSchema.global(
+        ConfigSettings.MORPHLING_CAN_CANCEL_ABILITY,
         () -> WatheExtendedServerConfig.morphlingCanCancelAbility,
-        "morphlingCanCancelAbility");
-    registerInt(
-        "watheextended.morphling.abilityDuration",
-        35,
+        value -> WatheExtendedServerConfig.set("morphlingCanCancelAbility", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.MORPHLING_ABILITY_DURATION,
         () -> WatheExtendedServerConfig.morphlingAbilityDuration,
-        "morphlingAbilityDuration");
-    registerInt(
-        "watheextended.morphling.abilityCooldown",
-        60,
+        value -> WatheExtendedServerConfig.set("morphlingAbilityDuration", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.MORPHLING_ABILITY_COOLDOWN,
         () -> WatheExtendedServerConfig.morphlingAbilityCooldown,
-        "morphlingAbilityCooldown");
+        value -> WatheExtendedServerConfig.set("morphlingAbilityCooldown", value));
+
+    // Avaricious
+    ConfigSchema.editorGlobal(
+        ConfigSettings.AVARICIOUS_ABILITY_COOLDOWN,
+        () -> WatheExtendedServerConfig.avariciousAbilityCooldown,
+        value -> WatheExtendedServerConfig.set("avariciousAbilityCooldown", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.AVARICIOUS_BASE_INCOME,
+        () -> WatheExtendedServerConfig.avariciousBaseIncome,
+        value -> WatheExtendedServerConfig.set("avariciousBaseIncome", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.AVARICIOUS_MAX_DISTANCE,
+        () -> WatheExtendedServerConfig.avariciousMaxDistance,
+        value -> WatheExtendedServerConfig.set("avariciousMaxDistance", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.AVARICIOUS_INCOME_STEP,
+        () -> WatheExtendedServerConfig.avariciousIncomeStep,
+        value -> WatheExtendedServerConfig.set("avariciousIncomeStep", value));
+
+    // Necromancer
+    ConfigSchema.editorGlobal(
+        ConfigSettings.NECROMANCER_ABILITY_COOLDOWN,
+        () -> WatheExtendedServerConfig.necromancerAbilityCooldown,
+        value -> WatheExtendedServerConfig.set("necromancerAbilityCooldown", value));
 
     // Phantom
-    registerBool(
-        "watheextended.phantom.canCancelAbility",
-        true,
+    ConfigSchema.global(
+        ConfigSettings.PHANTOM_CAN_CANCEL_ABILITY,
         () -> WatheExtendedServerConfig.phantomCanCancelAbility,
-        "phantomCanCancelAbility");
-    registerInt(
-        "watheextended.phantom.abilityDuration",
-        30,
+        value -> WatheExtendedServerConfig.set("phantomCanCancelAbility", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.PHANTOM_ABILITY_DURATION,
         () -> WatheExtendedServerConfig.phantomAbilityDuration,
-        "phantomAbilityDuration");
-    registerInt(
-        "watheextended.phantom.abilityCooldown",
-        0,
+        value -> WatheExtendedServerConfig.set("phantomAbilityDuration", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.PHANTOM_ABILITY_COOLDOWN,
         () -> WatheExtendedServerConfig.phantomAbilityCooldown,
-        "phantomAbilityCooldown");
+        value -> WatheExtendedServerConfig.set("phantomAbilityCooldown", value));
 
     // Mood
-    registerBool(
-        "watheextended.mood.depressedAbilityDisableEnabled",
-        false,
+    ConfigSchema.global(
+        ConfigSettings.MOOD_DEPRESSED_ABILITY_DISABLE_ENABLED,
         () -> WatheExtendedServerConfig.moodDisableAbilityWhenDepressed,
-        "depressedAbilityDisableEnabled");
-    registerInt(
-        "watheextended.mood.depressedAbilityDisableTime",
-        30,
+        value -> WatheExtendedServerConfig.set("moodDisableAbilityWhenDepressed", value));
+    ConfigSchema.global(
+        ConfigSettings.MOOD_DEPRESSED_ABILITY_DISABLE_TIME,
         () -> WatheExtendedServerConfig.moodDisableAbilityWhenDepressedDelay,
-        "depressedAbilityDisableTime");
-    registerBool(
-        "watheextended.mood.depressedPreventSprintEnabled",
-        true,
+        value -> WatheExtendedServerConfig.set("moodDisableAbilityWhenDepressedDelay", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.MOOD_DEPRESSED_PREVENT_SPRINT_ENABLED,
         () -> WatheExtendedServerConfig.moodDisableSprintingWhenDepressed,
-        "depressedPreventSprintEnabled");
+        value -> WatheExtendedServerConfig.set("moodDisableSprintingWhenDepressed", value));
 
     // Instinct
-    registerFloat(
-        "watheextended.instinct.capacity",
-        1200.0f,
+    ConfigSchema.global(
+        ConfigSettings.INSTINCT_CAPACITY,
         () -> WatheExtendedServerConfig.instinctCapacity,
-        "instinctCapacity");
-    registerFloat(
-        "watheextended.instinct.drainRate",
-        60.0f,
+        value -> WatheExtendedServerConfig.set("instinctCapacity", value));
+    ConfigSchema.global(
+        ConfigSettings.INSTINCT_DRAIN_RATE,
         () -> WatheExtendedServerConfig.instinctDrainRate,
-        "instinctDrainRate");
-    registerFloat(
-        "watheextended.instinct.reloadRate",
-        20.0f,
+        value -> WatheExtendedServerConfig.set("instinctDrainRate", value));
+    ConfigSchema.global(
+        ConfigSettings.INSTINCT_RELOAD_RATE,
         () -> WatheExtendedServerConfig.instinctReloadRate,
-        "instinctReloadRate");
+        value -> WatheExtendedServerConfig.set("instinctReloadRate", value));
 
     // Passive Income Balance
-    registerInt(
-        "watheextended.balance.basePassiveIncome",
-        5,
+    ConfigSchema.editorGlobal(
+        ConfigSettings.BALANCE_BASE_PASSIVE_INCOME,
         () -> WatheExtendedServerConfig.basePassiveIncome,
-        "basePassiveIncome");
-    registerBool(
-        "watheextended.balance.adjustPassiveIncome",
-        false,
+        value -> WatheExtendedServerConfig.set("basePassiveIncome", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.BALANCE_ADJUST_PASSIVE_INCOME,
         () -> WatheExtendedServerConfig.adjustPassiveIncome,
-        "adjustPassiveIncome");
-    registerInt(
-        "watheextended.balance.maxPassiveIncomeDistance",
-        10,
+        value -> WatheExtendedServerConfig.set("adjustPassiveIncome", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.BALANCE_MAX_PASSIVE_INCOME_DISTANCE,
         () -> WatheExtendedServerConfig.maxPassiveIncomeDistance,
-        "maxPassiveIncomeDistance");
-    registerInt(
-        "watheextended.balance.minPassiveIncome",
-        0,
+        value -> WatheExtendedServerConfig.set("maxPassiveIncomeDistance", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.BALANCE_MIN_PASSIVE_INCOME,
         () -> WatheExtendedServerConfig.minPassiveIncome,
-        "minPassiveIncome");
+        value -> WatheExtendedServerConfig.set("minPassiveIncome", value));
 
     // Last Stand
-    registerBool(
-        "watheextended.lastStand.enabled",
-        false,
+    ConfigSchema.global(
+        ConfigSettings.LAST_STAND_ENABLED,
         () -> WatheExtendedServerConfig.lastStandEnabled,
-        "lastStandEnabled");
-    registerInt(
-        "watheextended.lastStand.cooldown",
-        30,
+        value -> WatheExtendedServerConfig.set("lastStandEnabled", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.LAST_STAND_COOLDOWN,
         () -> WatheExtendedServerConfig.lastStandCooldown,
-        "lastStandCooldown");
+        value -> WatheExtendedServerConfig.set("lastStandCooldown", value));
 
     // Notifications
-    registerBool(
-        "watheextended.dreamer.imprintNotificationEnabled",
-        true,
+    ConfigSchema.global(
+        ConfigSettings.DREAMER_IMPRINT_NOTIFICATION_ENABLED,
         () -> WatheExtendedServerConfig.dreamerImprintNotificationEnabled,
-        "dreamerImprintNotificationEnabled");
-    registerBool(
-        "watheextended.arsonist.dousedNotificationEnabled",
-        true,
+        value -> WatheExtendedServerConfig.set("dreamerImprintNotificationEnabled", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.ARSONIST_DOUSED_NOTIFICATION_ENABLED,
         () -> WatheExtendedServerConfig.arsonistDousedNotificationEnabled,
-        "arsonistDousedNotificationEnabled");
-    registerInt(
-        "watheextended.arsonist.dousedNotificationDelay",
-        10,
+        value -> WatheExtendedServerConfig.set("arsonistDousedNotificationEnabled", value));
+    ConfigSchema.editorGlobal(
+        ConfigSettings.ARSONIST_DOUSED_NOTIFICATION_DELAY,
         () -> WatheExtendedServerConfig.arsonistDousedNotificationDelay,
-        "arsonistDousedNotificationDelay");
+        value -> WatheExtendedServerConfig.set("arsonistDousedNotificationDelay", value));
   }
 
-  /**
-   * Registers a per-world boolean entry backed by {@link WatheExtendedWorldComponent}. If the
-   * component cannot be read or written (e.g. the world is not fully set up), the default is
-   * reported and writes are ignored
-   *
-   * @param key registry key
-   * @param def default value, also returned when the component is unavailable
-   * @param getter reads the flag from the component
-   * @param setter writes the flag to the component
-   */
   private static void registerWorldFlag(
-      String key,
-      boolean def,
+      RuntimeSetting<Boolean> setting, boolean gameplay,
       Predicate<WatheExtendedWorldComponent> getter,
       BiConsumer<WatheExtendedWorldComponent, Boolean> setter) {
-    ServerConfig.register(
-        ServerConfig.Entry.worldBool(
-            key,
-            def,
-            world -> {
-              try {
-                return getter.test(WatheExtendedWorldComponent.KEY.get(world));
-              } catch (Throwable throwable) {
-                return def;
-              }
-            },
-            (world, value) -> {
-              try {
-                setter.accept(WatheExtendedWorldComponent.KEY.get(world), value);
-              } catch (Throwable ignored) {
-              }
-            }));
-  }
-
-  /**
-   * Registers a global int entry
-   *
-   * @param key registry key
-   * @param def default value
-   * @param field name of the {@link WatheExtendedServerConfig} field, used for writes
-   */
-  private static void registerInt(String key, int def, IntSupplier getter, String field) {
-    registerInt(key, def, getter, field, () -> {});
-  }
-
-  /**
-   * Same as {@link #registerInt(String, int, IntSupplier, String)}, running {@code afterSet} after
-   * each write
-   */
-  private static void registerInt(
-      String key, int def, IntSupplier getter, String field, Runnable afterSet) {
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            key,
-            def,
-            () -> getter.getAsInt(),
-            value -> {
-              WatheExtendedServerConfig.set(field, value);
-              afterSet.run();
-            }));
-  }
-
-  /** Registers a global float entry. See {@link #registerInt(String, int, IntSupplier, String)} */
-  private static void registerFloat(String key, float def, FloatSupplier getter, String field) {
-    ServerConfig.register(
-        ServerConfig.Entry.globalFloat(
-            key,
-            def,
-            () -> getter.getAsFloat(),
-            value -> WatheExtendedServerConfig.set(field, value)));
-  }
-
-  /**
-   * Registers a global boolean entry. See {@link #registerInt(String, int, IntSupplier, String)}
-   */
-  private static void registerBool(String key, boolean def, BooleanSupplier getter, String field) {
-    registerBool(key, def, getter, field, () -> {});
-  }
-
-  /**
-   * Same as {@link #registerBool(String, boolean, BooleanSupplier, String)}, running {@code
-   * afterSet} after each write
-   */
-  private static void registerBool(
-      String key, boolean def, BooleanSupplier getter, String field, Runnable afterSet) {
-    ServerConfig.register(
-        ServerConfig.Entry.globalBool(
-            key,
-            def,
-            () -> getter.getAsBoolean(),
-            value -> {
-              WatheExtendedServerConfig.set(field, value);
-              afterSet.run();
-            }));
-  }
-
-  /** Registers a global string entry. See {@link #registerInt(String, int, IntSupplier, String)} */
-  private static void registerString(
-      String key, String def, Supplier<String> getter, String field) {
-    ServerConfig.register(
-        ServerConfig.Entry.globalString(
-            key, def, () -> getter.get(), value -> WatheExtendedServerConfig.set(field, value)));
-  }
-
-  @FunctionalInterface
-  private interface FloatSupplier {
-    float getAsFloat();
+    ConfigSchema.bind(setting, gameplay,
+        world -> {
+          try {
+            return getter.test(WatheExtendedWorldComponent.KEY.get(world));
+          } catch (RuntimeException unavailable) {
+            return setting.fallback();
+          }
+        },
+        (world, value) -> setter.accept(WatheExtendedWorldComponent.KEY.get(world), value));
   }
 }

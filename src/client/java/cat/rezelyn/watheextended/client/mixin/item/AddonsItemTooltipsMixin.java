@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.client.mixin.item;
 
 import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.index.WatheItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -79,44 +79,44 @@ public class AddonsItemTooltipsMixin {
       case "kinswathe" ->
           switch (id.getPath()) {
             case "sulfuric_acid_barrel" ->
-                ClientConfig.getInt("watheextended.sulfuricAcidBarrel.cooldown", 60);
-            case "hunting_knife" -> ClientConfig.getInt("watheextended.huntingKnife.cooldown", 45);
-            case "medical_kit" -> ClientConfig.getInt("watheextended.medicalKit.cooldown", 60);
-            case "pan" -> ClientConfig.getInt("watheextended.pan.cooldown", 45);
+                ConfigSettings.SULFURIC_ACID_BARREL_COOLDOWN.get();
+            case "hunting_knife" -> ConfigSettings.HUNTING_KNIFE_COOLDOWN.get();
+            case "medical_kit" -> ConfigSettings.MEDICAL_KIT_COOLDOWN.get();
+            case "pan" -> ConfigSettings.PAN_COOLDOWN.get();
             case "poison_injector" ->
-                ClientConfig.getInt("watheextended.poisonInjector.cooldown", 60);
-            case "pill" -> ClientConfig.getInt("watheextended.pill.cooldown", 120);
-            case "blowgun" -> ClientConfig.getInt("watheextended.blowgun.cooldown", 60);
-            case "knockout_drug" -> ClientConfig.getInt("watheextended.knockoutDrug.cooldown", 60);
+                ConfigSettings.POISON_INJECTOR_COOLDOWN.get();
+            case "pill" -> ConfigSettings.PILL_COOLDOWN.get(120);
+            case "blowgun" -> ConfigSettings.BLOWGUN_COOLDOWN.get();
+            case "knockout_drug" -> ConfigSettings.KNOCKOUT_DRUG_COOLDOWN.get();
             case "capture_device" ->
-                ClientConfig.getInt("watheextended.captureDevice.cooldown", 60);
-            case "wrench" -> ClientConfig.getInt("watheextended.wrench.cooldown", 120);
+                ConfigSettings.CAPTURE_DEVICE_COOLDOWN.get();
+            case "wrench" -> ConfigSettings.WRENCH_COOLDOWN.get();
             case "icon_power_restoration" ->
-                ClientConfig.getInt("watheextended.powerRestoration.cooldown", 180);
+                ConfigSettings.POWER_RESTORATION_COOLDOWN.get();
             case "icon_weapon_cooldown_refresh" ->
-                ClientConfig.getInt("watheextended.refreshWeaponCooldown.cooldown", 180);
+                ConfigSettings.REFRESH_WEAPON_COOLDOWN_COOLDOWN.get();
             case "icon_ability_cooldown_refresh" ->
-                ClientConfig.getInt("watheextended.refreshAbilityCooldown.cooldown", 300);
+                ConfigSettings.REFRESH_ABILITY_COOLDOWN_COOLDOWN.get();
             case "icon_potion_effect_refresh" ->
-                ClientConfig.getInt("watheextended.refreshPotionEffect.cooldown", 180);
+                ConfigSettings.REFRESH_POTION_EFFECT_COOLDOWN.get();
             default -> -1;
           };
       case "stupid_express" ->
           switch (id.getPath()) {
             case "jerry_can" -> {
-              int value = ClientConfig.getInt("stupidexpress.jerryCan.cooldown", 0);
+              int value = ConfigSettings.STUPIDEXPRESS_JERRY_CAN_COOLDOWN.get();
               yield value > 0 ? value : dynamicJerryCanCooldown();
             }
             case "lighter" -> {
-              int value = ClientConfig.getInt("stupidexpress.lighter.cooldown", 0);
+              int value = ConfigSettings.STUPIDEXPRESS_LIGHTER_COOLDOWN.get();
               if (value > 0) yield value;
-              int jerrycan = ClientConfig.getInt("stupidexpress.jerryCan.cooldown", 0);
+              int jerrycan = ConfigSettings.STUPIDEXPRESS_JERRY_CAN_COOLDOWN.get();
               yield jerrycan > 0 ? jerrycan : dynamicJerryCanCooldown();
             }
             default -> -1;
           };
       case "starexpress" ->
-          "tape".equals(id.getPath()) ? ClientConfig.getInt("starexpress.tapeCooldown", 20) : -1;
+          "tape".equals(id.getPath()) ? ConfigSettings.STAREXPRESS_TAPE_COOLDOWN.get() : -1;
       default -> -1;
     };
   }

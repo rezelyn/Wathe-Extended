@@ -26,6 +26,16 @@
   "icon": "assets/watheextended/icon.png",
   "environment": "*",
   "entrypoints": {
+    "mixinsquared-adjuster": [
+      "cat.rezelyn.watheextended.compat.AbilityHudLayerAdjuster",
+      "cat.rezelyn.watheextended.compat.InstinctInputAdjuster",
+      "cat.rezelyn.watheextended.compat.sodium.IrisMixinAdjuster"
+    ],
+    "mixinsquared": [
+      "cat.rezelyn.watheextended.compat.MixinCanceller",
+      "cat.rezelyn.watheextended.compat.sodium.SceneryCompat",
+      "cat.rezelyn.watheextended.compat.sodium.VeilFluidCompat"
+    ],
     "fabric-datagen": [
       "cat.rezelyn.watheextended.client.WatheExtendedDataGenerator"
     ],
@@ -34,6 +44,9 @@
     ],
     "main": [
       "cat.rezelyn.watheextended.WatheExtended"
+    ],
+    "voicechat": [
+      "cat.rezelyn.watheextended.game.compat.svc.SpectatorVoicePlugin"
     ],
     "cardinal-components": [
       "cat.rezelyn.watheextended.component.WatheExtendedComponents"
@@ -55,12 +68,14 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "orelib": ">=${orelib_version}",
-    "wathe": ">=1.4-1.21.1",
-    "harpymodloader": ">=1.2.5-h1.4"
+    "wathe": ">=${wathe_version}",
+    "harpymodloader": ">=${harpymodloader_version}",
+    "veil": ">=${veil_version}"
   },
   "custom": {
     "cardinal-components": [
-      "watheextended:mapvariables"
+      "watheextended:mapvariables",
+      "watheextended:forbidden_lovers_round"
     ]
   }
 }

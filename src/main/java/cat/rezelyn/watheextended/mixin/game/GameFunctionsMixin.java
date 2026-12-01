@@ -1,5 +1,6 @@
 package cat.rezelyn.watheextended.mixin.game;
 
+import cat.rezelyn.watheextended.component.ForbiddenLoversRound;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -14,6 +15,7 @@ public class GameFunctionsMixin {
 
   @Inject(method = "initializeGame", at = @At("HEAD"))
   private static void watheExtended$applyConfiguredGameTime(ServerWorld world, CallbackInfo ci) {
+    ForbiddenLoversRound.KEY.get(world).clear(world);
     try {
       WatheExtendedWorldComponent component = WatheExtendedWorldComponent.KEY.get(world);
       GameWorldComponent.KEY.get(world).setMapEffect(component.getConfiguredGameMapEffect());

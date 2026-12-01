@@ -19,9 +19,9 @@
 
 ## Roles
 
-|   Name    | Side  | Description |
-|:---------:|:-----:|:-----------:|
-| **Soon™** | Soon™ |   *Soon™*   |
+|      Name      |  Side  |                                                                                                                      Description                                                                                                                      |
+|:--------------:|:------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| **Avaricious** | Killer | *Reworked Avaricious from [Stupid Express](https://modrinth.com/mod/stupid-express). The role now has a cooldown-based ability that grants coins for each player within the configured range. Base income scales up as fewer innocents remain alive.* |
 
 ## Modifiers
 
@@ -33,7 +33,9 @@
 | **Forbidden Lovers** | Innocent + Neutral/Killer | *An alternative way on how the Lovers modifier from [Stupid Express](https://modrinth.com/mod/stupid-express) will work in-game, the lovers will always consist of a civilian/neutral and a killer, the Forbidden Lovers wins by surviving together until the end of the game. Turning this option on will also decrease the chances of lovers being assigned.* |
 
 ## Gameplay Balancing & Customizability
+
 Wathe: Extended aims to improve the overall gameplay experience and accessibility of [Wathe: Murder Mystery](https://modrinth.com/mod/wathe) *(and some others add-ons)* by listening to players feedback, it has a lot of new features to make the game more balanced, enjoyable and easily customizable for any types of players, here's some of them:
+
 - `Player Collisions`
   > Default Wathe forces players to collide with each other, this game rule totally disables this, letting the vanilla collisions, could be useful for custom maps.
 - `Item Bounds Check`
@@ -65,6 +67,7 @@ Wathe: Extended aims to improve the overall gameplay experience and accessibilit
 <summary>Stupid Express</summary>
 
 - `Thief Stealable Items Compatibility`
+
 > Allow the **Thief** to steal more items: *Pan*, *Poison Injector*, *Blowgun*, *Pill*, *Delusion Vial*, *Defense Vial* and *Tape*.
 
 </details>
@@ -72,25 +75,30 @@ Wathe: Extended aims to improve the overall gameplay experience and accessibilit
 </details>
 
 ## Configuration Screen
+
 A configuration screen accessible from the pause menu that can be used to directly tweak the game and some add-ons directly in-game, splits into these categories:
-  - `CLIENT`
-    > Client-side only settings such as keybindings, visual effects, personal pronouns...
-  > [!NOTE]
-  > The following categories won't be shown to players that are not OP (Permission Level =< 2)
-  - `GAME`
-    > Extra game rules and gameplay balancing settings, such as player collisions, ability VFX/SFX suppression, roles & modifiers dividends, economy settings...
-  - `MAP`
-    > Map-specific settings such as map variables, random teleportation state & slots, item bounds check, world protection...
-  - `ITEMS`
-    > Item-specific settings like prices, cooldowns, and item-specific effects.
-  - `ROLES`
-    > Role-specific settings, control which roles are enabled/disabled, and tweak role-specific rules, abilities and more...
-  - `MODIFIERS`
-    > Modifier-specific settings, control which modifiers are enabled/disabled, and tweak modifier-specific rules, abilities and more...
-  - `PRESETS`
-    > Save and load configuration presets, allowing for quick switching between different game configurations.
+
+- `CLIENT`
+  > Client-side only settings such as keybindings, visual effects, personal pronouns...
+
+> [!NOTE]
+> The following categories won't be shown to players that are not OP (Permission Level =< 2)
+
+- `GAME`
+  > Extra game rules and gameplay balancing settings, such as player collisions, ability VFX/SFX suppression, roles & modifiers dividends, economy settings...
+- `MAP`
+  > Map-specific settings such as map variables, random teleportation state & slots, item bounds check, world protection...
+- `ITEMS`
+  > Item-specific settings like prices, cooldowns, and item-specific effects.
+- `ROLES`
+  > Role-specific settings, control which roles are enabled/disabled, and tweak role-specific rules, abilities and more...
+- `MODIFIERS`
+  > Modifier-specific settings, control which modifiers are enabled/disabled, and tweak modifier-specific rules, abilities and more...
+- `PRESETS`
+  > Save and load configuration presets, allowing for quick switching between different game configurations.
 
 ## Players Pronouns System
+
 Displayed under the players username when a nearby player looks at them at close range.
 > [!TIP]
 > - **Players** can **set** their pronouns via the configuration screen or with the `/watheextended:pronouns set <pronouns>` command.
@@ -98,14 +106,15 @@ Displayed under the players username when a nearby player looks at them at close
 >  > Pronouns are saved persistently in `config/watheextended/cache/pronouns.json` on the server and synced to all players via a custom network packet on join.
 
 ## Items & Blocks
+
 - **The Guidebook**
   <br> An in-game book item that replaces Wathe's Letter item, opens a custom GUI that contains three tabs:
-  - `R0LES`
-    > Roles are categorized as **Civilian**, **Killer**, and **Neutral** on the left page, right page displays the selected role's description, abilities, and items which can be navigated with the next/previous buttons.
-  - `MODIFIERS`
-    > Modifiers are listed on the left page, right page displays the selected modifier's description and special effects.
-  - `GAMES GUIDE`
-    > A comprehensive guide journey, aimed for the new players that might need a little help learning the game's mechanics and features.
+    - `R0LES`
+      > Roles are categorized as **Civilian**, **Killer**, and **Neutral** on the left page, right page displays the selected role's description, abilities, and items which can be navigated with the next/previous buttons.
+    - `MODIFIERS`
+      > Modifiers are listed on the left page, right page displays the selected modifier's description and special effects.
+    - `GAMES GUIDE`
+      > A comprehensive guide journey, aimed for the new players that might need a little help learning the game's mechanics and features.
 - **Panel block extra variants**
 - **Moquette color extra variants**
 - **Steel Ornament color extra variants**
@@ -122,6 +131,7 @@ Displayed under the players username when a nearby player looks at them at close
   |  **Remove Fake Players**   |           Kicks all fake players for testing, requires [Carpet](https://modrinth.com/mod/carpet) mod            |     ✅      |
 
 ## Extras & Bug Fixes
+
 On top of what the mod adds, the mod also includes a number of bug fixes for issues that exist in Wathe and some of the add-ons, improving overall stability and gameplay experience.
 
 <details>
@@ -160,12 +170,15 @@ On top of what the mod adds, the mod also includes a number of bug fixes for iss
 <div align="center">
 
 ### Wathe: Extended
+
 [![rezelyn/Wathe-Extended Contributors](https://shieldcn.dev/contributors/rezelyn/Wathe-Extended.svg?title=+&preset=transparent&size=80&names=true&align=center&mode=dark&font=jetbrains-mono&border=false)](https://github.com/rezelyn/Wathe-Extended/graphs/contributors)
 
 ### Wathe: Murder Mystery
+
 [![doctor4t/wathe Contributors](https://shieldcn.dev/contributors/doctor4t/wathe.svg?title=+&preset=transparent&size=80&names=true&align=center&mode=dark&font=jetbrains-mono&border=false)](https://github.com/doctor4t/wathe/graphs/contributors)
 
 ### Special thanks
+
 The **D.R. Harpy Transportation Ltd.** Discord server for being psychopaths
 
 [@doctor4t](https://www.youtube.com/@doctor4t) and all the contributors who worked on making the original [The Last Voyage of the Harpy Express](https://modrinth.com/modpack/harpy-express) modpack and [Wathe: Murder Mystery](https://modrinth.com/mod/wathe).

@@ -1,5 +1,6 @@
 package cat.rezelyn.watheextended.network;
 
+import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.orelib.api.network.ServerConfigSchema;
 import cat.rezelyn.orelib.api.network.ServerConfigs;
 import cat.rezelyn.orelib.api.network.ServerPresetProvider;
@@ -8,6 +9,7 @@ import cat.rezelyn.orelib.api.setting.Validation;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.ModifiersId;
 import cat.rezelyn.watheextended.api.RolesId;
+import cat.rezelyn.watheextended.api.config.hml.ConfigHelper;
 import cat.rezelyn.watheextended.game.ItemCooldowns;
 import cat.rezelyn.watheextended.game.ItemPrices;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -15,29 +17,29 @@ import com.mojang.serialization.Codec;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
+import net.minecraft.world.World;
 
-final class ConfigSchema {
-  private static final String ROLES = "hml.disabled";
-  private static final String MODIFIERS = "hml.disabledModifiers";
+public final class ConfigSchema {
   private static final String PRONOUNS = "player.pronouns";
   private static final ServerConfigSchema<ServerPlayerEntity> SCHEMA =
-      new ServerConfigSchema<>(ServerConfig.CONFIG_ID);
-  private static final Set<String> members = new HashSet<>();
+      new ServerConfigSchema<>(ConfigSettings.ID);
+  private static final Set<String> dynamicSettings = new HashSet<>();
   private static final Set<String> commands = new HashSet<>();
 
   private ConfigSchema() {}
 
   static void register() {
-    ServerConfig.entries()
-        .forEach((id, entry) -> {
-          if (!id.equals(ROLES) && !id.equals(MODIFIERS)) registerEntry(entry);
-        });
     SCHEMA.register(
         SettingKey.of(PRONOUNS, String.class),
         Codec.STRING,
@@ -70,23 +72,18 @@ final class ConfigSchema {
               WatheExtendedServerConfig.save();
               ItemPrices.applyAll();
               ItemCooldowns.applyAll();
-              ConfigSync.gameplayChanged();
             },
             (p, key) -> !key.equals(PRONOUNS)));
 
     ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-      ConfigEntries.registerChances(entry -> {
-        if (!ServerConfig.entries().containsKey(entry.key)) {
-          registerEntry(ServerConfig.register(entry));
-        }
-      });
-      registerMembers(RolesId.get(), "role.enabled.", ROLES);
-      registerMembers(ModifiersId.get(), "modifier.enabled.", MODIFIERS);
+      registerMembers(RolesId.get(), "role.enabled.", ConfigHelper::readDisabledRoles, ConfigHelper::setDisabledRoles);
+      registerMembers(ModifiersId.get(), "modifier.enabled.", ConfigHelper::readDisabledModifiers, ConfigHelper::setDisabledModifiers);
+      ConfigEntries.registerChances(dynamicSettings);
       refreshCommands(CommandSettings.snapshot(server.getOverworld()).keySet());
     });
     ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
-      members.forEach(SCHEMA::unregister);
-      members.clear();
+      dynamicSettings.forEach(SCHEMA::unregister);
+      dynamicSettings.clear();
       refreshCommands(Set.of());
     });
   }
@@ -99,50 +96,65 @@ final class ConfigSchema {
     return player.hasPermissionLevel(2);
   }
 
-  private static <T> void registerEntry(ServerConfig.Entry<T> entry) {
-    SCHEMA.register(
-        SettingKey.of(entry.key, String.class),
-        Codec.STRING,
-        p -> true,
-        ConfigSchema::canManage,
-        p -> entry.serialize(entry.readServer(world(p))),
-        (p, raw) -> Validation.accepted(entry.serialize(entry.deserializeStrict(raw))),
-        (p, raw) -> {
-          entry.writeServer(world(p), entry.deserializeStrict(raw));
-          ConfigSync.gameplayChanged();
-        });
+  public static <T> Optional<Codec<T>> codec(SettingKey<T> key) {
+    return SCHEMA.codec(key);
   }
 
-  @SuppressWarnings("unchecked") // HML registers both disabled lists as Entry<List<String>
-  private static ServerConfig.Entry<List<String>> membership(String key) {
-    return (ServerConfig.Entry<List<String>>) ServerConfig.entries().get(key);
+  public static <T> void global(RuntimeSetting<T> setting, Supplier<T> read, Consumer<T> write) {
+    bind(setting, true, world -> read.get(), (world, value) -> write.accept(value));
+  }
+
+  public static <T> void editorGlobal(RuntimeSetting<T> setting, Supplier<T> read, Consumer<T> write) {
+    bind(setting, false, world -> read.get(), (world, value) -> write.accept(value));
+  }
+
+  public static <T> void world(RuntimeSetting<T> setting, Function<World, T> read, BiConsumer<World, T> write) {
+    bind(setting, true, read, write);
+  }
+
+  public static <T> void editorWorld(RuntimeSetting<T> setting, Function<World, T> read, BiConsumer<World, T> write) {
+    bind(setting, false, read, write);
+  }
+
+  static <T> void bind(RuntimeSetting<T> setting, boolean gameplay, Function<World, T> read, BiConsumer<World, T> write) {
+    Function<ServerPlayerEntity, T> reader = player -> read.apply(world(player));
+    BiConsumer<ServerPlayerEntity, T> writer = (player, value) -> write.accept(world(player), value);
+    if (gameplay) {
+      SCHEMA.register(setting, p -> true, ConfigSchema::canManage, reader, (p, v) -> Validation.accepted(v), writer);
+    } else {
+      SCHEMA.register(setting.key(), setting.codec(), p -> true, ConfigSchema::canManage, reader,
+          (p, v) -> Validation.accepted(v), writer);
+    }
+  }
+
+  public static void membership(RuntimeSetting<List<String>> setting, Supplier<List<String>> read) {
+    SCHEMA.registerRuntime(setting, p -> true, p -> read.get());
   }
 
   static List<String> disabledRoles(ServerWorld world) {
-    return membership(ROLES).readServer(world);
+    return ConfigHelper.readDisabledRoles();
   }
 
   static List<String> disabledModifiers(ServerWorld world) {
-    return membership(MODIFIERS).readServer(world);
+    return ConfigHelper.readDisabledModifiers();
   }
 
-  private static void registerMembers(List<String> ids, String prefix, String key) {
-    var entry = membership(key);
+  private static void registerMembers(List<String> ids, String prefix, Supplier<List<String>> read,
+      Consumer<List<String>> write) {
     for (String id : ids) {
-      if (!members.add(prefix + id)) continue;
+      if (!dynamicSettings.add(prefix + id)) continue;
       SCHEMA.register(
           SettingKey.of(prefix + id, Boolean.class),
           Codec.BOOL,
           p -> true,
           ConfigSchema::canManage,
-          p -> !entry.readServer(world(p)).contains(id),
+          p -> !read.get().contains(id),
           (p, enabled) -> Validation.accepted(enabled),
           (p, enabled) -> {
-            var disabled = new ArrayList<>(entry.readServer(world(p)));
+            var disabled = new ArrayList<>(read.get());
             if (enabled) disabled.removeIf(id::equals);
             else if (!disabled.contains(id)) disabled.add(id);
-            entry.writeServer(world(p), disabled);
-            ConfigSync.gameplayChanged();
+            write.accept(disabled);
           });
     }
   }

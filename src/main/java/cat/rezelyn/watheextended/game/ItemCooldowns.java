@@ -2,7 +2,8 @@ package cat.rezelyn.watheextended.game;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
-import cat.rezelyn.watheextended.network.ServerConfig;
+import cat.rezelyn.watheextended.network.ConfigSchema;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
 import java.util.ArrayList;
@@ -30,75 +31,59 @@ public final class ItemCooldowns {
           setCooldown(WatheItems.BLACKOUT, WatheExtendedServerConfig.blackoutCooldown);
         });
 
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.grenade.cooldown",
-            90,
-            () -> WatheExtendedServerConfig.grenadeCooldown,
-            value -> WatheExtendedServerConfig.set("grenadeCooldown", value)));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.knife.cooldown",
-            60,
-            () -> WatheExtendedServerConfig.knifeCooldown,
-            value -> {
-              WatheExtendedServerConfig.set("knifeCooldown", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.revolver.cooldown",
-            10,
-            () -> WatheExtendedServerConfig.revolverCooldown,
-            value -> {
-              WatheExtendedServerConfig.set("revolverCooldown", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.psychoMode.cooldown",
-            300,
-            () -> WatheExtendedServerConfig.psychoModeCooldown,
-            value -> {
-              WatheExtendedServerConfig.set("psychoModeCooldown", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.lockpick.cooldown",
-            180,
-            () -> WatheExtendedServerConfig.lockpickCooldown,
-            value -> {
-              WatheExtendedServerConfig.set("lockpickCooldown", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.crowbar.cooldown",
-            10,
-            () -> WatheExtendedServerConfig.crowbarCooldown,
-            value -> {
-              WatheExtendedServerConfig.set("crowbarCooldown", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.bodyBag.cooldown",
-            300,
-            () -> WatheExtendedServerConfig.bodyBagCooldown,
-            value -> {
-              WatheExtendedServerConfig.set("bodyBagCooldown", value);
-              applyAll();
-            }));
-    ServerConfig.register(
-        ServerConfig.Entry.globalInt(
-            "watheextended.blackout.cooldown",
-            300,
-            () -> WatheExtendedServerConfig.blackoutCooldown,
-            value -> {
-              WatheExtendedServerConfig.set("blackoutCooldown", value);
-              applyAll();
-            }));
+    ConfigSchema.global(
+        ConfigSettings.GRENADE_COOLDOWN,
+        () -> WatheExtendedServerConfig.grenadeCooldown,
+        value -> WatheExtendedServerConfig.set("grenadeCooldown", value));
+    ConfigSchema.global(
+        ConfigSettings.KNIFE_COOLDOWN,
+        () -> WatheExtendedServerConfig.knifeCooldown,
+        value -> {
+          WatheExtendedServerConfig.set("knifeCooldown", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.REVOLVER_COOLDOWN,
+        () -> WatheExtendedServerConfig.revolverCooldown,
+        value -> {
+          WatheExtendedServerConfig.set("revolverCooldown", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.PSYCHO_MODE_COOLDOWN,
+        () -> WatheExtendedServerConfig.psychoModeCooldown,
+        value -> {
+          WatheExtendedServerConfig.set("psychoModeCooldown", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.LOCKPICK_COOLDOWN,
+        () -> WatheExtendedServerConfig.lockpickCooldown,
+        value -> {
+          WatheExtendedServerConfig.set("lockpickCooldown", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.CROWBAR_COOLDOWN,
+        () -> WatheExtendedServerConfig.crowbarCooldown,
+        value -> {
+          WatheExtendedServerConfig.set("crowbarCooldown", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.BODY_BAG_COOLDOWN,
+        () -> WatheExtendedServerConfig.bodyBagCooldown,
+        value -> {
+          WatheExtendedServerConfig.set("bodyBagCooldown", value);
+          applyAll();
+        });
+    ConfigSchema.global(
+        ConfigSettings.BLACKOUT_COOLDOWN,
+        () -> WatheExtendedServerConfig.blackoutCooldown,
+        value -> {
+          WatheExtendedServerConfig.set("blackoutCooldown", value);
+          applyAll();
+        });
 
     if (cat.rezelyn.watheextended.api.config.kinswathe.ConfigHelper.isLoaded()) {
       register(
@@ -138,138 +123,108 @@ public final class ItemCooldowns {
                 WatheExtendedServerConfig.refreshPotionEffectCooldown);
           });
 
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.sulfuricAcidBarrel.cooldown",
-              60,
-              () -> WatheExtendedServerConfig.sulfuricAcidBarrelCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("sulfuricAcidBarrelCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.huntingKnife.cooldown",
-              45,
-              () -> WatheExtendedServerConfig.huntingKnifeCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("huntingKnifeCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.medicalKit.cooldown",
-              60,
-              () -> WatheExtendedServerConfig.medicalKitCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("medicalKitCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.medicalKit.visiblePlayerCount",
-              10,
-              () -> WatheExtendedServerConfig.medicalKitVisiblePlayerCount,
-              value -> WatheExtendedServerConfig.set("medicalKitVisiblePlayerCount", value)));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.pan.cooldown",
-              45,
-              () -> WatheExtendedServerConfig.panCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("panCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.poisonInjector.cooldown",
-              60,
-              () -> WatheExtendedServerConfig.poisonInjectorCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("poisonInjectorCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.pill.cooldown",
-              180,
-              () -> WatheExtendedServerConfig.pillCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("pillCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.blowgun.cooldown",
-              60,
-              () -> WatheExtendedServerConfig.blowgunCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("blowgunCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.knockoutDrug.cooldown",
-              60,
-              () -> WatheExtendedServerConfig.knockoutDrugCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("knockoutDrugCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.captureDevice.cooldown",
-              60,
-              () -> WatheExtendedServerConfig.captureDeviceCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("captureDeviceCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.wrench.cooldown",
-              120,
-              () -> WatheExtendedServerConfig.wrenchCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("wrenchCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.powerRestoration.cooldown",
-              180,
-              () -> WatheExtendedServerConfig.powerRestorationCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("powerRestorationCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.refreshWeaponCooldown.cooldown",
-              180,
-              () -> WatheExtendedServerConfig.refreshWeaponCooldownCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("refreshWeaponCooldownCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.refreshAbilityCooldown.cooldown",
-              300,
-              () -> WatheExtendedServerConfig.refreshAbilityCooldownCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("refreshAbilityCooldownCooldown", value);
-                applyAll();
-              }));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "watheextended.refreshPotionEffect.cooldown",
-              180,
-              () -> WatheExtendedServerConfig.refreshPotionEffectCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("refreshPotionEffectCooldown", value);
-                applyAll();
-              }));
+      ConfigSchema.global(
+          ConfigSettings.SULFURIC_ACID_BARREL_COOLDOWN,
+          () -> WatheExtendedServerConfig.sulfuricAcidBarrelCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("sulfuricAcidBarrelCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.HUNTING_KNIFE_COOLDOWN,
+          () -> WatheExtendedServerConfig.huntingKnifeCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("huntingKnifeCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.MEDICAL_KIT_COOLDOWN,
+          () -> WatheExtendedServerConfig.medicalKitCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("medicalKitCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.MEDICAL_KIT_VISIBLE_PLAYER_COUNT,
+          () -> WatheExtendedServerConfig.medicalKitVisiblePlayerCount,
+          value -> WatheExtendedServerConfig.set("medicalKitVisiblePlayerCount", value));
+      ConfigSchema.global(
+          ConfigSettings.PAN_COOLDOWN,
+          () -> WatheExtendedServerConfig.panCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("panCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.POISON_INJECTOR_COOLDOWN,
+          () -> WatheExtendedServerConfig.poisonInjectorCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("poisonInjectorCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.PILL_COOLDOWN,
+          () -> WatheExtendedServerConfig.pillCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("pillCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.BLOWGUN_COOLDOWN,
+          () -> WatheExtendedServerConfig.blowgunCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("blowgunCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.KNOCKOUT_DRUG_COOLDOWN,
+          () -> WatheExtendedServerConfig.knockoutDrugCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("knockoutDrugCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.CAPTURE_DEVICE_COOLDOWN,
+          () -> WatheExtendedServerConfig.captureDeviceCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("captureDeviceCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.WRENCH_COOLDOWN,
+          () -> WatheExtendedServerConfig.wrenchCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("wrenchCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.POWER_RESTORATION_COOLDOWN,
+          () -> WatheExtendedServerConfig.powerRestorationCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("powerRestorationCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.REFRESH_WEAPON_COOLDOWN_COOLDOWN,
+          () -> WatheExtendedServerConfig.refreshWeaponCooldownCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("refreshWeaponCooldownCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.REFRESH_ABILITY_COOLDOWN_COOLDOWN,
+          () -> WatheExtendedServerConfig.refreshAbilityCooldownCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("refreshAbilityCooldownCooldown", value);
+            applyAll();
+          });
+      ConfigSchema.global(
+          ConfigSettings.REFRESH_POTION_EFFECT_COOLDOWN,
+          () -> WatheExtendedServerConfig.refreshPotionEffectCooldown,
+          value -> {
+            WatheExtendedServerConfig.set("refreshPotionEffectCooldown", value);
+            applyAll();
+          });
     }
 
     if (cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.isLoaded()) {
@@ -278,30 +233,21 @@ public final class ItemCooldowns {
               cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper
                   .applyMuzzlerTapeCooldown(WatheExtendedServerConfig.tapeCooldown));
 
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "starexpress.tapeCooldown",
-              20,
-              () -> WatheExtendedServerConfig.tapeCooldown,
-              value -> {
-                WatheExtendedServerConfig.set("tapeCooldown", value);
-                applyAll();
-              }));
+      ConfigSchema.global(
+          ConfigSettings.STAREXPRESS_TAPE_COOLDOWN,
+          () -> WatheExtendedServerConfig.tapeCooldown,
+          cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper::setMuzzlerTapeCooldown);
     }
 
     if (ConfigHelper.isLoaded()) {
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "stupidexpress.jerryCan.cooldown",
-              0,
-              () -> WatheExtendedServerConfig.jerryCanCooldown,
-              value -> WatheExtendedServerConfig.set("jerryCanCooldown", value)));
-      ServerConfig.register(
-          ServerConfig.Entry.globalInt(
-              "stupidexpress.lighter.cooldown",
-              0,
-              () -> WatheExtendedServerConfig.lighterCooldown,
-              value -> WatheExtendedServerConfig.set("lighterCooldown", value)));
+      ConfigSchema.global(
+          ConfigSettings.STUPIDEXPRESS_JERRY_CAN_COOLDOWN,
+          () -> WatheExtendedServerConfig.jerryCanCooldown,
+          value -> WatheExtendedServerConfig.set("jerryCanCooldown", value));
+      ConfigSchema.global(
+          ConfigSettings.STUPIDEXPRESS_LIGHTER_COOLDOWN,
+          () -> WatheExtendedServerConfig.lighterCooldown,
+          value -> WatheExtendedServerConfig.set("lighterCooldown", value));
     }
   }
 

@@ -2,7 +2,8 @@ package cat.rezelyn.watheextended.command;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
-import cat.rezelyn.watheextended.network.ServerConfig;
+import cat.rezelyn.orelib.api.network.ServerConfigs;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -11,11 +12,8 @@ import net.minecraft.server.command.ServerCommandSource;
 
 public class GamemodeRulesCommand {
 
-  private static int sync(CommandContext<ServerCommandSource> context) {
-    try {
-      ServerConfig.broadcastToAll(context.getSource().getServer());
-    } catch (Throwable ignored) {
-    }
+  private static int sync() {
+    ServerConfigs.invalidate(ConfigSettings.ID);
     return 1;
   }
 
@@ -50,21 +48,21 @@ public class GamemodeRulesCommand {
                     .executes(
                         ctx -> {
                           WatheExtendedServerConfig.set("jumpMode", "DEFAULT");
-                          return sync(ctx);
+                          return sync();
                         }))
             .then(
                 CommandManager.literal("LOBBY")
                     .executes(
                         ctx -> {
                           WatheExtendedServerConfig.set("jumpMode", "LOBBY");
-                          return sync(ctx);
+                          return sync();
                         }))
             .then(
                 CommandManager.literal("EVERYWHERE")
                     .executes(
                         ctx -> {
                           WatheExtendedServerConfig.set("jumpMode", "EVERYWHERE");
-                          return sync(ctx);
+                          return sync();
                         })));
     /// SHOOTER PUNISHMENTS
     dispatcher.register(
@@ -75,7 +73,7 @@ public class GamemodeRulesCommand {
                     .executes(
                         ctx -> {
                           WatheExtendedServerConfig.set("shootInnocentPunishmentMode", "DEFAULT");
-                          return sync(ctx);
+                          return sync();
                         }))
             .then(
                 CommandManager.literal("PREVENT_PICKUP")
@@ -83,7 +81,7 @@ public class GamemodeRulesCommand {
                         ctx -> {
                           WatheExtendedServerConfig.set(
                               "shootInnocentPunishmentMode", "PREVENT_PICKUP");
-                          return sync(ctx);
+                          return sync();
                         }))
             .then(
                 CommandManager.literal("KILL_SHOOTER")
@@ -91,14 +89,14 @@ public class GamemodeRulesCommand {
                         ctx -> {
                           WatheExtendedServerConfig.set(
                               "shootInnocentPunishmentMode", "KILL_SHOOTER");
-                          return sync(ctx);
+                          return sync();
                         }))
             .then(
                 CommandManager.literal("KILL_BOTH")
                     .executes(
                         ctx -> {
                           WatheExtendedServerConfig.set("shootInnocentPunishmentMode", "KILL_BOTH");
-                          return sync(ctx);
+                          return sync();
                         })));
   }
 
@@ -112,7 +110,7 @@ public class GamemodeRulesCommand {
     } catch (Throwable throwable) {
       return 0;
     }
-    return 1;
+    return sync();
   }
 
   private static int setWorldProtection(CommandContext<ServerCommandSource> context) {
@@ -125,7 +123,7 @@ public class GamemodeRulesCommand {
     } catch (Throwable throwable) {
       return 0;
     }
-    return 1;
+    return sync();
   }
 
   private static int setItemBoundsCheck(CommandContext<ServerCommandSource> context) {
@@ -138,6 +136,6 @@ public class GamemodeRulesCommand {
     } catch (Throwable throwable) {
       return 0;
     }
-    return 1;
+    return sync();
   }
 }

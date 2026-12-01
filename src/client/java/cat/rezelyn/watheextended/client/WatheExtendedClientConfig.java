@@ -2,14 +2,15 @@ package cat.rezelyn.watheextended.client;
 
 import cat.rezelyn.watheextended.client.api.InstinctClient;
 import cat.rezelyn.watheextended.client.api.ProneClient;
-import cat.rezelyn.watheextended.network.ConfigHelper;
+import cat.rezelyn.orelib.api.config.ConfigFile;
+import cat.rezelyn.orelib.api.config.StaticFieldConfig;
 import java.util.Set;
 
 /**
  * Client-side configuration for Wathe Extended, stored in {@code config/watheextended/client.json}
  *
  * <p><b>For contributors:</b> to add an option, declare a {@code public static} field below.
- * Loading, saving, and get/set are handled automatically through reflection by {@link ConfigHelper}
+ * Loading, saving, and get/set are handled automatically through reflection by {@link StaticFieldConfig}
  *
  * <ul>
  *   <li>The field name is used as the JSON key
@@ -19,8 +20,8 @@ import java.util.Set;
  */
 public final class WatheExtendedClientConfig {
 
-  private static final ConfigHelper CONFIG =
-      new ConfigHelper(WatheExtendedClientConfig.class, "client.json");
+  private static final StaticFieldConfig CONFIG =
+      ConfigFile.inConfigDir("watheextended/client.json").bindStaticFields(WatheExtendedClientConfig.class);
 
   // HUD
   public static boolean showChatDuringGame = true;
@@ -28,6 +29,7 @@ public final class WatheExtendedClientConfig {
   public static boolean showWatheHud = true;
   public static boolean showSnowflakes = true;
   public static boolean showFog = true;
+  public static boolean limitTerrainGraphUpdates = true;
   // Instinct
   public static String instinctMode = "HOLD";
   public static String proneMode = "TOGGLE";

@@ -45,6 +45,7 @@ fabricApi {
 }
 
 repositories {
+    // Modrinth Mods
     maven {
         name = "Modrinth"
         url = "https://api.modrinth.com/maven"
@@ -52,6 +53,27 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+    // MixinSquared
+    maven {
+        url = "https://maven.bawnorton.com/releases"
+        content { includeGroup "com.github.bawnorton.mixinsquared" }
+    }
+    // OreLib
+    maven {
+        name = "Rezelyn"
+        url = "https://maven.esraniki.space/releases"
+    }
+    // ImGuiMC
+    maven {
+        url = "https://maven.ryanhcode.dev/releases"
+        name = "RyanHCode Maven"
+    }
+    // Veil
+    maven {
+        name = 'BlameJared Maven (CrT / Bookshelf)'
+        url = 'https://maven.blamejared.com'
+    }
+    // ModMenu
     maven {
         name = "TerraformersMC"
         url = "https://maven.terraformersmc.com/releases/"
@@ -59,10 +81,7 @@ repositories {
             includeGroup "com.terraformersmc"
         }
     }
-    maven {
-        name = "Rezelyn"
-        url = "https://maven.esraniki.space/releases"
-    }
+    // Wathe, Ratatouille, CCA
     maven {
         name = "Ladysnake Mods"
         url = "https://maven.ladysnake.org/releases"
@@ -71,22 +90,26 @@ repositories {
         name = "Datasync"
         url = "https://maven.uuid.gg/releases"
     }
+    // Simple Voice Chat
     maven {
         name = "MaxHenkel"
         url = "https://maven.maxhenkel.de/releases"
     }
     maven {
+        name = "henkelmax.public"
+        url = 'https://maven.maxhenkel.de/repository/public'
+    }
+    // YACL
+    maven {
         name = 'Xander Maven'
         url = 'https://maven.isxander.dev/releases'
     }
+    // Fzzy Config
     maven {
         name = "FzzyMaven"
         url = "https://maven.fzzyhmstrs.me/"
     }
-    maven {
-        name = "henkelmax.public"
-        url = 'https://maven.maxhenkel.de/repository/public'
-    }
+    // owo-lib
     maven {
         name = "WispForest"
         url = "https://maven.wispforest.io/releases"
@@ -97,6 +120,7 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    include(implementation("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.9"))
 
     // Fabric API
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
@@ -105,8 +129,28 @@ dependencies {
     modImplementation "cat.rezelyn.fabric:orelib:${project.orelib_version}"
     include "cat.rezelyn.fabric:orelib:${project.orelib_version}"
 
+    // Sodium
+    modClientCompileOnly "maven.modrinth:sodium:${project.sodium_version}"
+    modLocalRuntime "maven.modrinth:sodium:${project.sodium_version}"
+
+    // Iris Shaders
+    modClientCompileOnly "maven.modrinth:iris:${project.iris_version}"
+    modLocalRuntime "maven.modrinth:iris:${project.iris_version}"
+
+    // Veil
+    modImplementation("foundry.veil:veil-fabric-${project.minecraft_version}:${project.veil_version}") {
+        exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
+    }
+
+    // ImGuiMC
+    // modImplementation("foundry.imguimc:imguimc-fabric-${project.minecraft_version}:${project.imguimc_version}")
+
     // Wathe
-    modApi "dev.doctor4t:wathe:${project.wathe_version}"
+    modApi("dev.doctor4t:wathe:${project.wathe_version}") {
+        exclude group: "maven.modrinth", module: "sodium"
+        exclude group: "maven.modrinth", module: "iris"
+    }
         // Cardinal Components API and Ratatouille
         modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"
         modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
@@ -143,13 +187,19 @@ dependencies {
     modRuntimeOnly "maven.modrinth:modmenu:${project.modmenu_version}"
     modRuntimeOnly "maven.modrinth:carpet:${project.carpet_version}"
     modRuntimeOnly "maven.modrinth:playercontrol:${project.playercontrol_version}"
+    modRuntimeOnly "maven.modrinth:sound-physics-remastered:${project.sound_physics_remastered_version}"
 }
 
 def resourceProperties = [
         version: project.version.toString(),
         minecraft_version: project.minecraft_version.toString(),
         loader_version: project.loader_version.toString(),
-        orelib_version: project.orelib_version.toString()
+        orelib_version: project.orelib_version.toString(),
+        wathe_version: project.wathe_version.toString(),
+        harpymodloader_version: project.harpymodloader_version.toString(),
+        veil_version: project.veil_version.toString(),
+        sodium_version: project.sodium_version.toString(),
+        iris_version: project.iris_version.toString()
 ]
 
 processResources {

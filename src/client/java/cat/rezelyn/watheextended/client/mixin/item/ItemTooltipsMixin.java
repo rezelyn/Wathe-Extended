@@ -1,6 +1,6 @@
 package cat.rezelyn.watheextended.client.mixin.item;
 
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.client.util.WatheItemTooltips;
 import dev.doctor4t.wathe.index.WatheItems;
 import java.util.ArrayList;
@@ -76,20 +76,20 @@ public class ItemTooltipsMixin {
   @Unique
   private static int getCooldownSeconds(Item item) {
     if (item == WatheItems.GRENADE)
-      return ClientConfig.getInt("watheextended.grenade.cooldown", 90);
-    if (item == WatheItems.KNIFE) return ClientConfig.getInt("watheextended.knife.cooldown", 60);
+      return ConfigSettings.GRENADE_COOLDOWN.get();
+    if (item == WatheItems.KNIFE) return ConfigSettings.KNIFE_COOLDOWN.get();
     if (item == WatheItems.REVOLVER)
-      return ClientConfig.getInt("watheextended.revolver.cooldown", 10);
+      return ConfigSettings.REVOLVER_COOLDOWN.get();
     if (item == WatheItems.CROWBAR)
-      return ClientConfig.getInt("watheextended.crowbar.cooldown", 10);
+      return ConfigSettings.CROWBAR_COOLDOWN.get();
     if (item == WatheItems.BODY_BAG)
-      return ClientConfig.getInt("watheextended.bodyBag.cooldown", 300);
+      return ConfigSettings.BODY_BAG_COOLDOWN.get();
     if (item == WatheItems.PSYCHO_MODE)
-      return ClientConfig.getInt("watheextended.psychoMode.cooldown", 300);
+      return ConfigSettings.PSYCHO_MODE_COOLDOWN.get();
     if (item == WatheItems.LOCKPICK)
-      return ClientConfig.getInt("watheextended.lockpick.cooldown", 180);
+      return ConfigSettings.LOCKPICK_COOLDOWN.get();
     if (item == WatheItems.BLACKOUT)
-      return ClientConfig.getInt("watheextended.blackout.cooldown", 300);
+      return ConfigSettings.BLACKOUT_COOLDOWN.get();
     return -1;
   }
 

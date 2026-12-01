@@ -11,7 +11,7 @@ import cat.rezelyn.watheextended.api.ModifiersDisplay;
 import cat.rezelyn.watheextended.api.ModifiersId;
 import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
 import cat.rezelyn.watheextended.client.screen.ScreenUtils;
-import cat.rezelyn.watheextended.network.ClientConfig;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import java.util.Map;
 import net.minecraft.text.Text;
 
@@ -37,18 +37,21 @@ public final class ModifiersCategory {
           ModifiersDisplay.ModifierDisplay display = modifierName.get(id);
 
           var enabledKey = SettingKey.of("modifier.enabled." + id, Boolean.class);
-          boolean state = !ClientConfig.getStringList("hml.disabledModifiers").contains(id);
-          float chance = ClientConfig.getFloat("watheextended.modifierChance." + id, 1.0f);
+          boolean state = !ConfigSettings.HML_DISABLED_MODIFIERS.get().contains(id);
+          var chance = ConfigSettings.modifierChance(id);
 
           Text label =
               (display != null
                   ? display.display().copy().styled(style -> style.withColor(display.color()))
                   : Text.literal(ModifiersDisplay.prettyName(id)));
 
+          // Modifiers
           builder.group(
               "modifiers." + id,
               group -> {
                 group.name(label).description(Text.empty()).collapsed(true);
+
+                /// MODIFIER STATE
                 group.option(
                     enabledKey,
                     option ->
@@ -60,19 +63,21 @@ public final class ModifiersCategory {
                             .controller(Controllers.bool(true))
                             .formatter(ConfigText::onOff));
 
+                /// MODIFIER CHANCE
                 group.option(
-                    SettingKey.of("watheextended.modifierChance." + id, Float.class),
+                    chance.key(),
                     option ->
                         option
                             .name(text("text.chance"))
                             .description(text("category.modifiers.chance.desc"))
                             .availability(ctx -> Boolean.TRUE.equals(ctx.get(enabledKey)))
-                            .defaultValue(chance)
+                            .defaultValue(chance.get())
                             .controller(
                                 Controllers.numberSlider(Float.class, 0.0f, 1.0f, 0.01f, false))
                             .formatter(ConfigText::percent)
                             .validator(value -> range(value, 0.0f, 1.0f)));
 
+                /// MODIFIER OPTIONS
                 modifierOptions(id, group);
               });
         }
@@ -89,86 +94,107 @@ public final class ModifiersCategory {
 
   private static void modifierOptions(String id, GroupBuilder builder) {
     switch (id) {
+      // Introverted
       case "watheextended:introverted" -> {
+
+        /// CROWD COUNT
         builder.option(
-            SettingKey.of("watheextended.introverted.crowdCount", Integer.class),
+            ConfigSettings.INTROVERTED_CROWD_COUNT.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.introverted.crowdcount"))
                     .description(text("category.modifiers.opt.introverted.crowdcount.desc"))
-                    .defaultValue(3)
+                    .defaultValue(ConfigSettings.INTROVERTED_CROWD_COUNT.fallback())
                     .controller(
                         Controllers.numberField(
                             Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
+        /// CROWD RANGE
         builder.option(
-            SettingKey.of("watheextended.introverted.crowdRange", Float.class),
+            ConfigSettings.INTROVERTED_CROWD_RANGE.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.introverted.crowdrange"))
                     .description(text("category.modifiers.opt.introverted.crowdrange.desc"))
-                    .defaultValue(5.0f)
+                    .defaultValue(ConfigSettings.INTROVERTED_CROWD_RANGE.fallback())
                     .controller(
                         Controllers.numberField(Float.class, -Float.MAX_VALUE, Float.MAX_VALUE))
                     .formatter(value -> Text.literal(ScreenUtils.format(value)))
                     .validator(value -> range(value, -Float.MAX_VALUE, Float.MAX_VALUE)));
+
+        /// IN CROWD DRAIN MULTIPLIER
         builder.option(
-            SettingKey.of("watheextended.introverted.crowdDrainMultiplier", Float.class),
+            ConfigSettings.INTROVERTED_CROWD_DRAIN_MULTIPLIER.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.introverted.crowddrainmultiplier"))
                     .description(
                         text("category.modifiers.opt.introverted.crowddrainmultiplier.desc"))
-                    .defaultValue(2.0f)
+                    .defaultValue(ConfigSettings.INTROVERTED_CROWD_DRAIN_MULTIPLIER.fallback())
                     .controller(Controllers.numberSlider(Float.class, 0.0f, 2.0f, 0.01f, false))
                     .formatter(ConfigText::percent)
                     .validator(value -> range(value, 0.0f, 2.0f)));
+
+        /// ALONE DRAIN MULTIPLIER
         builder.option(
-            SettingKey.of("watheextended.introverted.aloneDrainMultiplier", Float.class),
+            ConfigSettings.INTROVERTED_ALONE_DRAIN_MULTIPLIER.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.introverted.alonedrainmultiplier"))
                     .description(
                         text("category.modifiers.opt.introverted.alonedrainmultiplier.desc"))
-                    .defaultValue(0.5f)
+                    .defaultValue(ConfigSettings.INTROVERTED_ALONE_DRAIN_MULTIPLIER.fallback())
                     .controller(Controllers.numberSlider(Float.class, 0.0f, 2.0f, 0.01f, false))
                     .formatter(ConfigText::percent)
                     .validator(value -> range(value, 0.0f, 2.0f)));
       }
+
+      // Taxed
       case "watheextended:taxed" -> {
+
+        /// INCOME PENALTY
         builder.option(
-            SettingKey.of("watheextended.taxed.coinReduction", Float.class),
+            ConfigSettings.TAXED_COIN_REDUCTION.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.taxed.coinreduction"))
                     .description(text("category.modifiers.opt.taxed.coinreduction.desc"))
-                    .defaultValue(0.50f)
+                    .defaultValue(ConfigSettings.TAXED_COIN_REDUCTION.fallback())
                     .controller(Controllers.numberSlider(Float.class, 0.0f, 1.0f, 0.01f, false))
                     .formatter(ConfigText::percent)
                     .validator(value -> range(value, 0.0f, 1.0f)));
+
+        /// KILL AMOUNT THRESHOLD
         builder.option(
-            SettingKey.of("watheextended.taxed.killThreshold", Integer.class),
+            ConfigSettings.TAXED_KILL_THRESHOLD.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.taxed.killthreshold"))
                     .description(text("category.modifiers.opt.taxed.killthreshold.desc"))
-                    .defaultValue(1)
+                    .defaultValue(ConfigSettings.TAXED_KILL_THRESHOLD.fallback())
                     .controller(
                         Controllers.numberField(
                             Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
+        /// KILL TIME WINDOW
         builder.option(
-            SettingKey.of("watheextended.taxed.killWindowSeconds", Integer.class),
+            ConfigSettings.TAXED_KILL_WINDOW_SECONDS.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.taxed.killwindowseconds"))
                     .description(text("category.modifiers.opt.taxed.killwindowseconds.desc"))
-                    .defaultValue(60)
+                    .defaultValue(ConfigSettings.TAXED_KILL_WINDOW_SECONDS.fallback())
                     .controller(
                         Controllers.numberField(
                             Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
       }
+
+      // Adaptive
       case "watheextended:adaptive" -> {
+
+        /// INCOME REDUCTION
         builder.option(
-            SettingKey.of("watheextended.adaptive.penaltyReduction", Float.class),
+            ConfigSettings.ADAPTIVE_PENALTY_REDUCTION.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.adaptive.penaltyreduction"))
@@ -177,150 +203,185 @@ public final class ModifiersCategory {
                     .controller(Controllers.numberSlider(Float.class, 0.0f, 1.0f, 0.01f, false))
                     .formatter(ConfigText::percent)
                     .validator(value -> range(value, 0.0f, 1.0f)));
+
+        /// INCOME BONUS
         builder.option(
-            SettingKey.of("watheextended.adaptive.bonusMultiplier", Float.class),
+            ConfigSettings.ADAPTIVE_BONUS_MULTIPLIER.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.adaptive.bonusmultiplier"))
                     .description(text("category.modifiers.opt.adaptive.bonusmultiplier.desc"))
-                    .defaultValue(0.50f)
+                    .defaultValue(ConfigSettings.ADAPTIVE_BONUS_MULTIPLIER.fallback())
                     .controller(Controllers.numberSlider(Float.class, 0.0f, 1.0f, 0.01f, false))
                     .formatter(ConfigText::percent)
                     .validator(value -> range(value, 0.0f, 1.0f)));
       }
+
+      // Guesser
       case "noellesroles:guesser" -> {
         if (!cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper.isLoaded()) return;
+
+        /// ALLOW CIVILIAN GUESSERS
         builder.option(
-            SettingKey.of("noellesroles.allowCivillianGuessers", Boolean.class),
+            ConfigSettings.NOELLESROLES_ALLOW_CIVILLIAN_GUESSERS.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.guesser.allowcivillian"))
                     .description(text("category.modifiers.opt.guesser.allowcivillian.desc"))
-                    .defaultValue(false)
+                    .defaultValue(ConfigSettings.NOELLESROLES_ALLOW_CIVILLIAN_GUESSERS.fallback())
                     .controller(Controllers.bool(true))
                     .formatter(ConfigText::onOff));
+
+        /// WRONG GUESS MODE
         builder.option(
-            SettingKey.of("noellesroles.guesserDiesAfterIncorrectGuess", String.class),
+            ConfigSettings.NOELLESROLES_GUESSER_DIES_AFTER_INCORRECT_GUESS.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.guesser.wrongguessmode"))
                     .description(text("category.modifiers.opt.guesser.wrongguessmode.desc"))
                     .defaultValue("death")
                     .controller(
-                        Controllers.cycling(
+                        Controllers.selection(
                             java.util.List.of("none", "death", "explode"),
-                            value -> Text.literal(value.toUpperCase())))
+                            value -> Text.literal(value.toUpperCase()),
+                            true))
                     .formatter(value -> Text.literal(value.toUpperCase()))
                     .validator(
                         value -> choice(value, java.util.List.of("none", "death", "explode"))));
       }
+
+      // Lovers
       case "stupid_express:lovers" -> {
         if (!ConfigHelper.isLoaded()) return;
+
+        /// FORBIDDEN LOVERS
         builder.option(
-            SettingKey.of("watheextended.forbiddenLovers", Boolean.class),
+            ConfigSettings.FORBIDDEN_LOVERS.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.lovers.forbidden"))
                     .description(text("category.modifiers.opt.lovers.forbidden.desc"))
-                    .defaultValue(false)
+                    .defaultValue(ConfigSettings.FORBIDDEN_LOVERS.fallback())
                     .controller(Controllers.bool(true))
                     .formatter(ConfigText::onOff));
+
+        /// FORBIDDEN LOVERS CHANCE
         builder.option(
-            SettingKey.of("watheextended.forbiddenLovers.chance", Float.class),
+            ConfigSettings.FORBIDDEN_LOVERS_CHANCE.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.lovers.forbidden.chance"))
                     .description(text("category.modifiers.opt.lovers.forbidden.chance.desc"))
-                    .defaultValue(0.25f)
+                    .defaultValue(ConfigSettings.FORBIDDEN_LOVERS_CHANCE.fallback())
                     .controller(Controllers.numberSlider(Float.class, 0.0f, 1.0f, 0.01f, false))
                     .formatter(ConfigText::percent)
                     .validator(value -> range(value, 0.0f, 1.0f)));
+
+        /// KNOW IMMEDIATELY
         builder.option(
-            SettingKey.of("stupidexpress.loversKnowImmediately", Boolean.class),
+            ConfigSettings.STUPIDEXPRESS_LOVERS_KNOW_IMMEDIATELY.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.lovers.knowimmediately"))
                     .description(text("category.modifiers.opt.lovers.knowimmediately.desc"))
-                    .defaultValue(true)
+                    .defaultValue(ConfigSettings.STUPIDEXPRESS_LOVERS_KNOW_IMMEDIATELY.fallback())
                     .controller(Controllers.bool(true))
                     .formatter(ConfigText::onOff));
+
+        /// WIN WITH KILLERS
         builder.option(
-            SettingKey.of("stupidexpress.loversWinWithKillers", Boolean.class),
+            ConfigSettings.STUPIDEXPRESS_LOVERS_WIN_WITH_KILLERS.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.lovers.winwithkillers"))
                     .description(text("category.modifiers.opt.lovers.winwithkillers.desc"))
-                    .defaultValue(false)
+                    .defaultValue(ConfigSettings.STUPIDEXPRESS_LOVERS_WIN_WITH_KILLERS.fallback())
                     .controller(Controllers.bool(true))
                     .formatter(ConfigText::onOff));
+
+        /// WIN WITH CIVILIANS
         builder.option(
-            SettingKey.of("stupidexpress.loversWinWithCivilians", Boolean.class),
+            ConfigSettings.STUPIDEXPRESS_LOVERS_WIN_WITH_CIVILIANS.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.lovers.winwithcivilians"))
                     .description(text("category.modifiers.opt.lovers.winwithcivilians.desc"))
-                    .defaultValue(true)
+                    .defaultValue(ConfigSettings.STUPIDEXPRESS_LOVERS_WIN_WITH_CIVILIANS.fallback())
                     .controller(Controllers.bool(true))
                     .formatter(ConfigText::onOff));
+
+        /// GLOW TO EACH-OTHER
         builder.option(
-            SettingKey.of("stupidexpress.loversGlowToEachother", Boolean.class),
+            ConfigSettings.STUPIDEXPRESS_LOVERS_GLOW_TO_EACHOTHER.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.lovers.glowtoeachother"))
                     .description(text("category.modifiers.opt.lovers.glowtoeachother.desc"))
-                    .defaultValue(true)
+                    .defaultValue(ConfigSettings.STUPIDEXPRESS_LOVERS_GLOW_TO_EACHOTHER.fallback())
                     .controller(Controllers.bool(true))
                     .formatter(ConfigText::onOff));
       }
+
+      // Allergic
       case "starexpress:allergic" -> {
         if (!cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.isLoaded()) return;
+
+        /// NOTHING CHANCE
         builder.option(
-            SettingKey.of("starexpress.nothingChance", Integer.class),
+            ConfigSettings.STAREXPRESS_NOTHING_CHANCE.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.allergic.nothingchance"))
                     .description(text("category.modifiers.opt.allergic.nothingchance.desc"))
-                    .defaultValue(3)
+                    .defaultValue(ConfigSettings.STAREXPRESS_NOTHING_CHANCE.fallback())
                     .controller(
                         Controllers.numberField(
                             Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
+        /// INSTINCT CHANCE
         builder.option(
-            SettingKey.of("starexpress.instinctChance", Integer.class),
+            ConfigSettings.STAREXPRESS_INSTINCT_CHANCE.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.allergic.instinctchance"))
                     .description(text("category.modifiers.opt.allergic.instinctchance.desc"))
-                    .defaultValue(1)
+                    .defaultValue(ConfigSettings.STAREXPRESS_INSTINCT_CHANCE.fallback())
                     .controller(
                         Controllers.numberField(
                             Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
+        /// DEFENSE SHIELD CHANCE
         builder.option(
-            SettingKey.of("starexpress.armorChance", Integer.class),
+            ConfigSettings.STAREXPRESS_ARMOR_CHANCE.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.allergic.armorchance"))
                     .description(text("category.modifiers.opt.allergic.armorchance.desc"))
-                    .defaultValue(1)
+                    .defaultValue(ConfigSettings.STAREXPRESS_ARMOR_CHANCE.fallback())
                     .controller(
                         Controllers.numberField(
                             Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
+        /// POISON CHANCE
         builder.option(
-            SettingKey.of("starexpress.poisonChance", Integer.class),
+            ConfigSettings.STAREXPRESS_POISON_CHANCE.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.allergic.poisonchance"))
                     .description(text("category.modifiers.opt.allergic.poisonchance.desc"))
-                    .defaultValue(1)
+                    .defaultValue(ConfigSettings.STAREXPRESS_POISON_CHANCE.fallback())
                     .controller(
                         Controllers.numberField(
                             Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
+        /// INSTINCT DURATION
         builder.option(
-            SettingKey.of("starexpress.instinctDuration", Integer.class),
+            ConfigSettings.STAREXPRESS_INSTINCT_DURATION.key(),
             option ->
                 option
                     .name(text("category.modifiers.opt.allergic.instinctduration"))
                     .description(text("category.modifiers.opt.allergic.instinctduration.desc"))
-                    .defaultValue(3)
+                    .defaultValue(ConfigSettings.STAREXPRESS_INSTINCT_DURATION.fallback())
                     .controller(Controllers.numberSlider(Integer.class, 0, 10, 1, false))
                     .formatter(
                         value -> Text.literal(String.format(java.util.Locale.ROOT, "%ds", value)))

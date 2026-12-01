@@ -1,4 +1,9 @@
 {
+  "ability.pickpocket": {
+    "sounds": [
+      "wathe:ui/shop_buy"
+    ]
+  },
   "guidebook.open": {
     "sounds": [
       "watheextended:open_book"

@@ -2,7 +2,8 @@ package cat.rezelyn.watheextended.command;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
-import cat.rezelyn.watheextended.network.ServerConfig;
+import cat.rezelyn.orelib.api.network.ServerConfigs;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
@@ -14,14 +15,6 @@ import net.minecraft.server.command.ServerCommandSource;
 
 public class AddonsConfigCommand {
 
-  private static int sync(CommandContext<ServerCommandSource> context) {
-    try {
-      ServerConfig.broadcastToAll(context.getSource().getServer());
-    } catch (Throwable ignored) {
-    }
-    return 1;
-  }
-
   /// Wraps a config change as a command: swallows failures and syncs the result to all clients.
   private static Command<ServerCommandSource> update(ConfigUpdate update) {
     return context -> {
@@ -30,7 +23,8 @@ public class AddonsConfigCommand {
       } catch (Exception exception) {
         return 0;
       }
-      return sync(context);
+      ServerConfigs.invalidate(ConfigSettings.ID);
+      return 1;
     };
   }
 
@@ -480,6 +474,16 @@ public class AddonsConfigCommand {
                                               context.getSource().getWorld(),
                                               IntegerArgumentType.getInteger(context, "value"))))))
 
+              .then(
+                  CommandManager.literal("setPhysicianSelfHeal")
+                      .then(
+                          CommandManager.argument("enabled", BoolArgumentType.bool())
+                              .executes(
+                                  update(
+                                      context ->
+                                          cat.rezelyn.watheextended.api.config.kinswathe
+                                              .ConfigHelper.setPhysicianSelfHeal(
+                                              BoolArgumentType.getBool(context, "enabled"))))))
               .then(
                   CommandManager.literal("setDisablePhysicianDeathReason")
                       .then(

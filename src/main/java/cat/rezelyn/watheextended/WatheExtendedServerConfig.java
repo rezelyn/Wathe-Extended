@@ -1,13 +1,14 @@
 package cat.rezelyn.watheextended;
 
-import cat.rezelyn.watheextended.network.ConfigHelper;
+import cat.rezelyn.orelib.api.config.ConfigFile;
+import cat.rezelyn.orelib.api.config.StaticFieldConfig;
 import java.util.*;
 
 /**
  * Server-side configuration for Wathe: Extended, stored in {@code config/watheextended/server.json}
  *
  * <p><b>For contributors:</b> to add an option, declare a {@code public static} field below.
- * Loading, saving, and get/set are handled automatically through reflection by {@link ConfigHelper}
+ * Loading, saving, and get/set are handled automatically through reflection by {@link StaticFieldConfig}
  *
  * <ul>
  *   <li>The field name is used as the JSON key
@@ -17,8 +18,8 @@ import java.util.*;
  */
 public final class WatheExtendedServerConfig {
 
-  private static final ConfigHelper CONFIG =
-      new ConfigHelper(WatheExtendedServerConfig.class, "server.json");
+  private static final StaticFieldConfig CONFIG =
+      ConfigFile.inConfigDir("watheextended/server.json").bindStaticFields(WatheExtendedServerConfig.class);
 
   // GENERAL
 
@@ -49,6 +50,8 @@ public final class WatheExtendedServerConfig {
   public static boolean moodDisableSprintingWhenDepressed = true;
   // Suppress ability VFX/SFX
   public static boolean suppressAbilityVfxSfx = false;
+  public static boolean placedTrapsVisible = true;
+  public static Map<String, Boolean> audibleAbilityCues = new LinkedHashMap<>();
   // Kill Time Increase
   public static int killIncreaseTime = 60;
 
@@ -60,6 +63,14 @@ public final class WatheExtendedServerConfig {
   public static boolean morphlingCanCancelAbility = true;
   public static int morphlingAbilityDuration = 35;
   public static int morphlingAbilityCooldown = 60;
+  // Avaricious
+  public static int avariciousAbilityCooldown = 60;
+  public static int avariciousBaseIncome = 30;
+  public static float avariciousMaxDistance = 5.5f;
+  public static float avariciousIncomeStep = 0.5f;
+
+  // Necromancer
+  public static int necromancerAbilityCooldown = 180;
   // Phantom
   public static boolean phantomCanCancelAbility = true;
   public static int phantomAbilityDuration = 30;
@@ -71,6 +82,7 @@ public final class WatheExtendedServerConfig {
   // Dreamer
   public static boolean dreamerImprintNotificationEnabled = true;
   // Physician
+  public static boolean physicianSelfHeal = true;
   public static boolean disablePhysicianDeathReason = false;
 
   // MODIFIERS
@@ -253,10 +265,13 @@ public final class WatheExtendedServerConfig {
             "coal_coke",
             "flow_dust",
             "charge_dust",
-            "pocket_watch")) {
-      defaults.put(id, true);
-    }
-    for (String id : List.of("tmotl", "trhm", "asis", "tmrm", "tm", "tmotyr")) {
+            "pocket_watch",
+            "tmotl",
+            "trhm",
+            "asis",
+            "tmrm",
+            "tm",
+            "tmotyr")) {
       defaults.put(id, false);
     }
     return Collections.unmodifiableMap(defaults);

@@ -1,15 +1,14 @@
 package cat.rezelyn.watheextended.client.screen.config;
 
+import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
 import static cat.rezelyn.watheextended.client.screen.config.ConfigText.*;
 
 import cat.rezelyn.orelib.api.config.ConfigBuilder.CategoryBuilder;
 import cat.rezelyn.orelib.api.controller.Controllers;
 import cat.rezelyn.orelib.api.setting.SettingKey;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
-import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
-import cat.rezelyn.watheextended.client.screen.ScreenUtils;
+import cat.rezelyn.watheextended.network.ConfigSettings;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 
 public class ItemsCategory {
@@ -25,15 +24,15 @@ public class ItemsCategory {
           "items.roleplayItems",
           roleplayItems -> {
             roleplayItems
-                .name(withIcon("gui.watheextended.config.category.items.group.roleplay_items"))
+                .name(text("category.items.group.roleplay_items"))
                 .description(text("category.items.group.roleplay_items.tooltip"));
             WatheExtendedServerConfig.ROLEPLAY_ITEM_DEFAULTS.forEach((id, def) -> {
-              String key = "watheextended.roleplayItems." + id;
+              var setting = ConfigSettings.roleplayItem(id, def);
               roleplayItems.option(
-                  SettingKey.of(key, Boolean.class),
+                  setting.key(),
                   option ->
                       option
-                          .name(Text.translatable("item.watheextraitems." + id))
+                          .name(IconRenderer.Item("watheextraitems:" + id, Text.translatable("item.watheextraitems." + id)))
                           .description(
                               Text.translatable(
                                   def
@@ -52,25 +51,25 @@ public class ItemsCategory {
         "items.knife",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.knife"))
+                .name(itemGroup("knife", "wathe:knife"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.knife.price", Integer.class),
+                    ConfigSettings.KNIFE_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.knife.price"))
-                            .defaultValue(100)
+                            .defaultValue(ConfigSettings.KNIFE_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.knife.cooldown", Integer.class),
+                    ConfigSettings.KNIFE_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.knife.cooldown"))
-                            .defaultValue(60)
+                            .defaultValue(ConfigSettings.KNIFE_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -81,25 +80,25 @@ public class ItemsCategory {
         "items.revolver",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.revolver"))
+                .name(itemGroup("revolver", "wathe:revolver"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.revolver.price", Integer.class),
+                    ConfigSettings.REVOLVER_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.revolver.price"))
-                            .defaultValue(300)
+                            .defaultValue(ConfigSettings.REVOLVER_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.revolver.cooldown", Integer.class),
+                    ConfigSettings.REVOLVER_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.revolver.cooldown"))
-                            .defaultValue(10)
+                            .defaultValue(ConfigSettings.REVOLVER_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -115,25 +114,25 @@ public class ItemsCategory {
         "items.grenade",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.grenade"))
+                .name(itemGroup("grenade", "wathe:grenade"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.grenade.price", Integer.class),
+                    ConfigSettings.GRENADE_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.grenade.price"))
-                            .defaultValue(350)
+                            .defaultValue(ConfigSettings.GRENADE_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.grenade.cooldown", Integer.class),
+                    ConfigSettings.GRENADE_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.grenade.cooldown"))
-                            .defaultValue(90)
+                            .defaultValue(ConfigSettings.GRENADE_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -144,25 +143,25 @@ public class ItemsCategory {
         "items.psychomode",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.psychomode"))
+                .name(itemGroup("psychomode", "wathe:psycho_mode"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.psychoMode.price", Integer.class),
+                    ConfigSettings.PSYCHO_MODE_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.psychomode.price"))
-                            .defaultValue(300)
+                            .defaultValue(ConfigSettings.PSYCHO_MODE_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.psychoMode.cooldown", Integer.class),
+                    ConfigSettings.PSYCHO_MODE_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.psychomode.cooldown"))
-                            .defaultValue(300)
+                            .defaultValue(ConfigSettings.PSYCHO_MODE_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -173,15 +172,15 @@ public class ItemsCategory {
         "items.poison_vial",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.poison_vial"))
+                .name(itemGroup("poison_vial", "wathe:poison_vial"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.poisonVial.price", Integer.class),
+                    ConfigSettings.POISON_VIAL_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.poison_vial.price"))
-                            .defaultValue(100)
+                            .defaultValue(ConfigSettings.POISON_VIAL_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -192,15 +191,15 @@ public class ItemsCategory {
         "items.scorpion",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.scorpion"))
+                .name(itemGroup("scorpion", "wathe:scorpion"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.scorpion.price", Integer.class),
+                    ConfigSettings.SCORPION_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.scorpion.price"))
-                            .defaultValue(50)
+                            .defaultValue(ConfigSettings.SCORPION_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -211,15 +210,15 @@ public class ItemsCategory {
         "items.firecracker",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.firecracker"))
+                .name(itemGroup("firecracker", "wathe:firecracker"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.firecracker.price", Integer.class),
+                    ConfigSettings.FIRECRACKER_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.firecracker.price"))
-                            .defaultValue(10)
+                            .defaultValue(ConfigSettings.FIRECRACKER_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -230,15 +229,15 @@ public class ItemsCategory {
         "items.note",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.note"))
+                .name(itemGroup("note", "wathe:note"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.note.price", Integer.class),
+                    ConfigSettings.NOTE_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.note.price"))
-                            .defaultValue(10)
+                            .defaultValue(ConfigSettings.NOTE_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -249,25 +248,25 @@ public class ItemsCategory {
         "items.lockpick",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.lockpick"))
+                .name(itemGroup("lockpick", "wathe:lockpick"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.lockpick.price", Integer.class),
+                    ConfigSettings.LOCKPICK_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.lockpick.price"))
-                            .defaultValue(50)
+                            .defaultValue(ConfigSettings.LOCKPICK_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.lockpick.cooldown", Integer.class),
+                    ConfigSettings.LOCKPICK_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.lockpick.cooldown"))
-                            .defaultValue(180)
+                            .defaultValue(ConfigSettings.LOCKPICK_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -278,25 +277,25 @@ public class ItemsCategory {
         "items.crowbar",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.crowbar"))
+                .name(itemGroup("crowbar", "wathe:crowbar"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.crowbar.price", Integer.class),
+                    ConfigSettings.CROWBAR_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.crowbar.price"))
-                            .defaultValue(25)
+                            .defaultValue(ConfigSettings.CROWBAR_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.crowbar.cooldown", Integer.class),
+                    ConfigSettings.CROWBAR_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.crowbar.cooldown"))
-                            .defaultValue(10)
+                            .defaultValue(ConfigSettings.CROWBAR_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -307,25 +306,25 @@ public class ItemsCategory {
         "items.bodybag",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.bodybag"))
+                .name(itemGroup("bodybag", "wathe:body_bag"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.bodyBag.price", Integer.class),
+                    ConfigSettings.BODY_BAG_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.bodybag.price"))
-                            .defaultValue(200)
+                            .defaultValue(ConfigSettings.BODY_BAG_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.bodyBag.cooldown", Integer.class),
+                    ConfigSettings.BODY_BAG_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.bodybag.cooldown"))
-                            .defaultValue(300)
+                            .defaultValue(ConfigSettings.BODY_BAG_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -336,25 +335,25 @@ public class ItemsCategory {
         "items.blackout",
         group ->
             group
-                .name(withIcon("gui.watheextended.config.category.items.group.blackout"))
+                .name(itemGroup("blackout", "wathe:blackout"))
                 .description(Text.empty())
                 .option(
-                    SettingKey.of("watheextended.blackout.price", Integer.class),
+                    ConfigSettings.BLACKOUT_PRICE.key(),
                     option ->
                         option
                             .name(text("text.price"))
                             .description(text("category.items.group.blackout.price"))
-                            .defaultValue(200)
+                            .defaultValue(ConfigSettings.BLACKOUT_PRICE.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                 .option(
-                    SettingKey.of("watheextended.blackout.cooldown", Integer.class),
+                    ConfigSettings.BLACKOUT_COOLDOWN.key(),
                     option ->
                         option
                             .name(text("text.cooldown"))
                             .description(text("category.items.group.blackout.cooldown"))
-                            .defaultValue(300)
+                            .defaultValue(ConfigSettings.BLACKOUT_COOLDOWN.fallback())
                             .controller(
                                 Controllers.numberField(
                                     Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -367,15 +366,15 @@ public class ItemsCategory {
           group ->
               group
                   .name(
-                      withIcon("gui.watheextended.config.category.items.group.sulfuricacidbarrel"))
+                      itemGroup("sulfuricacidbarrel", "kinswathe:sulfuric_acid_barrel"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.sulfuricAcidBarrel.cooldown", Integer.class),
+                      ConfigSettings.SULFURIC_ACID_BARREL_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.sulfuricacidbarrel.cooldown"))
-                              .defaultValue(60)
+                              .defaultValue(ConfigSettings.SULFURIC_ACID_BARREL_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -386,25 +385,25 @@ public class ItemsCategory {
           "items.huntingknife",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.huntingknife"))
+                  .name(itemGroup("huntingknife", "kinswathe:hunting_knife"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.huntingKnife.price", Integer.class),
+                      ConfigSettings.HUNTING_KNIFE_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.huntingknife.price"))
-                              .defaultValue(100)
+                              .defaultValue(ConfigSettings.HUNTING_KNIFE_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.huntingKnife.cooldown", Integer.class),
+                      ConfigSettings.HUNTING_KNIFE_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.huntingknife.cooldown"))
-                              .defaultValue(45)
+                              .defaultValue(ConfigSettings.HUNTING_KNIFE_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -415,15 +414,15 @@ public class ItemsCategory {
           "items.medicalkit",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.medicalkit"))
+                  .name(itemGroup("medicalkit", "kinswathe:medical_kit"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.medicalKit.cooldown", Integer.class),
+                      ConfigSettings.MEDICAL_KIT_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.medicalkit.cooldown"))
-                              .defaultValue(60)
+                              .defaultValue(ConfigSettings.MEDICAL_KIT_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -434,25 +433,25 @@ public class ItemsCategory {
           "items.pan",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.pan"))
+                  .name(itemGroup("pan", "kinswathe:pan"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.pan.price", Integer.class),
+                      ConfigSettings.PAN_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.pan.price"))
-                              .defaultValue(250)
+                              .defaultValue(ConfigSettings.PAN_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.pan.cooldown", Integer.class),
+                      ConfigSettings.PAN_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.pan.cooldown"))
-                              .defaultValue(45)
+                              .defaultValue(ConfigSettings.PAN_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -463,25 +462,25 @@ public class ItemsCategory {
           "items.poisoninjector",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.poisoninjector"))
+                  .name(itemGroup("poisoninjector", "kinswathe:poison_injector"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.poisonInjector.price", Integer.class),
+                      ConfigSettings.POISON_INJECTOR_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.poisoninjector.price"))
-                              .defaultValue(125)
+                              .defaultValue(ConfigSettings.POISON_INJECTOR_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.poisonInjector.cooldown", Integer.class),
+                      ConfigSettings.POISON_INJECTOR_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.poisoninjector.cooldown"))
-                              .defaultValue(60)
+                              .defaultValue(ConfigSettings.POISON_INJECTOR_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -492,25 +491,25 @@ public class ItemsCategory {
           "items.pill",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.pill"))
+                  .name(itemGroup("pill", "kinswathe:pill"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.pill.price", Integer.class),
+                      ConfigSettings.PILL_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.pill.price"))
-                              .defaultValue(300)
+                              .defaultValue(ConfigSettings.PILL_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.pill.cooldown", Integer.class),
+                      ConfigSettings.PILL_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.pill.cooldown"))
-                              .defaultValue(180)
+                              .defaultValue(ConfigSettings.PILL_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -521,25 +520,25 @@ public class ItemsCategory {
           "items.blowgun",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.blowgun"))
+                  .name(itemGroup("blowgun", "kinswathe:blowgun"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.blowgun.price", Integer.class),
+                      ConfigSettings.BLOWGUN_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.blowgun.price"))
-                              .defaultValue(175)
+                              .defaultValue(ConfigSettings.BLOWGUN_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.blowgun.cooldown", Integer.class),
+                      ConfigSettings.BLOWGUN_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.blowgun.cooldown"))
-                              .defaultValue(60)
+                              .defaultValue(ConfigSettings.BLOWGUN_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -550,25 +549,25 @@ public class ItemsCategory {
           "items.knockoutdrug",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.knockoutdrug"))
+                  .name(itemGroup("knockoutdrug", "kinswathe:knockout_drug"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.knockoutDrug.price", Integer.class),
+                      ConfigSettings.KNOCKOUT_DRUG_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.knockoutdrug.price"))
-                              .defaultValue(75)
+                              .defaultValue(ConfigSettings.KNOCKOUT_DRUG_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.knockoutDrug.cooldown", Integer.class),
+                      ConfigSettings.KNOCKOUT_DRUG_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.knockoutdrug.cooldown"))
-                              .defaultValue(60)
+                              .defaultValue(ConfigSettings.KNOCKOUT_DRUG_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -579,25 +578,25 @@ public class ItemsCategory {
           "items.capturedevice",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.capturedevice"))
+                  .name(itemGroup("capturedevice", "kinswathe:capture_device"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.captureDevice.price", Integer.class),
+                      ConfigSettings.CAPTURE_DEVICE_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.capturedevice.price"))
-                              .defaultValue(100)
+                              .defaultValue(ConfigSettings.CAPTURE_DEVICE_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.captureDevice.cooldown", Integer.class),
+                      ConfigSettings.CAPTURE_DEVICE_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.capturedevice.cooldown"))
-                              .defaultValue(60)
+                              .defaultValue(ConfigSettings.CAPTURE_DEVICE_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -608,25 +607,25 @@ public class ItemsCategory {
           "items.wrench",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.wrench"))
+                  .name(itemGroup("wrench", "kinswathe:wrench"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.wrench.price", Integer.class),
+                      ConfigSettings.WRENCH_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.wrench.price"))
-                              .defaultValue(100)
+                              .defaultValue(ConfigSettings.WRENCH_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.wrench.cooldown", Integer.class),
+                      ConfigSettings.WRENCH_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.wrench.cooldown"))
-                              .defaultValue(120)
+                              .defaultValue(ConfigSettings.WRENCH_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -637,25 +636,25 @@ public class ItemsCategory {
           "items.powerrestoration",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.powerrestoration"))
+                  .name(itemGroup("powerrestoration", "kinswathe:icon_power_restoration"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.powerRestoration.price", Integer.class),
+                      ConfigSettings.POWER_RESTORATION_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.powerrestoration.price"))
-                              .defaultValue(300)
+                              .defaultValue(ConfigSettings.POWER_RESTORATION_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.powerRestoration.cooldown", Integer.class),
+                      ConfigSettings.POWER_RESTORATION_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.powerrestoration.cooldown"))
-                              .defaultValue(180)
+                              .defaultValue(ConfigSettings.POWER_RESTORATION_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -666,27 +665,26 @@ public class ItemsCategory {
           "items.refreshweaponcooldown",
           group ->
               group
-                  .name(
-                      withIcon(
-                          "gui.watheextended.config.category.items.group.refreshweaponcooldown"))
+                  .name(itemGroup("refreshweaponcooldown", "kinswathe:icon_weapon_cooldown_refresh"))
+                  .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.refreshWeaponCooldown.price", Integer.class),
+                      ConfigSettings.REFRESH_WEAPON_COOLDOWN_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.refreshweaponcooldown.price"))
-                              .defaultValue(300)
+                              .defaultValue(ConfigSettings.REFRESH_WEAPON_COOLDOWN_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.refreshWeaponCooldown.cooldown", Integer.class),
+                      ConfigSettings.REFRESH_WEAPON_COOLDOWN_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(
                                   text("category.items.group.refreshweaponcooldown.cooldown"))
-                              .defaultValue(180)
+                              .defaultValue(ConfigSettings.REFRESH_WEAPON_COOLDOWN_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -697,28 +695,27 @@ public class ItemsCategory {
           "items.refreshabilitycooldown",
           group ->
               group
-                  .name(
-                      withIcon(
-                          "gui.watheextended.config.category.items.group.refreshabilitycooldown"))
+                  .name(itemGroup("refreshabilitycooldown", "kinswathe:icon_ability_cooldown_refresh"))
+                  .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.refreshAbilityCooldown.price", Integer.class),
+                      ConfigSettings.REFRESH_ABILITY_COOLDOWN_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(
                                   text("category.items.group.refreshabilitycooldown.price"))
-                              .defaultValue(400)
+                              .defaultValue(ConfigSettings.REFRESH_ABILITY_COOLDOWN_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.refreshAbilityCooldown.cooldown", Integer.class),
+                      ConfigSettings.REFRESH_ABILITY_COOLDOWN_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(
                                   text("category.items.group.refreshabilitycooldown.cooldown"))
-                              .defaultValue(300)
+                              .defaultValue(ConfigSettings.REFRESH_ABILITY_COOLDOWN_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -730,26 +727,26 @@ public class ItemsCategory {
           group ->
               group
                   .name(
-                      withIcon("gui.watheextended.config.category.items.group.refreshpotioneffect"))
+                      itemGroup("refreshpotioneffect", "kinswathe:icon_potion_effect_refresh"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("watheextended.refreshPotionEffect.price", Integer.class),
+                      ConfigSettings.REFRESH_POTION_EFFECT_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.refreshpotioneffect.price"))
-                              .defaultValue(200)
+                              .defaultValue(ConfigSettings.REFRESH_POTION_EFFECT_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("watheextended.refreshPotionEffect.cooldown", Integer.class),
+                      ConfigSettings.REFRESH_POTION_EFFECT_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(
                                   text("category.items.group.refreshpotioneffect.cooldown"))
-                              .defaultValue(180)
+                              .defaultValue(ConfigSettings.REFRESH_POTION_EFFECT_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -762,15 +759,15 @@ public class ItemsCategory {
           "items.defense_vial",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.defense_vial"))
+                  .name(itemGroup("defense_vial", "noellesroles:defense_vial"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("noellesroles.defenseVialPrice", Integer.class),
+                      ConfigSettings.NOELLESROLES_DEFENSE_VIAL_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.defense_vial.price"))
-                              .defaultValue(200)
+                              .defaultValue(ConfigSettings.NOELLESROLES_DEFENSE_VIAL_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -781,15 +778,15 @@ public class ItemsCategory {
           "items.delusion_vial",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.delusion_vial"))
+                  .name(itemGroup("delusion_vial", "noellesroles:delusion_vial"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("noellesroles.delusionVialPrice", Integer.class),
+                      ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.delusion_vial.price"))
-                              .defaultValue(30)
+                              .defaultValue(ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -800,15 +797,15 @@ public class ItemsCategory {
           "items.role_mine",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.role_mine"))
+                  .name(itemGroup("role_mine", "noellesroles:role_mine"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("noellesroles.roleMinePrice", Integer.class),
+                      ConfigSettings.NOELLESROLES_ROLE_MINE_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.role_mine.price"))
-                              .defaultValue(100)
+                              .defaultValue(ConfigSettings.NOELLESROLES_ROLE_MINE_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -821,100 +818,100 @@ public class ItemsCategory {
           "items.tape",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.tape"))
+                  .name(itemGroup("tape", "starexpress:tape"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("starexpress.tape.price", Integer.class),
+                      ConfigSettings.STAREXPRESS_TAPE_PRICE.key(),
                       option ->
                           option
                               .name(text("text.price"))
                               .description(text("category.items.group.tape.price"))
-                              .defaultValue(75)
+                              .defaultValue(ConfigSettings.STAREXPRESS_TAPE_PRICE.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("starexpress.tapeCooldown", Integer.class),
+                      ConfigSettings.STAREXPRESS_TAPE_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.tape.cooldown"))
-                              .defaultValue(20)
+                              .defaultValue(ConfigSettings.STAREXPRESS_TAPE_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("starexpress.suffocationTime", Integer.class),
+                      ConfigSettings.STAREXPRESS_SUFFOCATION_TIME.key(),
                       option ->
                           option
                               .name(text("category.items.group.tape.suffocationtime"))
                               .description(text("category.items.group.tape.suffocationtime.desc"))
-                              .defaultValue(60)
+                              .defaultValue(ConfigSettings.STAREXPRESS_SUFFOCATION_TIME.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("starexpress.tapeTearCheckCount", Integer.class),
+                      ConfigSettings.STAREXPRESS_TAPE_TEAR_CHECK_COUNT.key(),
                       option ->
                           option
                               .name(text("category.items.group.tape.tapetearcheckcount"))
                               .description(
                                   text("category.items.group.tape.tapetearcheckcount.desc"))
-                              .defaultValue(5)
+                              .defaultValue(ConfigSettings.STAREXPRESS_TAPE_TEAR_CHECK_COUNT.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .option(
-                      SettingKey.of("starexpress.tapeTearMoodChange", Float.class),
+                      ConfigSettings.STAREXPRESS_TAPE_TEAR_MOOD_CHANGE.key(),
                       option ->
                           option
                               .name(text("category.items.group.tape.tapetearmoodchange"))
                               .description(
                                   text("category.items.group.tape.tapetearmoodchange.desc"))
-                              .defaultValue(0.1f)
+                              .defaultValue(ConfigSettings.STAREXPRESS_TAPE_TEAR_MOOD_CHANGE.fallback())
                               .controller(
-                                  Controllers.numberSlider(Float.class, 0.0f, 1.0f, 0.1f, false))
+                                  Controllers.numberSlider(Float.class, 0.0f, 1.0f, 0.1f, true))
                               .formatter(ConfigText::percent)
                               .validator(value -> range(value, 0.0f, 1.0f)))
                   .option(
-                      SettingKey.of("starexpress.killIfCheckedAtZero", Boolean.class),
+                      ConfigSettings.STAREXPRESS_KILL_IF_CHECKED_AT_ZERO.key(),
                       option ->
                           option
                               .name(text("category.items.group.tape.killifcheckedatzero"))
                               .description(
                                   text("category.items.group.tape.killifcheckedatzero.desc"))
-                              .defaultValue(true)
+                              .defaultValue(ConfigSettings.STAREXPRESS_KILL_IF_CHECKED_AT_ZERO.fallback())
                               .controller(Controllers.bool(true))
                               .formatter(ConfigText::onOff))
                   .option(
-                      SettingKey.of("starexpress.displaySilencedTipDelay", Integer.class),
+                      ConfigSettings.STAREXPRESS_DISPLAY_SILENCED_TIP_DELAY.key(),
                       option ->
                           option
                               .name(text("category.items.group.tape.displaysilencedtipdelay"))
                               .description(
                                   text("category.items.group.tape.displaysilencedtipdelay.desc"))
-                              .defaultValue(120)
+                              .defaultValue(ConfigSettings.STAREXPRESS_DISPLAY_SILENCED_TIP_DELAY.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                   .collapsed(true));
     }
 
-    if (ConfigHelper.isLoaded()) {
+    if (cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper.isLoaded()) {
       // Jerry Can
       builder.group(
           "items.jerry_can",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.jerry_can"))
+                  .name(itemGroup("jerry_can", "stupid_express:jerry_can"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("stupidexpress.jerryCan.cooldown", Integer.class),
+                      ConfigSettings.STUPIDEXPRESS_JERRY_CAN_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.jerry_can.cooldown"))
-                              .defaultValue(0)
+                              .defaultValue(ConfigSettings.STUPIDEXPRESS_JERRY_CAN_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -925,15 +922,15 @@ public class ItemsCategory {
           "items.lighter",
           group ->
               group
-                  .name(withIcon("gui.watheextended.config.category.items.group.lighter"))
+                  .name(itemGroup("lighter", "stupid_express:lighter"))
                   .description(Text.empty())
                   .option(
-                      SettingKey.of("stupidexpress.lighter.cooldown", Integer.class),
+                      ConfigSettings.STUPIDEXPRESS_LIGHTER_COOLDOWN.key(),
                       option ->
                           option
                               .name(text("text.cooldown"))
                               .description(text("category.items.group.lighter.cooldown"))
-                              .defaultValue(0)
+                              .defaultValue(ConfigSettings.STUPIDEXPRESS_LIGHTER_COOLDOWN.fallback())
                               .controller(
                                   Controllers.numberField(
                                       Integer.class, Integer.MIN_VALUE, Integer.MAX_VALUE)))
@@ -941,38 +938,7 @@ public class ItemsCategory {
     }
   }
 
-  private static Text withIcon(String langKey) {
-    String text = Text.translatable(langKey).getString();
-    if (text.isEmpty()) return Text.empty();
-
-    MutableText result = Text.empty();
-    StringBuilder segment = new StringBuilder();
-    boolean isIcon = false;
-
-    for (int i = 0; i < text.length(); i++) {
-      char c = text.charAt(i);
-      boolean isIconChar = c >= '\uE000' && c <= '\uF8FF';
-
-      if (i == 0) {
-        isIcon = isIconChar;
-      } else if (isIconChar != isIcon) {
-        flush(result, segment.toString(), isIcon);
-        segment.setLength(0);
-        isIcon = isIconChar;
-      }
-      segment.append(c);
-    }
-
-    if (!segment.isEmpty()) flush(result, segment.toString(), isIcon);
-    return result;
-  }
-
-  private static void flush(MutableText into, String text, boolean isIcon) {
-    if (text.isEmpty()) return;
-    if (isIcon) {
-      into.append(Text.literal(text).setStyle(ScreenUtils.ICON_STYLE));
-    } else {
-      into.append(Text.literal(text).styled(style -> style.withColor(0xFFFFFF)));
-    }
+  private static Text itemGroup(String key, String itemId) {
+    return IconRenderer.Item(itemId, text("category.items.group." + key));
   }
 }

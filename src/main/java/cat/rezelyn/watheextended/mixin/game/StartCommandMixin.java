@@ -24,13 +24,13 @@ public class StartCommandMixin {
   private static void watheExtended$useConfiguredStart(
       ServerWorld world, GameMode ignoredMode, MapEffect ignoredEffect, int time) {
     try {
-      WatheExtendedWorldComponent component = WatheExtendedWorldComponent.KEY.get(world);
-      Harpymodloader.wantsToStartVannila = component.usesVanillaGameModeAtStart();
+      WatheExtendedWorldComponent game = WatheExtendedWorldComponent.KEY.get(world);
+      Harpymodloader.wantsToStartVannila = game.isVanilla();
       GameFunctions.startGame(
           world,
-          component.getGameModeForStart(),
-          component.getConfiguredGameMapEffect(),
-          component.getConfiguredGameDurationTicks());
+          game.getGameModeForStart(),
+          game.getConfiguredGameMapEffect(),
+          game.getConfiguredGameDurationTicks());
     } catch (Throwable ignored) {
       GameFunctions.startGame(world, ignoredMode, ignoredEffect, time);
     }

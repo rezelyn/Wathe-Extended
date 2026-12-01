@@ -9,6 +9,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import pro.fazeclan.river.stupid_express.constants.SERoles;
 import pro.fazeclan.river.stupid_express.role.arsonist.cca.DousedPlayerComponent;
 
 public final class ArsonistDousedNotification {
@@ -39,8 +40,8 @@ public final class ArsonistDousedNotification {
                   && player != null
                   && DousedPlayerComponent.KEY.get(player).isDoused()) {
                 player.sendMessage(
-                    Text.translatable("tip.watheextended.arsonist.doused")
-                        .formatted(Formatting.GOLD),
+                    Text.translatable("message.watheextended.arsonist.doused")
+                        .formatted(Formatting.valueOf(String.valueOf(SERoles.ARSONIST.color()))),
                     true);
               }
               return true;

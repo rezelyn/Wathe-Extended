@@ -1,84 +1,56 @@
 package cat.rezelyn.watheextended.game.modifiers.lovers;
 
-import cat.rezelyn.watheextended.WatheExtendedServerConfig;
+import cat.rezelyn.watheextended.component.ForbiddenLoversRound;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.world.World;
+import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
+import org.agmas.harpymodloader.events.ModifierAssigned;
 import org.agmas.harpymodloader.modifiers.Modifier;
+
+import java.util.List;
+import java.util.UUID;
 
 public final class ForbiddenLovers {
 
-  private ForbiddenLovers() {}
+    private static final ThreadLocal<PlayerEntity> announcing = new ThreadLocal<>();
 
-  public static void apply(World world, GameWorldComponent component) {
-    if (Math.random() >= WatheExtendedServerConfig.forbiddenLoversChance) return;
-
-    try {
-      WorldModifierComponent modifierComponent = WorldModifierComponent.KEY.get(world);
-
-      // get stupid_express:lovers modifier
-      Class<?> seModifiersClass =
-          Class.forName("pro.fazeclan.river.stupid_express.constants.SEModifiers");
-      Modifier loversModifier = (Modifier) seModifiersClass.getField("LOVERS").get(null);
-
-      List<UUID> loverUuids = modifierComponent.getAllWithModifier(loversModifier);
-      if (loverUuids.size() < 2) return; // need a pair of players
-
-      // check for sides
-      boolean hasKiller = false;
-      boolean hasInnocent = false;
-      for (UUID uuid : loverUuids) {
-        PlayerEntity player = world.getPlayerByUuid(uuid);
-        if (player == null) continue;
-        if (component.isInnocent(player)) hasInnocent = true;
-        else hasKiller = true;
-      }
-      if (hasKiller && hasInnocent) return; // valid pair
-
-      UUID keepUuid = loverUuids.getFirst();
-      for (int i = 1; i < loverUuids.size(); i++) {
-        ArrayList<Modifier> modifier = modifierComponent.modifiers.get(loverUuids.get(i));
-        if (modifier != null) modifier.remove(loversModifier);
-      }
-
-      PlayerEntity keepPlayer = world.getPlayerByUuid(keepUuid);
-      if (keepPlayer == null) {
-        ArrayList<Modifier> modifier = modifierComponent.modifiers.get(keepUuid);
-        if (modifier != null) modifier.remove(loversModifier);
-        modifierComponent.sync();
-        return;
-      }
-
-      boolean keepIsKiller = !component.isInnocent(keepPlayer);
-      boolean needKiller = !keepIsKiller;
-
-      List<UUID> isLover = modifierComponent.getAllWithModifier(loversModifier);
-      List<ServerPlayerEntity> candidates = new ArrayList<>();
-      for (PlayerEntity player : world.getPlayers()) {
-        if (!(player instanceof ServerPlayerEntity sp)) continue;
-        if (component.getRole(sp) == null) continue; // no role
-        boolean isKiller = !component.isInnocent(sp);
-        if (isKiller != needKiller) continue; // wrong pair
-        if (isLover.contains(sp.getUuid())) continue; // already a lover
-        candidates.add(sp);
-      }
-      Collections.shuffle(candidates);
-
-      if (!candidates.isEmpty()) {
-        modifierComponent.addModifier(candidates.getFirst().getUuid(), loversModifier);
-      } else {
-        ArrayList<Modifier> modifier = modifierComponent.modifiers.get(keepUuid);
-        if (modifier != null) modifier.remove(loversModifier);
-      }
-
-      modifierComponent.sync();
-    } catch (Throwable ignored) {
+    private ForbiddenLovers() {
     }
-  }
+
+    public static boolean hasChosenPartner(PlayerEntity first) {
+        return announcing.get() == first;
+    }
+
+    public static void assignPair(ServerPlayerEntity first, List<ServerPlayerEntity> players,
+                                  GameWorldComponent game, WorldModifierComponent modifiers, Modifier lovers) {
+        if (game.getRole(first) == null) return;
+        boolean innocent = game.isInnocent(first);
+        List<ServerPlayerEntity> partners = players.stream()
+                .filter(player -> game.getRole(player) != null && game.isInnocent(player) != innocent)
+                .toList();
+
+        if (partners.isEmpty()) return;
+
+        List<UUID> forced = Harpymodloader.FORCED_MODDED_MODIFIER.get(lovers);
+        if (forced != null) {
+            var forcedPartners = partners.stream().filter(p -> forced.contains(p.getUuid())).toList();
+            if (!forcedPartners.isEmpty()) partners = forcedPartners;
+        }
+
+        var second = partners.get(first.getRandom().nextInt(partners.size()));
+        modifiers.addModifier(first.getUuid(), lovers);
+        modifiers.addModifier(second.getUuid(), lovers);
+        ForbiddenLoversRound.KEY.get(first.getWorld()).assign(first.getUuid(), second.getUuid());
+
+        PlayerEntity previous = announcing.get();
+        announcing.set(first);
+        try {
+            ModifierAssigned.EVENT.invoker().assignModifier(first, lovers);
+        } finally {
+            if (previous == null) announcing.remove();
+            else announcing.set(previous);
+        }
+    }
 }
