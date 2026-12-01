@@ -283,7 +283,9 @@ public final class ClientCategory {
                     cat.rezelyn.watheextended.api.config.wathe.ConfigHelper::getUltraPerfMode,
                     cat.rezelyn.watheextended.api.config.wathe.ConfigHelper::setUltraPerfMode)
                 .controller(Controllers.bool(true))
-                .formatter(ConfigText::onOff));
+                .formatter(ConfigText::onOff)
+                // @todo: fix ultra performance mode not working properly
+                .availability(availabilityContext -> false));
     if (isOp) {
       builder.group("client.debug", ClientCategory::buildDebugGroup);
     }
