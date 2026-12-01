@@ -1,4 +1,4 @@
-package cat.rezelyn.watheextended.client.mixin.compat;
+package cat.rezelyn.watheextended.client.mixin.compat.starexpress;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.widget.ClickableWidget;
