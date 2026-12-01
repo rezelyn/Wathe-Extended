@@ -187,6 +187,7 @@ dependencies {
     modRuntimeOnly "maven.modrinth:modmenu:${project.modmenu_version}"
     modRuntimeOnly "maven.modrinth:carpet:${project.carpet_version}"
     modRuntimeOnly "maven.modrinth:playercontrol:${project.playercontrol_version}"
+    modRuntimeOnly "maven.modrinth:sound-physics-remastered:${project.sound_physics_remastered_version}"
 }
 
 def resourceProperties = [
