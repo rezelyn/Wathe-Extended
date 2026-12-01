@@ -32,7 +32,7 @@
           *The radius in blocks where players are counted in for the Pickpocket.*
         - **Base Income** (Default: 30)
           *The default amount of coins the Avaricious gains per players within the effective range*
-        - Income Multiplier (Default: +0.5x)
+        - **Income Multiplier** (Default: +0.5x)
           *The multiplier added to the default 1x that would increment the base income depending on the remaining alive innocents count.*
     - **Necromancer**
         - **Ability cooldown** (Default: 180s)
@@ -40,6 +40,13 @@
     - **Physician**
         - **Self Heal** (Default: Enabled)
           *Choose whenever the Physician can cure themselves from poison. Self-healing will double the configured Medical Kit cooldown.*
+- New configurable options:
+  - **Trap Visibility** (Default: Enabled)
+    - Traps (Role Mine & Capture Device) are now visibile for everyone by default, hidden to everyone if disabled, even its owner.
+- New spatialized audio cues:
+  - Abilities that play a sound on activation can now be heard by anyone near the player using them. This can be configured per role that has audio cues, and is subject to the "Suppress Ability Effects" option.
+  - Guidebook interaction sounds can now be heard by nearby players.
+  - Trap activation beeps are now played spatially, at the position where the trap is placed.
 - Added Veil support and dependency (WIP)
 
 ### Changed
@@ -62,6 +69,9 @@
 - Changed some configuration screen options controllers, mostly enum cycles to enum dropdowns for accessibility purposes
 - Prone keybind now has a 1-second cooldown in Toggle mode to prevent spamming
 - *Revolvers* no longer drops after shooting at players having a ***Defense Shield*** and shooting at the **Cook**'s *Pan*
+- Paginated player row controls and number labels are now hidden when the number of pages is 1
+- Paginated controls arrows are now using the same color as the player's role color
+- Roleplay Items are now all disabled by default
 - Updated Gradle to `9.9.2`
 
 ### Fixed
@@ -88,9 +98,10 @@
 - Dream Imprint sound playing when Imprint Notification option was disabled or when Suppress Ability Effects was enabled.
 - **Dreamer** seeing "Player has left a mark on you" imprint action-bar tip. Only the imprinted player sees it.
 - Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the game showed "Purchase failed" and that *Psycho Mode* did not trigger
-- Incorrect item entries and listing in the Guidebook for some specific roles
+- Incorrect item entries in the Guidebook for some specific roles
 - Ability to pickup multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases.
-- Player stamina not being reset to max at the start of a game
+- **Phantom** username (and pronouns) being visible to other players while being invisible
+- **Amnesiac** inheriting from the real player role from a fake body instead of inheriting from the fake role set by the **Bodymaker** instead
 
 ## [4.0.0-h1.4] - TBD
 
@@ -135,7 +146,7 @@
           *The radius in blocks where players are counted in for the Pickpocket.*
         - **Base Income** (Default: 30)
           *The default amount of coins the Avaricious gains per players within the effective range*
-        - Income Multiplier (Default: +0.5x)
+        - **Income Multiplier** (Default: +0.5x)
           *The multiplier added to the default 1x that would increment the base income depending on the remaining alive innocents count.*
     - **Necromancer**
         - **Ability cooldown** (Default: 180s)
@@ -153,6 +164,11 @@
     - **Judge**
         - Display required price
         - Display cooldown & ready states
+    - **Swapper**
+        - Display cooldown & ready states
+    - **Voodoo**
+        - Display cooldown & ready states
+        - Display the current selected player
 - New proning mechanic, allowing players to crawl on the ground with the <kbd>C</kbd> key, with a configurable keybind option to switch between **Hold** and **Toggle** modes (Default: Toggle)
 - New unified player name renderer, replacing the separate Wathe and HarpyModLoader name overlays:
     - Spectators can see the current role, modifier(s), player name, pronouns, Killer Cohort label, and some role/modifier-specific labels, all in one shared adaptive overlay
@@ -204,6 +220,7 @@
 - Added in-line enabled/disabled icons in the configuration screen for roles & modifiers states (@Albarnie)
 - Presets now saves map variables, allowing for multiple maps presets within the same world (#78)
 - Role and modifier group headers now show an enabled or disabled icon that updates as soon as the toggle changes (@Albarnie)
+- Roleplay Items are now all disabled by default
 - Updated Chinese translation (@haiman233)
 - Updated Gradle to `9.9.2`
 - Updated Fabric Loader to `0.20.1`
@@ -257,9 +274,8 @@
 - Potion effect particles being visible, any potion effect particles are now completely hidden
 - **Dreamer** seeing "Player has left a mark on you" imprint action-bar tip. Only the imprinted player sees it.
 - Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the game showed "Purchase failed" and that *Psycho Mode* did not trigger
-- Incorrect item entries and listing in the Guidebook for some specific roles
+- Incorrect item entries in the Guidebook
 - Ability to pickup multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases.
-- Player stamina not being reset to max at the start of a game
 
 ## [stable-3.8.141] - Sep 27, 2026
 
