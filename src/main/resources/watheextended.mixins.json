@@ -56,6 +56,7 @@
     "game.roles.dreamer.DreamerImprintRecoveryMixin",
     "game.roles.dreamer.DreamerKillerConversionMixin",
     "game.roles.dreamer.DreamImprintNotificationMixin",
+    "game.roles.hacker.HackerCooldownRefreshNotificationMixin",
     "game.roles.hunter.HunterAbilityMixin",
     "game.roles.jester.JesterGunshotMixin",
     "game.roles.morphling.MorphlingCooldownMixin",
