@@ -31,7 +31,7 @@
         - **Ability range** (Default: 5.5 blocks)
           *The radius in blocks where players are counted in for the Pickpocket.*
         - **Base Income** (Default: 30)
-          *The default amount of coins the Avaricious gains per players within the effective range*
+          *The default amount of coins the Avaricious gains per players within the effective range.*
         - **Income Multiplier** (Default: +0.5x)
           *The multiplier added to the default 1x that would increment the base income depending on the remaining alive innocents count.*
     - **Necromancer**
@@ -44,35 +44,45 @@
   - **Trap Visibility** (Default: Enabled)
     - Traps (Role Mine & Capture Device) are now visibile for everyone by default, hidden to everyone if disabled, even its owner.
 - New spatialized audio cues:
-  - Abilities that play a sound on activation can now be heard by anyone near the player using them. This can be configured per role that has audio cues, and is subject to the "Suppress Ability Effects" option.
-  - Guidebook interaction sounds can now be heard by nearby players.
-  - Trap activation beeps are now played spatially, at the position where the trap is placed.
+  - Abilities that play a sound on activation can now be heard by anyone near the player using them. This can be configured per role that has audio cues, and is subject to the "Suppress Ability Effects" option
+  - Guidebook interaction sounds can now be heard by nearby players
+  - Trap activation beeps are now played spatially, at the position where the trap is placed
 - Added Veil support and dependency (WIP)
 
 ### Changed
 
-- Ported **Sodium 0.8** support to **Wathe 1.4**
-    - Vanilla and Sodium now skip moving scenery outside the camera view. Sodium also skips block faces that point away from the camera, using each section's position as it moves past the train Benchmark went from about **~80 FPS** on Sodium `0.6` to **~270 FPS** on Sodium `0.8` and with the optimization enabled
-      > Credits to **[zn0n3](https://github.com/zn0n3)** for the original work in [Update to Sodium 0.8 & "Major" performance improvements #147](https://github.com/doctor4t/Wathe/pull/147), which introduced the screen-shake transform, moving-scenery and block-face culling, and section-based terrain graph updates.
-      > Wathe: Extended adapted thoses algorithms and the mixin targets with MixinSquared, rewrote the vanilla rendering hooks and Sodium buffer handling, and added its own Iris shader behavior and compatibility checks for Wathe 1.4.
-- OreLib is now fully responsible to save client and server settings and keep gameplay settings in sync. Players receive them on join and when an OP player changes them.
-    - *Existing `client.json`, `server.json`, and saved presets keep their current formats*
+- Abstracted and refactored client/server configs into their single respective classes, registering settings, values and defaults now opperate inside the same classes
+  - OreLib is now fully responsible to save client and server settings and keep gameplay settings in sync. Players receive them on join and when an OP player changes them.
 - Reworked **Avaricious** role:
     - Use the ability key to activate ***Pickpocket*** and earn coins for each nearby living innocent
-    - Cooldown, income, range, and multiplier increase per remaining alive players are configurable.
-    - Remaining innocents player tiers are fixed. At the default settings, each nearby innocent pays **30 coins** while more than 2/3 of the starting innocents are alive, **45 coins** at or below 2/3, and **60 coins** at or below 1/3.
-    - New ability HUD replaces the action-bar timer with the bound key and remaining cooldown.
+    - Cooldown, income, range, and multiplier increase per remaining alive players are configurable
+    - Remaining innocents player tiers are fixed. At the default settings, each nearby innocent pays **30 coins** while more than 2/3 of the starting innocents are alive, **45 coins** at or below 2/3, and **60 coins** at or below 1/3
+    - New ability HUD replaces the action-bar timer with the bound key and remaining cooldown
 - Role ability & HUD tips improvements:
     - Now show the remaining cooldown or required coin price above a "Not Ready" label
     - Abilities that requires a specific conditions to be triggered will stay gray until its condition is reached, which will turn green
     - The **Detective** ability now uses <kbd>RMB</kbd> instead of the default ability key, making it similar to the **Thief**, **Necromancer** and **Vulture** abilities
+- Merged Wathe: Extended commands into Wathe's commands
+  - Moved `lobbyArea` and `readyAreaSpawnPosition` setters to `/wathe:mapVariables set`.
+  - Moved the RTP controls under `/wathe:gameSettings rtp`.
+- `/pronouns` command can now be exectuted through the console
 - Changed some configuration screen options controllers, mostly enum cycles to enum dropdowns for accessibility purposes
-- Prone keybind now has a 1-second cooldown in Toggle mode to prevent spamming
+- Out-of-bounds items return to the nearest eligible player or body inside the play area only. When no destination is available, the item stays in place for a later check.
+- Prone keybind now has a 1s cooldown in Toggle mode to prevent spamming
 - *Revolvers* no longer drops after shooting at players having a ***Defense Shield*** and shooting at the **Cook**'s *Pan*
 - Paginated player row controls and number labels are now hidden when the number of pages is 1
 - Paginated controls arrows are now using the same color as the player's role color
+- Guidebook now updates its entries while being open
 - Roleplay Items are now all disabled by default
 - Updated Gradle to `9.9.2`
+- Updated `README.md`
+- Updated `CHANGELOG.md`
+- Updated `LICENSE.md`
+
+### Removed
+
+- Wathe: Extended game configuration commands, since OreLib now talks directly with the server and handle syncronization via the configuration screen
+- Redundant methods and unused public entry points
 
 ### Fixed
 
@@ -85,7 +95,7 @@
 - Dead players appearing in the **Guesser** player picker or remaining selected after dying (#125)
 - **Guesser** player picker missing its labels, pagination system and role picker list for the **Necromancer** when its shop is disabled
 - Various wrong defaults and broken options in the configuration screen
-- *Pan* & ***Defense Shield*** not blocking incoming shot while held in the main hand
+- *Pan* being held in the main hand & active ***Defense Shield*** not blocking incoming shot
 - Ability tips not being properly hidden when the "Show HUD" option is disabled and when spectating
 - Civilian Guessers not being able to guess killer roles
 - Players briefly receiving **Lovers** at round start before it switched to someone else when **Forbidden Lovers** triggered
@@ -95,13 +105,21 @@
 - **Voodoo** player picker row not being affected by its custom colored slot textures 
 - Previously selected Voodoo Doll not being unselected after its death
 - *Tape* that couldn't be torn off a player by right-clicking on it after the Muzzler applied it
-- Dream Imprint sound playing when Imprint Notification option was disabled or when Suppress Ability Effects was enabled.
-- **Dreamer** seeing "Player has left a mark on you" imprint action-bar tip. Only the imprinted player sees it.
+- Dream Imprint sound playing when Imprint Notification option was disabled or when Suppress Ability Effects was enabled
+- **Dreamer** seeing "Player has left a mark on you" imprint action-bar tip. Only the imprinted player sees it
 - Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the game showed "Purchase failed" and that *Psycho Mode* did not trigger
 - Incorrect item entries in the Guidebook for some specific roles
 - Ability to pickup multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases.
 - **Phantom** username (and pronouns) being visible to other players while being invisible
 - **Amnesiac** inheriting from the real player role from a fake body instead of inheriting from the fake role set by the **Bodymaker** instead
+- Configured time bonus is applied once when a civilian dies. Blocked hits, repeat hits on spectators and killer deaths leave the round timer alone
+- **Taxed** now counts a kill when the victim enters spectator mode, before the kill reward is paid. Absorbed or otherwise unsuccessful attempts no longer push the tax threshold
+- RTP assignement logic, assigned players leaving outside after the horn ringed of auto-start triggered cancels their pending teleportation and gets counted as sprectators
+- Last Stand not counting down while the targeted player is offline, rejoining restores the remaining time and vignette progress, rejoining after resolves the pending death if the player is still eligible in that round
+- *Knife* and *Revolver* skin tooltips being suppressed
+- **Initiate**'s *Knife* not being removed after converting to **Amnesiac**
+- Held item tooltips not disapearing after 5 seconds
+- Guidebook screen size on narrow screens
 
 ## [4.0.0-h1.4] - TBD
 
@@ -145,7 +163,7 @@
         - **Ability range** (Default: 5.5 blocks)
           *The radius in blocks where players are counted in for the Pickpocket.*
         - **Base Income** (Default: 30)
-          *The default amount of coins the Avaricious gains per players within the effective range*
+          *The default amount of coins the Avaricious gains per players within the effective range.*
         - **Income Multiplier** (Default: +0.5x)
           *The multiplier added to the default 1x that would increment the base income depending on the remaining alive innocents count.*
     - **Necromancer**
@@ -174,6 +192,10 @@
     - Spectators can see the current role, modifier(s), player name, pronouns, Killer Cohort label, and some role/modifier-specific labels, all in one shared adaptive overlay
 - New inventory ability row pagination system
     - Instead of splitting player picker rows into multiple lines, rows now fold into multiple pages when there are more than 12 players, keeping them on a single line. This should fix rows going off-screen, notably the **Guesser** player picker row
+- New spatialized audio cues:
+  - Abilities that play a sound on activation can now be heard by anyone near the player using them. This can be configured per role that has audio cues, and is subject to the "Suppress Ability Effects" option
+  - Guidebook interaction sounds can now be heard by nearby players
+  - Trap activation beeps are now played spatially, at the position where the trap is placed
 - New creative item:
     - **Copy Position** (@yoy333)
         - Left-click to switch between point and box modes
@@ -188,39 +210,41 @@
 
 ### Changed
 
+- Abstracted and refactored client/server configs into their single respective classes, registering settings, values and defaults now opperate inside the same classes
 - Simplified the client and server config accessors and switched to pretty-printed JSON configuration files. Old config files and saved presets are no longer supported
+  - OreLib is now fully responsible to save client and server settings and keep gameplay settings in sync. Players receive them on join and when an OP player changes them.
 - Refactored a large part of the project's codebase and packages to improve maintainability and readability, which may break other mods that depend on Wathe: Extended's code
 - Improved optional add-on compatibility: mixins for optional add-ons are now skipped when the corresponding mod is absent, fixing related crashes (#100)
-- Ported **Sodium 0.8** support to **Wathe 1.4**
-    - Vanilla and Sodium now skip moving scenery outside the camera view. Sodium also skips block faces that point away from the camera, using each section's position as it moves past the train Benchmark went from about **~80 FPS** on Sodium `0.6` to **~270 FPS** on Sodium `0.8` and with the optimization enabled
-      > Credits to **[zn0n3](https://github.com/zn0n3)** for the original work in [Update to Sodium 0.8 & "Major" performance improvements #147](https://github.com/doctor4t/Wathe/pull/147), which introduced the screen-shake transform, moving-scenery and block-face culling, and section-based terrain graph updates.
-      > Wathe: Extended adapted thoses algorithms and the mixin targets with MixinSquared, rewrote the vanilla rendering hooks and Sodium buffer handling, and added its own Iris shader behavior and compatibility checks for Wathe 1.4.
 - Reworked **Avaricious** role:
     - Use the ability key to activate ***Pickpocket*** and earn coins for each nearby living innocent
-    - Cooldown, income, range, and multiplier increase per remaining alive players are configurable.
-    - Remaining innocents player tiers are fixed. At the default settings, each nearby innocent pays **30 coins** while more than 2/3 of the starting innocents are alive, **45 coins** at or below 2/3, and **60 coins** at or below 1/3.
-    - New ability HUD replaces the action-bar timer with the bound key and remaining cooldown.
+    - Cooldown, income, range, and multiplier increase per remaining alive players are configurable
+    - Remaining innocents player tiers are fixed. At the default settings, each nearby innocent pays **30 coins** while more than 2/3 of the starting innocents are alive, **45 coins** at or below 2/3, and **60 coins** at or below 1/3
+    - New ability HUD replaces the action-bar timer with the bound key and remaining cooldown
 - Role ability & HUD tips improvements:
     - Now show the remaining cooldown or required coin price above a "Not Ready" label
     - Abilities that requires a specific conditions to be triggered will stay gray until its condition is reached, which will turn green
     - The **Detective** ability now uses <kbd>RMB</kbd> instead of the default ability key, making it similar to the **Thief**, **Necromancer** and **Vulture** abilities
-- *Revolvers* no longer drops after shooting at players having a ***Defense Shield*** and shooting at the **Cook**'s *Pan*
 - World protection improvements:
     - Players can no longer break or place blocks inside the lobby, ready, and play area boundaries
     - Added Wathe's Privacy Glasses and the blocks from [Wathe Extra Items](https://modrinth.com/mod/watheextraitems) and [WathExtras](https://modrinth.com/mod/wathextras) to the list of protected blocks
-- Changed and added some visual effects:
+- Improved and added new visual effects:
     - A vignette now darkens the screen edges of the **Introverted** when inside a crowd of players
     - A vignette now darkens the screen edges of depressed players, increasing in intensity over time while depressed and disappearing once the player is no longer depressed
     - Improved Last Stand vignette rendering and coloring
-- Custom plushie sounds now use a randomized pitch when squashed (yes, even Ish's meow)
+- Merged Wathe: Extended commands into Wathe's commands
+  - Moved `lobbyArea` and `readyAreaSpawnPosition` setters to `/wathe:mapVariables set`.
+  - Moved the RTP controls under `/wathe:gameSettings rtp`.
+- `/pronouns` command can now be exectuted through the console
 - Changed the `/pronouns set <field>` command to allow selecting a target with `/pronouns set <field> [target]`, primarily made for testing and available to OP players only
 - Abstracted custom slot texture replacements to use one shared grayscale texture, tinted with a color mask based on the current role's color
 - Set an ordering on lobby items and creative utility items: the Guidebook is always given in the first slot, followed by the Teleport to Ready Area item. Creative items are now always given on the opposite side of the hotbar
 - The **Morphling** ability row now stays visible when the ability is triggered; its buttons are grayed out and not interactable
+- *Revolvers* no longer drops after shooting at players having a ***Defense Shield*** and shooting at the **Cook**'s *Pan*
 - Added in-line enabled/disabled icons in the configuration screen for roles & modifiers states (@Albarnie)
 - Presets now saves map variables, allowing for multiple maps presets within the same world (#78)
 - Role and modifier group headers now show an enabled or disabled icon that updates as soon as the toggle changes (@Albarnie)
 - Roleplay Items are now all disabled by default
+- Custom plushie sounds now use a randomized pitch when squashed (yes, even Ish's meow)
 - Updated Chinese translation (@haiman233)
 - Updated Gradle to `9.9.2`
 - Updated Fabric Loader to `0.20.1`
@@ -230,14 +254,18 @@
     - [Stupid Express Changelog](https://modrinth.com/mod/stupid-express/version/2026.10.1-h1.4)
 - Updated `README.md`
 - Updated `CHANGELOG.md`
+- Updated `LICENSE.md`
 - Changed versioning format
 
 ### Removed
 
-- Removed the mood HUD shaking animations when the **Introverted** was inside a crowd of players
-- Reverted the mixin patches for Stupid Express stale imports and the **Lovers** modifier spectator crash
-- Removed the RTP management creative items (**Create RTP Slot** and **Trigger RTP**) in favor of the **Copy Position** item
-- Removed custom Minecraft asset textures, in favor of them being bundled within the modpack rather than the mod itself
+- Mood HUD shaking animations when the **Introverted** was inside a crowd of players
+- Reverted mixin patches for Stupid Express stale imports and the **Lovers** modifier spectator crash
+- RTP management creative items (**Create RTP Slot** and **Trigger RTP**) in favor of the **Copy Position** item
+- Custom Minecraft asset textures, in favor of them being bundled within the modpack rather than the mod itself
+- Configuration commands, since OreLib now talks directly with the server and handle the syncronization, any configuration changes goes through OreLib's config screen
+- Wathe: Extended game configuration commands, since OreLib now talks directly with the server and handle syncronization via the configuration screen
+- Redundant methods and unused public entry points
 - YACL integration and dependency
 
 ### Fixed
@@ -276,6 +304,20 @@
 - Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the game showed "Purchase failed" and that *Psycho Mode* did not trigger
 - Incorrect item entries in the Guidebook
 - Ability to pickup multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases.
+- Various wrong defaults and broken options in the configuration screen
+- Civilian Guessers not being able to guess killer roles
+- Previously selected Voodoo Doll not being unselected after its death
+- Dream Imprint sound playing when Imprint Notification option was disabled or when Suppress Ability Effects was enabled
+- Incorrect item entries in the Guidebook for some specific roles
+- **Amnesiac** inheriting from the real player role from a fake body instead of inheriting from the fake role set by the **Bodymaker** instead
+- Configured time bonus is applied once when a civilian dies. Blocked hits, repeat hits on spectators and killer deaths leave the round timer alone
+- **Taxed** now counts a kill when the victim enters spectator mode, before the kill reward is paid. Absorbed or otherwise unsuccessful attempts no longer push the tax threshold
+- RTP assignement logic, assigned players leaving outside after the horn ringed of auto-start triggered cancels their pending teleportation and gets counted as sprectators
+- Last Stand not counting down while the targeted player is offline, rejoining restores the remaining time and vignette progress, rejoining after resolves the pending death if the player is still eligible in that round
+- *Knife* and *Revolver* skin tooltips being suppressed
+- **Initiate**'s *Knife* not being removed after converting to **Amnesiac**
+- Held item tooltips not disapearing after 5 seconds
+- Guidebook screen size on narrow screens
 
 ## [stable-3.8.141] - Sep 27, 2026
 
