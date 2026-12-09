@@ -7,6 +7,7 @@ import cat.rezelyn.watheextended.game.GameEvents;
 import cat.rezelyn.watheextended.game.ItemCooldowns;
 import cat.rezelyn.watheextended.game.ItemPrices;
 import cat.rezelyn.watheextended.game.LastStand;
+import cat.rezelyn.watheextended.game.compat.AllergicShieldCompatibility;
 import cat.rezelyn.watheextended.game.modifiers.WatheExtendedModifiers;
 import cat.rezelyn.watheextended.game.roles.arsonist.ArsonistDousedNotification;
 import cat.rezelyn.watheextended.game.roles.avaricious.PickpocketAbility;
@@ -91,6 +92,10 @@ public class WatheExtended implements ModInitializer {
 
         GameEvents.register();
         LastStand.register();
+
+        if (ServerNetworking.isLoaded.StarExpress) {
+            AllergicShieldCompatibility.register();
+        }
 
         if (ServerNetworking.isLoaded.StupidExpress) {
             ArsonistDousedNotification.register();
