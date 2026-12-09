@@ -6,6 +6,7 @@ import cat.rezelyn.watheextended.network.config.ConfigSchema;
 import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
@@ -22,6 +23,9 @@ public final class ItemCooldowns {
     }
 
     public static void registerAll() {
+
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> applyAll());
+
         register(() -> {
             setCooldown(WatheItems.KNIFE, WatheExtendedServerConfig.KNIFE_COOLDOWN.serverValue());
             setCooldown(WatheItems.REVOLVER, WatheExtendedServerConfig.REVOLVER_COOLDOWN.serverValue());

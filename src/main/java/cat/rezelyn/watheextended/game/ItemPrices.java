@@ -7,6 +7,7 @@ import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.util.ShopEntry;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
@@ -23,6 +24,9 @@ public final class ItemPrices {
     }
 
     public static void registerAll() {
+
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> server.getWorlds().forEach(ItemPrices::applyWorldAll));
+
         register(() -> {
             setShopPrice(WatheItems.KNIFE, WatheExtendedServerConfig.KNIFE_PRICE.serverValue());
             setShopPrice(WatheItems.REVOLVER, WatheExtendedServerConfig.REVOLVER_PRICE.serverValue());
