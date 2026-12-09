@@ -40,7 +40,7 @@ public class HeldItemTooltipMixin {
 
     @ModifyConstant(method = "tick()V", constant = @Constant(doubleValue = 40.0D), require = 1)
     private double watheExtended$heldItemDisplayTicks(double vanillaTicks) {
-        return 300.0D;
+        return 100.0D;
     }
 
     @Inject(method = "renderHeldItemTooltip", at = @At("HEAD"), cancellable = true)
