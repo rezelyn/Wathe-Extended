@@ -110,6 +110,8 @@ repositories {
     }
 }
 
+def orelibJar = file("libs/OreLib-${project.orelib_version.split('\\+')[0]}.jar")
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
@@ -120,8 +122,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // OreLib
-    modImplementation fileTree(dir: 'libs', include: 'OreLib-*.jar')
-    include fileTree(dir: 'libs', include: 'OreLib-*.jar')
+    modImplementation files(orelibJar)
 
     // Sodium
     modClientCompileOnly "maven.modrinth:sodium:${project.sodium_version}"
@@ -226,6 +227,10 @@ jar {
     from("LICENSE") {
         rename { "${it}_${licenseArchiveName}" }
     }
+}
+
+remapJar {
+    nestedJars.from(orelibJar)
 }
 
 publishing {
