@@ -28,6 +28,7 @@
     "game.item.TapeSoundMixin",
     "game.item.ThiefItemRulesMixin",
     "game.modifiers.adaptive.AdaptiveModifierGameFunctionsMixin",
+    "game.modifiers.dreamer.DreamerStealthyModifierMixin",
     "game.modifiers.guesser.CivilianGuesserMixin",
     "game.modifiers.lovers.ForbiddenLoversAssignmentMixin",
     "game.modifiers.lovers.ForbiddenLoversResultMixin",

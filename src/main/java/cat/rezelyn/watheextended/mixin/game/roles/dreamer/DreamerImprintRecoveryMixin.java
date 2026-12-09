@@ -2,10 +2,13 @@ package cat.rezelyn.watheextended.mixin.game.roles.dreamer;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
+import dev.doctor4t.wathe.cca.PlayerPsychoComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.TeleportTarget;
 import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.BsXinQin.kinswathe.KinsWatheRoles;
 import org.BsXinQin.kinswathe.roles.dreamer.DreamerKillerComponent;
@@ -43,6 +46,17 @@ public abstract class DreamerImprintRecoveryMixin {
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.getWorld());
         if (!gameWorld.isRole(dreamer, KinsWatheRoles.DREAMER)) return;
         if (!GameFunctions.isPlayerAliveAndSurvival(player) || !GameFunctions.isPlayerAliveAndSurvival(dreamer)) return;
+
+        if (PlayerPsychoComponent.KEY.get(player).getPsychoTicks() > 0 && player instanceof ServerPlayerEntity imprintedPlayer) {
+            if (imprintedPlayer.hasVehicle()) imprintedPlayer.stopRiding();
+            imprintedPlayer.teleportTo(new TeleportTarget(
+                    (ServerWorld) dreamer.getWorld(),
+                    dreamer.getPos(),
+                    Vec3d.ZERO,
+                    dreamer.getYaw(),
+                    dreamer.getPitch(),
+                    TeleportTarget.NO_OP));
+        }
 
         DreamerKillerComponent progress = DreamerKillerComponent.KEY.get(dreamer);
         if (progress.hasBecomeKiller) return;
