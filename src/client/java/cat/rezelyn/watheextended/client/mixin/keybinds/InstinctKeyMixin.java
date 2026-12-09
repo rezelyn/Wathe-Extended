@@ -9,8 +9,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = WatheClient.class, priority = 2000)
 public class InstinctKeyMixin {
-	@Inject(method = "isInstinctEnabled()Z", at = @At("HEAD"), order = 1050, cancellable = true, require = 1)
-	private static void watheextended$instinctMode(CallbackInfoReturnable<Boolean> cir) {
-		cir.setReturnValue(InstinctClient.isActive());
-	}
+
+    @Inject(method = "isInstinctEnabled()Z", at = @At("HEAD"), order = 1050, cancellable = true, require = 1)
+    private static void watheextended$instinctMode(CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(InstinctClient.isActive());
+    }
 }

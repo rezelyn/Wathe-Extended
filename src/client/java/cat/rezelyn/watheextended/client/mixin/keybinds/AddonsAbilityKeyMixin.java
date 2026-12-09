@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = KinsWatheInitializeClient.class, remap = false)
 public class AddonsAbilityKeyMixin {
+
     @Inject(method = "lambda$setRoleAbilityPackets$1", at = @At("HEAD"), cancellable = true)
     private static void watheextended$skipDetectiveAbilityKey(CallbackInfo ci) {
         if (AbilityConditions.isDetective(MinecraftClient.getInstance())) ci.cancel();

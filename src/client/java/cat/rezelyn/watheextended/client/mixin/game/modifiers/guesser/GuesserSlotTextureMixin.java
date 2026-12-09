@@ -15,11 +15,13 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Environment(EnvType.CLIENT)
 @Mixin(targets = "org.agmas.noellesroles.client.ui.guesser.GuesserPlayerWidget", remap = false)
 public abstract class GuesserSlotTextureMixin {
+    
+    @Redirect(method = "renderWidget", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/DrawContext;drawGuiTexture(Lnet/minecraft/util/Identifier;IIII)V")
+    )
 
-	@Redirect(method = "renderWidget", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/client/gui/DrawContext;drawGuiTexture(Lnet/minecraft/util/Identifier;IIII)V"))
-	private void watheextended$overrideGuesserSlotTexture(DrawContext context, Identifier texture, int x, int y, int width, int height) {
-		PlayerSlotRenderer.drawTintedSlot(context, x, y, width, height, Noellesroles.GUESSER.color());
-	}
+    private void watheextended$overrideGuesserSlotTexture(DrawContext context, Identifier texture, int x, int y, int width, int height) {
+        PlayerSlotRenderer.drawTintedSlot(context, x, y, width, height, Noellesroles.GUESSER.color());
+    }
 }

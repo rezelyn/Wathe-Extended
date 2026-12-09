@@ -1,74 +1,67 @@
 package cat.rezelyn.watheextended.client.screen;
 
-import dev.doctor4t.wathe.cca.MapVariablesWorldComponent;
-import net.minecraft.util.math.Box;
-import net.minecraft.util.math.Vec3i;
-import org.jetbrains.annotations.Nullable;
 
+import cat.rezelyn.orelib.api.setting.Validation;
+import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.List;
 import java.util.Set;
 
 public final class ScreenUtils {
 
-	private ScreenUtils() {
-	}
+    private ScreenUtils() {
+    }
 
-	public static boolean isDenied(String id, Set<String> denylist) {
-		int colon = id.indexOf(':');
-		String local = colon >= 0 ? id.substring(colon + 1) : id;
+    public static MutableText text(String key, Object... args) {
+        return Text.translatable("gui.watheextended.config." + key, args);
+    }
 
-		return denylist.contains(local);
-	}
+    public static Text onOff(boolean value) {
+        return IconRenderer.Bool(value);
+    }
 
-	public static String format(double v) {
-		String string = new BigDecimal(Double.toString(v)).setScale(2, RoundingMode.DOWN).toPlainString();
-		string = string.replaceAll("0+$", "")
-					   .replaceAll("\\.$", "");
+    public static Text percent(float value) {
+        return Text.literal(Math.round(value * 100f) + "%");
+    }
 
-		return string;
-	}
+    public static <T extends Number> Validation<T> range(T value, double min, double max) {
+        double number = value.doubleValue();
+        return Double.isFinite(number) && number >= min && number <= max
+                ? Validation.accepted(value)
+                : Validation.rejected(Text.literal("Value is outside the allowed range."));
+    }
 
-	public static String format(float v) {
-		String string = new BigDecimal(Float.toString(v)).setScale(2, RoundingMode.DOWN).toPlainString();
-		string = string.replaceAll("0+$", "")
-					   .replaceAll("\\.$", "");
+    public static <T> Validation<T> choice(T value, List<T> choices) {
+        return choices.contains(value)
+                ? Validation.accepted(value)
+                : Validation.rejected(Text.literal("Select a supported value."));
+    }
 
-		return string;
-	}
+    public static boolean isDenied(String id, Set<String> denylist) {
+        int colon = id.indexOf(':');
+        String local = colon >= 0 ? id.substring(colon + 1) : id;
 
-	public static String boxToArgs(@Nullable Box box) {
-		if (box == null) {
-			return "0 0 0 0 0 0";
-		}
+        return denylist.contains(local);
+    }
 
-		return format(box.minX) + " "
-				+ format(box.minY) + " "
-				+ format(box.minZ) + " "
-				+ format(box.maxX) + " "
-				+ format(box.maxY) + " "
-				+ format(box.maxZ);
-	}
+    public static String format(double v) {
+        String string = new BigDecimal(Double.toString(v)).setScale(2, RoundingMode.DOWN).toPlainString();
+        string = string
+                .replaceAll("0+$", "")
+                .replaceAll("\\.$", "");
 
-	public static String vec3iToArgs(@Nullable Vec3i vec) {
-		if (vec == null) {
-			return "0 0 0";
-		}
+        return string;
+    }
 
-		return vec.getX() + " " +
-				vec.getY() + " " +
-				vec.getZ();
-	}
+    public static String format(float v) {
+        String string = new BigDecimal(Float.toString(v)).setScale(2, RoundingMode.DOWN).toPlainString();
+        string = string
+                .replaceAll("0+$", "")
+                .replaceAll("\\.$", "");
 
-	public static String posToArgs(@Nullable MapVariablesWorldComponent.PosWithOrientation pos) {
-		if (pos == null) {
-			return "0 0 0 0 0";
-		}
-
-		return format(pos.pos.x) + " " +
-				format(pos.pos.y) + " " +
-				format(pos.pos.z) + " " +
-				format(pos.yaw) + " " +
-				format(pos.pitch);
-	}
+        return string;
+    }
 }

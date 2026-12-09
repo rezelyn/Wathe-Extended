@@ -15,29 +15,28 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(WatheClient.class)
 public class InfectedInstinctMixin {
 
-  @Inject(method = "getInstinctHighlight", at = @At("HEAD"), cancellable = true, require = 0)
-  private static void watheextended$infectedInstinct(
-      Entity entity, CallbackInfoReturnable<Integer> cir) {
-    MinecraftClient client = MinecraftClient.getInstance();
-    if (client.player == null) return;
+    @Inject(method = "getInstinctHighlight", at = @At("HEAD"), cancellable = true, require = 0)
+    private static void watheextended$infectedInstinct(Entity entity, CallbackInfoReturnable<Integer> cir) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null) return;
 
-    GameWorldComponent game = WatheClient.gameComponent;
-    if (game == null || !game.isRole(client.player, Noellesroles.INFECTED)) return;
+        GameWorldComponent game = WatheClient.gameComponent;
+        if (game == null || !game.isRole(client.player, Noellesroles.INFECTED)) return;
 
-    if (!WatheClient.isPlayerAliveAndInSurvival()) {
-      cir.setReturnValue(-1);
-      cir.cancel();
-      return;
+        if (!WatheClient.isPlayerAliveAndInSurvival()) {
+            cir.setReturnValue(-1);
+            cir.cancel();
+            return;
+        }
+
+        if (!(entity instanceof PlayerEntity target)) {
+            cir.setReturnValue(-1);
+            cir.cancel();
+            return;
+        }
+
+        InfectedPlayerComponent infected = InfectedPlayerComponent.KEY.get(target);
+        cir.setReturnValue(infected != null && infected.infectedTicks > 0 ? Noellesroles.INFECTED.color() : -1);
+        cir.cancel();
     }
-
-    if (!(entity instanceof PlayerEntity target)) {
-      cir.setReturnValue(-1);
-      cir.cancel();
-      return;
-    }
-
-    InfectedPlayerComponent infected = InfectedPlayerComponent.KEY.get(target);
-    cir.setReturnValue(infected != null && infected.infectedTicks > 0 ? Noellesroles.INFECTED.color() : -1);
-    cir.cancel();
-  }
 }

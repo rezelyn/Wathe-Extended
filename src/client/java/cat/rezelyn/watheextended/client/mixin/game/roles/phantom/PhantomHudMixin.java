@@ -1,8 +1,8 @@
 package cat.rezelyn.watheextended.client.mixin.game.roles.phantom;
 
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityRoles;
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityTip;
-import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.RoleNameRenderer;
@@ -22,24 +22,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = RoleNameRenderer.class)
 public class PhantomHudMixin {
 
-  @Inject(method = "renderHud", at = @At("TAIL"))
-  private static void watheextended$renderPhantomCancelHud(
-      TextRenderer renderer,
-      ClientPlayerEntity player,
-      DrawContext context,
-      RenderTickCounter tickCounter,
-      CallbackInfo ci) {
-    try {
-      Role role = GameWorldComponent.KEY.get(player.getWorld()).getRole(player);
-      if (role == null || !AbilityRoles.PHANTOM.equals(role.identifier().toString())) return;
-      var effect = player.getStatusEffect(StatusEffects.INVISIBILITY);
-      if (effect == null) return;
+    @Inject(method = "renderHud", at = @At("TAIL"))
+    private static void watheextended$renderPhantomCancelHud(TextRenderer renderer,
+                                                             ClientPlayerEntity player,
+                                                             DrawContext context,
+                                                             RenderTickCounter tickCounter,
+                                                             CallbackInfo ci) {
+        try {
+            Role role = GameWorldComponent.KEY.get(player.getWorld()).getRole(player);
+            if (role == null || !AbilityRoles.PHANTOM.equals(role.identifier().toString())) return;
 
-      boolean canCancel = ConfigSettings.PHANTOM_CAN_CANCEL_ABILITY.get();
+            var effect = player.getStatusEffect(StatusEffects.INVISIBILITY);
+            if (effect == null) return;
 
-      AbilityTip.drawDuration(
-          context, renderer, effect.getDuration(), canCancel, "key.noellesroles.ability");
-    } catch (Throwable ignored) {
+            boolean canCancel = WatheExtendedServerConfig.PHANTOM_CAN_CANCEL_ABILITY.clientValue();
+
+            AbilityTip.drawDuration(context, renderer, effect.getDuration(), canCancel, "key.noellesroles.ability");
+
+        } catch (Throwable ignored) {
+        }
     }
-  }
 }

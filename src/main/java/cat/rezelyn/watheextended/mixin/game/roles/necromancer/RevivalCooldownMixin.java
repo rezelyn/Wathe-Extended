@@ -8,13 +8,15 @@ import pro.fazeclan.river.stupid_express.role.necromancer.RevivalSelectionHandle
 
 @Mixin(value = RevivalSelectionHandler.class, remap = false)
 public class RevivalCooldownMixin {
-  @ModifyArg(
-      method = "lambda$init$0",
-      at = @At(value = "INVOKE", target =
-          "Lpro/fazeclan/river/stupid_express/cca/AbilityCooldownComponent;setCooldown(I)V"),
-      index = 0)
-  private static int watheextended$revivalCooldownTicks(int originalTicks) {
-    int seconds = Math.clamp(WatheExtendedServerConfig.necromancerAbilityCooldown, 0, Integer.MAX_VALUE / 20);
-    return seconds * 20;
-  }
+
+    @ModifyArg(method = "lambda$init$0", at = @At(
+            value = "INVOKE",
+            target = "Lpro/fazeclan/river/stupid_express/cca/AbilityCooldownComponent;setCooldown(I)V"),
+            index = 0
+    )
+
+    private static int watheextended$revivalCooldownTicks(int originalTicks) {
+        int seconds = Math.clamp(WatheExtendedServerConfig.NECROMANCER_ABILITY_COOLDOWN.serverValue(), 0, Integer.MAX_VALUE / 20);
+        return seconds * 20;
+    }
 }

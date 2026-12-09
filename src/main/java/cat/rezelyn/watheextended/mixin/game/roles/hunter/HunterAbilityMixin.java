@@ -12,9 +12,12 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Pseudo
 @Mixin(targets = "org.BsXinQin.kinswathe.roles.hunter.HunterAbility")
 public abstract class HunterAbilityMixin {
+
     @Redirect(method = "register", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"))
+            target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V")
+    )
+
     private static void watheextended$playHunterSound(PlayerEntity player,
                                                       SoundEvent sound,
                                                       SoundCategory category,

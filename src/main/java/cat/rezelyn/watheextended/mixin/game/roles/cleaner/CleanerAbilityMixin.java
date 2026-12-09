@@ -19,7 +19,9 @@ public class CleanerAbilityMixin {
 
     @Redirect(method = "register", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"))
+            target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V")
+    )
+
     private static void watheextended$playCleanerSound(PlayerEntity player,
                                                        SoundEvent sound,
                                                        SoundCategory category,
@@ -30,7 +32,7 @@ public class CleanerAbilityMixin {
 
     @Inject(method = "register", at = @At("HEAD"), cancellable = true, require = 0)
     private static void watheextended$enforceCleanerPlayerLimit(PlayerEntity player, CallbackInfo ci) {
-        int limit = WatheExtendedServerConfig.cleanerPlayerLimit;
+        int limit = WatheExtendedServerConfig.CLEANER_PLAYER_LIMIT.serverValue();
         if (limit <= 0) return;
         try {
             long aliveCount = ((ServerWorld) player

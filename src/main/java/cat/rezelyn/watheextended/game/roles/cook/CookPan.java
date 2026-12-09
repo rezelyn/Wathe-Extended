@@ -6,13 +6,14 @@ import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 
 public final class CookPan {
-  private static final Identifier PAN = Identifier.of("kinswathe", "pan");
 
-  private CookPan() {}
+    private static final Identifier PAN = Identifier.of("kinswathe", "pan");
 
-  public static boolean canBlockShot(PlayerEntity target) {
-    ItemStack held = target.getMainHandStack();
-    return PAN.equals(Registries.ITEM.getId(held.getItem()))
-        && !target.getItemCooldownManager().isCoolingDown(held.getItem());
-  }
+    private CookPan() {
+    }
+
+    public static boolean canBlockShot(PlayerEntity target) {
+        ItemStack held = target.getMainHandStack();
+        return PAN.equals(Registries.ITEM.getId(held.getItem())) && !target.getItemCooldownManager().isCoolingDown(held.getItem());
+    }
 }

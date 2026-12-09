@@ -13,9 +13,12 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Pseudo
 @Mixin(targets = "org.aussiebox.starexpress.item.custom.TapeItem")
 public abstract class TapeSoundMixin {
+
     @Redirect(method = "useOnEntity", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/entity/player/PlayerEntity;playSound(Lnet/minecraft/sound/SoundEvent;FF)V"))
+            target = "Lnet/minecraft/entity/player/PlayerEntity;playSound(Lnet/minecraft/sound/SoundEvent;FF)V")
+    )
+
     private void watheextended$playAtTarget(PlayerEntity user,
                                             SoundEvent sound,
                                             float volume,

@@ -1,33 +1,27 @@
 package cat.rezelyn.watheextended.index;
 
-import static cat.rezelyn.watheextended.WatheExtended.LOGGER;
-
 import cat.rezelyn.watheextended.WatheExtended;
 import cat.rezelyn.watheextended.item.*;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 
+import static cat.rezelyn.watheextended.WatheExtended.LOGGER;
+
 public class WatheExtendedItems {
-  public static final Item GUIDEBOOK =
-      register("guidebook", new GuidebookItem(new Item.Settings().maxCount(1)));
-  public static final Item TELEPORT_TO_READY_AREA =
-      register(
-          "teleport_to_ready_area", new TeleportToReadyAreaItem(new Item.Settings().maxCount(1)));
-  public static final Item TELEPORT_TO_SCENERY =
-      register("teleport_to_scenery", new TeleportToSceneryItem(new Item.Settings().maxCount(1)));
-  public static final Item ADD_PLAYERS =
-      register("add_players", new AddPlayersItem(new Item.Settings().maxCount(1)));
-  public static final Item REMOVE_PLAYERS =
-      register("remove_players", new RemovePlayersItem(new Item.Settings().maxCount(1)));
-  public static final Item COPY_POSITION =
-      register("copy_position", new CopyPositionItem(new Item.Settings().maxCount(1)));
 
-  private static <T extends Item> T register(String id, T item) {
-    return Registry.register(Registries.ITEM, WatheExtended.id(id), item);
-  }
+    public static final Item GUIDEBOOK = register("guidebook", new GuidebookItem(new Item.Settings().maxCount(1)));
+    public static final Item TELEPORT_TO_READY_AREA = register("teleport_to_ready_area", new TeleportToReadyAreaItem(new Item.Settings().maxCount(1)));
+    public static final Item TELEPORT_TO_SCENERY = register("teleport_to_scenery", new TeleportToSceneryItem(new Item.Settings().maxCount(1)));
+    public static final Item ADD_PLAYERS = register("add_players", new AddPlayersItem(new Item.Settings().maxCount(1)));
+    public static final Item REMOVE_PLAYERS = register("remove_players", new RemovePlayersItem(new Item.Settings().maxCount(1)));
+    public static final Item COPY_POSITION = register("copy_position", new CopyPositionItem(new Item.Settings().maxCount(1)));
 
-  public static void initialize() {
-    LOGGER.info("Items registered!");
-  }
+    private static <T extends Item> T register(String id, T item) {
+        return Registry.register(Registries.ITEM, WatheExtended.id(id), item);
+    }
+
+    public static void initialize() {
+        LOGGER.info("Items registered!");
+    }
 }

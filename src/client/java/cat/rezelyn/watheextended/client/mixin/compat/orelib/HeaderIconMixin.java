@@ -9,28 +9,29 @@ import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(GroupHeader.class)
 public abstract class HeaderIconMixin extends OreButton {
-	@Unique
-	private Text watheextended$source;
-	@Unique
-	private Text watheextended$fitted;
-	@Unique
-	private int watheextended$height;
 
-	protected HeaderIconMixin(int x, int y, int width, int height, Text title, PressAction action) {
-		super(x, y, width, height, title, action);
-	}
+    @Unique
+    private Text watheextended$source;
+    @Unique
+    private Text watheextended$fitted;
+    @Unique
+    private int watheextended$height;
 
-	@Override
-	public Text getMessage() {
-		Text title = super.getMessage();
-		int height = getHeight();
+    protected HeaderIconMixin(int x, int y, int width, int height, Text title, PressAction action) {
+        super(x, y, width, height, title, action);
+    }
 
-		if (title != watheextended$source || height != watheextended$height) {
-			watheextended$source = title;
-			watheextended$height = height;
-			watheextended$fitted = IconRenderer.fitHeader(title, height - 4);
-		}
+    @Override
+    public Text getMessage() {
+        Text title = super.getMessage();
+        int height = getHeight();
 
-		return watheextended$fitted;
-	}
+        if (title != watheextended$source || height != watheextended$height) {
+            watheextended$source = title;
+            watheextended$height = height;
+            watheextended$fitted = IconRenderer.fitHeader(title, height - 4);
+        }
+
+        return watheextended$fitted;
+    }
 }

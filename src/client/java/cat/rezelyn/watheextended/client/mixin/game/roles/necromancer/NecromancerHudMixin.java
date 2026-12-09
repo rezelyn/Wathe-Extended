@@ -26,50 +26,50 @@ import pro.fazeclan.river.stupid_express.role.necromancer.cca.NecromancerCompone
 @Environment(EnvType.CLIENT)
 @Mixin(RoleNameRenderer.class)
 public class NecromancerHudMixin {
-  @Inject(method = "renderHud", at = @At("TAIL"))
-  private static void watheextended$renderReviveTip(
-      TextRenderer renderer,
-      ClientPlayerEntity player,
-      DrawContext context,
-      RenderTickCounter tickCounter,
-      CallbackInfo ci) {
-    MinecraftClient client = MinecraftClient.getInstance();
-    if (player != client.player || player.isSpectator() || player.isCreative()) return;
 
-    GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
-    if (game.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE
-        || !game.isRole(player, SERoles.NECROMANCER)) return;
+    @Inject(method = "renderHud", at = @At("TAIL"))
+    private static void watheextended$renderReviveTip(
+            TextRenderer renderer,
+            ClientPlayerEntity player,
+            DrawContext context,
+            RenderTickCounter tickCounter,
+            CallbackInfo ci) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (player != client.player || player.isSpectator() || player.isCreative()) return;
 
-    int revives = NecromancerComponent.KEY.get(player.getWorld()).getAvailableRevives();
-    AbilityCooldownComponent cooldown = AbilityCooldownComponent.KEY.get(player);
-    boolean onCooldown = cooldown.hasCooldown();
-    if (revives > 0) {
-      Text counter = AbilityTip.value("☠", revives);
-      AbilityTip.draw(context, renderer, counter, SERoles.NECROMANCER.color(), onCooldown ? 2 : 1);
+        GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
+        if (game.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE || !game.isRole(player, SERoles.NECROMANCER)) return;
+
+        int revives = NecromancerComponent.KEY.get(player.getWorld()).getAvailableRevives();
+        AbilityCooldownComponent cooldown = AbilityCooldownComponent.KEY.get(player);
+        boolean onCooldown = cooldown.hasCooldown();
+        if (revives > 0) {
+            Text counter = AbilityTip.value("☠", revives);
+            AbilityTip.draw(context, renderer, counter, SERoles.NECROMANCER.color(), onCooldown ? 2 : 1);
+        }
+
+        String useKey = client.options.useKey.getBoundKeyLocalizedText().getString();
+        Text status;
+        if (onCooldown) {
+            Text timer = AbilityTip.cooldown(String.valueOf(cooldown.getCooldown() / 20));
+            AbilityTip.drawNotReady(context, renderer, timer, useKey, 0xFFFFFF);
+            return;
+        } else if (revives <= 0) {
+            Text counter = AbilityTip.value("☠", 0);
+            AbilityTip.draw(context, renderer, counter, Formatting.RED, 1);
+            status = AbilityTip.notReady(useKey);
+        } else {
+            status = AbilityTip.ready(useKey, watheextended$isLookingAtRevivableBody(client, player));
+        }
+
+        AbilityTip.draw(context, renderer, status, Formatting.WHITE);
     }
 
-    String useKey = client.options.useKey.getBoundKeyLocalizedText().getString();
-    Text status;
-    if (onCooldown) {
-      Text timer = AbilityTip.cooldown(String.valueOf(cooldown.getCooldown() / 20));
-      AbilityTip.drawNotReady(context, renderer, timer, useKey, 0xFFFFFF);
-      return;
-    } else if (revives <= 0) {
-      Text counter = AbilityTip.value("☠", 0);
-      AbilityTip.draw(context, renderer, counter, Formatting.RED, 1);
-      status = AbilityTip.notReady(useKey);
-    } else {
-      status = AbilityTip.ready(useKey, watheextended$isLookingAtRevivableBody(client, player));
+    @Unique
+    private static boolean watheextended$isLookingAtRevivableBody(MinecraftClient client, ClientPlayerEntity player) {
+        return AbilityTargets.underCrosshair(client, PlayerBodyEntity.class)
+                .map(PlayerBodyEntity::getPlayerUuid)
+                .map(player.networkHandler::getPlayerListEntry)
+                .isPresent();
     }
-    AbilityTip.draw(context, renderer, status, Formatting.WHITE);
-  }
-
-  @Unique
-  private static boolean watheextended$isLookingAtRevivableBody(
-      MinecraftClient client, ClientPlayerEntity player) {
-    return AbilityTargets.underCrosshair(client, PlayerBodyEntity.class)
-        .map(PlayerBodyEntity::getPlayerUuid)
-        .map(player.networkHandler::getPlayerListEntry)
-        .isPresent();
-  }
 }

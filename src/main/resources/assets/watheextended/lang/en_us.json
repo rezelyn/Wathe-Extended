@@ -110,6 +110,7 @@
   "announcement.modifier.watheextended.adaptive": "Adaptive",
 
   "command.watheextended.pronouns.set": "Your pronouns have been set to: %s",
+  "command.watheextended.pronouns.save_failed": "Could not save pronouns. Check the server log for details.",
   "command.watheextended.pronouns.set_other": "%s's pronouns have been set to: %s",
   "command.watheextended.pronouns.cleared": "Your pronouns have been cleared.",
   "command.watheextended.pronouns.cleared_other": "%ss pronouns have been cleared.",
@@ -137,6 +138,7 @@
   "gui.watheextended.config.text.chance": "Chance",
   "gui.watheextended.config.text.on": "On",
   "gui.watheextended.config.text.off": "Off",
+  "gui.watheextended.config.text.unavailable": "Unavailable",
   "gui.watheextended.config.text.ability": "Ability",
   "gui.watheextended.config.text.price": "Price",
   "gui.watheextended.config.text.cooldown": "Cooldown",
@@ -186,8 +188,6 @@
   "gui.watheextended.config.category.client.opt.hud.desc": "Toggle custom HUD elements, like the mood meter, timer, coin counter...",
   "gui.watheextended.config.category.client.opt.snowflakes": "Snowflakes",
   "gui.watheextended.config.category.client.opt.snowflakes.desc": "Toggle the rendering of custom snowflake particles that appear during gameplay.",
-  "gui.watheextended.config.category.client.opt.terraingraph": "Limit terrain graph updates",
-  "gui.watheextended.config.category.client.opt.terraingraph.desc": "While the train is moving, Sodium caches its list of visible terrain sections and reuses it as long as you only look around or stay within the same chunk section. The list is rebuilt when you cross into a new section or when new terrain loads.\nThis can give a huge performance boost when enabled, up to +320%. Disable it if you encounter issues such as disapearing scenery chunks/scenery not loading.\n\n§6When an Iris shader pack is active, Sodium falls back to its normal update behavior, so this optimization only applies when shaders are off.",
   "gui.watheextended.config.category.client.opt.ultraperfmode": "Ultra Performance Mode",
   "gui.watheextended.config.category.client.opt.ultraperfmode.desc": "When enabled, completely disable the scenery to improve performance during a game.",
   "gui.watheextended.config.category.client.group.debug": "Debug",
@@ -349,7 +349,7 @@
   "gui.watheextended.config.category.map.group.rtp_slots.tooltip": "View and edit the teleportation slots used by random teleportation.",
   "gui.watheextended.config.category.map.group.rtp_slots.slot": "Slot #%d",
   "gui.watheextended.config.category.map.group.rtp_slots.slot.desc": "Format: <x> <y> <z> <yaw> <pitch>\n\n§fEdit this slot's values.\nLeave the values blank to delete the slot.\n\nChanges take effect when saving.",
-  "gui.watheextended.config.category.map.group.rtp_slots.add_hint": "You can use the §e/watheextended:rtp slot add§r command to create slots.",
+  "gui.watheextended.config.category.map.group.rtp_slots.add_hint": "You can use the §e/wathe:gameSettings rtp slot add§r command to create slots.",
 
   "gui.watheextended.config.category.items": "Items",
   "gui.watheextended.config.category.items.tooltip": "Control various options related to in-game items",

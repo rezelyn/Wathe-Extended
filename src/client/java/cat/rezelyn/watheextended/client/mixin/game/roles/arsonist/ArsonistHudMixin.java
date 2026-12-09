@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.client.mixin.game.roles.arsonist;
 
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import cat.rezelyn.watheextended.api.GameStatus;
-import cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper;
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityTip;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.RoleNameRenderer;
@@ -25,32 +25,31 @@ import pro.fazeclan.river.stupid_express.role.arsonist.cca.DousedPlayerComponent
 @Mixin(value = RoleNameRenderer.class)
 public class ArsonistHudMixin {
 
-  @Inject(method = "renderHud", at = @At("TAIL"))
-  private static void watheextended$renderDousedCount(
-      TextRenderer renderer,
-      ClientPlayerEntity player,
-      DrawContext context,
-      RenderTickCounter tickCounter,
-      CallbackInfo ci) {
-    try {
-      if (!ConfigHelper.isLoaded()) return;
-      if (!GameStatus.isActive(player.getWorld())) return;
-      if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
-      if (!GameWorldComponent.KEY.get(player.getWorld()).isRole(player, SERoles.ARSONIST)) return;
+    @Inject(method = "renderHud", at = @At("TAIL"))
+    private static void watheextended$renderDousedCount(TextRenderer renderer,
+                                                        ClientPlayerEntity player,
+                                                        DrawContext context,
+                                                        RenderTickCounter tickCounter,
+                                                        CallbackInfo ci) {
+        try {
+            if (!isLoaded.StupidExpress) return;
+            if (!GameStatus.isActive(player.getWorld())) return;
+            if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+            if (!GameWorldComponent.KEY.get(player.getWorld()).isRole(player, SERoles.ARSONIST)) return;
 
-      int aliveCount = 0;
-      int dousedCount = 0;
+            int aliveCount = 0;
+            int dousedCount = 0;
 
-      for (PlayerEntity p : player.getWorld().getPlayers()) {
-        if (!GameFunctions.isPlayerAliveAndSurvival(p)) continue;
-        aliveCount++;
-        if (DousedPlayerComponent.KEY.get(p).isDoused()) dousedCount++;
-      }
+            for (PlayerEntity p : player.getWorld().getPlayers()) {
+                if (!GameFunctions.isPlayerAliveAndSurvival(p)) continue;
+                aliveCount++;
+                if (DousedPlayerComponent.KEY.get(p).isDoused()) dousedCount++;
+            }
 
-      int required = (int) (aliveCount * 0.3);
-      Text progress = AbilityTip.progress("🔥", dousedCount, required, Text.literal("doused players"));
-      AbilityTip.draw(context, renderer, progress, SERoles.ARSONIST.color());
-    } catch (Throwable ignored) {
+            int required = (int) (aliveCount * 0.3);
+            Text progress = AbilityTip.progress("🔥", dousedCount, required, Text.literal("doused players"));
+            AbilityTip.draw(context, renderer, progress, SERoles.ARSONIST.color());
+        } catch (Throwable ignored) {
+        }
     }
-  }
 }

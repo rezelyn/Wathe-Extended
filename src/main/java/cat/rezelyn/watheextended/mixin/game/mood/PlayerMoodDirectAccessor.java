@@ -7,6 +7,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(PlayerMoodComponent.class)
 public interface PlayerMoodDirectAccessor {
 
-  @Accessor("mood")
-  void watheextended$setMoodDirect(float mood);
+    @Accessor("mood")
+    void watheextended$setMoodDirect(float mood);
 }

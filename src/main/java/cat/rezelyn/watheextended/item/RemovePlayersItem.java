@@ -15,41 +15,41 @@ import net.minecraft.world.World;
 
 public class RemovePlayersItem extends Item {
 
-  public RemovePlayersItem(Settings settings) {
-    super(settings);
-  }
-
-  @Override
-  public Text getName(ItemStack stack) {
-    return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xB4202A)));
-  }
-
-  @Override
-  public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-    ItemStack stack = user.getStackInHand(hand);
-
-    if (world.isClient()) {
-      return TypedActionResult.pass(stack);
-    }
-    if (GameStatus.State(world)) {
-      return TypedActionResult.fail(stack);
+    public RemovePlayersItem(Settings settings) {
+        super(settings);
     }
 
-    if (!(user instanceof ServerPlayerEntity serverPlayer)) {
-      return TypedActionResult.pass(stack);
+    @Override
+    public Text getName(ItemStack stack) {
+        return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xB4202A)));
     }
 
-    if (!user.isCreative() || !serverPlayer.hasPermissionLevel(2)) {
-      return TypedActionResult.fail(stack);
-    }
+    @Override
+    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+        ItemStack stack = user.getStackInHand(hand);
 
-    if (FakePlayerHandler.removeAll(serverPlayer.getServerWorld()) == 0) {
-      serverPlayer.sendMessage(
-          Text.translatable("message.watheextended.fake_players.unavailable"), true);
-      return TypedActionResult.fail(stack);
-    }
+        if (world.isClient()) {
+            return TypedActionResult.pass(stack);
+        }
 
-    serverPlayer.sendMessage(Text.translatable("message.watheextended.fake_players.removed"), true);
-    return TypedActionResult.success(stack);
-  }
+        if (GameStatus.State(world)) {
+            return TypedActionResult.fail(stack);
+        }
+
+        if (!(user instanceof ServerPlayerEntity serverPlayer)) {
+            return TypedActionResult.pass(stack);
+        }
+
+        if (!user.isCreative() || !serverPlayer.hasPermissionLevel(2)) {
+            return TypedActionResult.fail(stack);
+        }
+
+        if (FakePlayerHandler.removeAll(serverPlayer.getServerWorld()) == 0) {
+            serverPlayer.sendMessage(Text.translatable("message.watheextended.fake_players.unavailable"), true);
+            return TypedActionResult.fail(stack);
+        }
+
+        serverPlayer.sendMessage(Text.translatable("message.watheextended.fake_players.removed"), true);
+        return TypedActionResult.success(stack);
+    }
 }

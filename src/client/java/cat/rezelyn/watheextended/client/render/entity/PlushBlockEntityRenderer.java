@@ -13,38 +13,38 @@ import net.minecraft.util.math.MathHelper;
 
 public class PlushBlockEntityRenderer implements BlockEntityRenderer<PlushBlockEntity> {
 
-  private final BlockRenderManager renderManager;
+    private final BlockRenderManager renderManager;
 
-  public PlushBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
-    this.renderManager = context.getRenderManager();
-  }
+    public PlushBlockEntityRenderer(BlockEntityRendererFactory.Context context) {
+        this.renderManager = context.getRenderManager();
+    }
 
-  @Override
-  public void render(
-      PlushBlockEntity entity,
-      float tickDelta,
-      MatrixStack matrices,
-      VertexConsumerProvider vertexConsumers,
-      int light,
-      int overlay) {
-    matrices.push();
+    @Override
+    public void render(
+            PlushBlockEntity entity,
+            float tickDelta,
+            MatrixStack matrices,
+            VertexConsumerProvider vertexConsumers,
+            int light,
+            int overlay) {
+        matrices.push();
 
-    double squash = entity.squash;
-    double prevSquash = squash * 3.0;
-    double lerpVal = MathHelper.lerp((double) tickDelta, prevSquash, squash);
-    float squashF = (float) Math.pow(1.0 - 1.0 / (1.0 + lerpVal), 2.0);
+        double squash = entity.squash;
+        double prevSquash = squash * 3.0;
+        double lerpVal = MathHelper.lerp((double) tickDelta, prevSquash, squash);
+        float squashF = (float) Math.pow(1.0 - 1.0 / (1.0 + lerpVal), 2.0);
 
-    matrices.scale(1.0f, 1.0f - squashF, 1.0f);
-    matrices.translate(0.5, 0.0, 0.5);
-    matrices.scale(1.0f + squashF / 2.0f, 1.0f, 1.0f + squashF / 2.0f);
-    matrices.translate(-0.5, 0.0, -0.5);
+        matrices.scale(1.0f, 1.0f - squashF, 1.0f);
+        matrices.translate(0.5, 0.0, 0.5);
+        matrices.scale(1.0f + squashF / 2.0f, 1.0f, 1.0f + squashF / 2.0f);
+        matrices.translate(-0.5, 0.0, -0.5);
 
-    BlockState state = entity.getCachedState();
-    var model = renderManager.getModel(state);
-    var modelRenderer = ((BlockRenderManagerAccessor) renderManager).getModelRenderer();
-    var buffer = vertexConsumers.getBuffer(RenderLayers.getEntityBlockLayer(state, false));
-    modelRenderer.render(matrices.peek(), buffer, state, model, 255f, 255f, 255f, light, overlay);
+        BlockState state = entity.getCachedState();
+        var model = renderManager.getModel(state);
+        var modelRenderer = ((BlockRenderManagerAccessor) renderManager).getModelRenderer();
+        var buffer = vertexConsumers.getBuffer(RenderLayers.getEntityBlockLayer(state, false));
+        modelRenderer.render(matrices.peek(), buffer, state, model, 255f, 255f, 255f, light, overlay);
 
-    matrices.pop();
-  }
+        matrices.pop();
+    }
 }

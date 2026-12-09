@@ -1,6 +1,6 @@
 package cat.rezelyn.watheextended.client.mixin.game.shop;
 
-import cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedHandledScreen;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
@@ -20,33 +20,32 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LimitedInventoryScreen.class)
 public abstract class BinglusShopMixin extends LimitedHandledScreen<PlayerScreenHandler> {
 
-  public BinglusShopMixin(PlayerScreenHandler handler, PlayerInventory inventory, Text title) {
-    super(handler, inventory, title);
-    throw new AssertionError();
-  }
-
-  @Inject(method = "init", at = @At("RETURN"), require = 0)
-  private void watheextended$addBinglusShop(CallbackInfo ci) {
-    if (!ConfigHelper.isLoaded()) return;
-    MinecraftClient client = MinecraftClient.getInstance();
-    if (client.player == null) return;
-    try {
-      GameWorldComponent game = GameWorldComponent.KEY.get(client.player.getWorld());
-      if (!game.isRunning()) return;
-      if (!game.isRole(client.player, Noellesroles.AWESOME_BINGLUS)) return;
-    } catch (Throwable t) {
-      return;
+    public BinglusShopMixin(PlayerScreenHandler handler, PlayerInventory inventory, Text title) {
+        super(handler, inventory, title);
+        throw new AssertionError();
     }
 
-    for (int i = 0; i < GameConstants.SHOP_ENTRIES.size(); i++) {
-      ShopEntry entry = GameConstants.SHOP_ENTRIES.get(i);
-      if (entry.stack().isOf(WatheItems.NOTE)) {
-        int x = width / 2 - 8;
-        this.addDrawableChild(
-            new LimitedInventoryScreen.StoreItemWidget(
-                (LimitedInventoryScreen) (Object) this, x, y - 46, entry, i));
-        break;
-      }
+    @Inject(method = "init", at = @At("RETURN"), require = 0)
+    private void watheextended$addBinglusShop(CallbackInfo ci) {
+        if (!isLoaded.NoellesRoles) return;
+
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null) return;
+        try {
+            GameWorldComponent game = GameWorldComponent.KEY.get(client.player.getWorld());
+            if (!game.isRunning()) return;
+            if (!game.isRole(client.player, Noellesroles.AWESOME_BINGLUS)) return;
+        } catch (Throwable t) {
+            return;
+        }
+
+        for (int i = 0; i < GameConstants.SHOP_ENTRIES.size(); i++) {
+            ShopEntry entry = GameConstants.SHOP_ENTRIES.get(i);
+            if (entry.stack().isOf(WatheItems.NOTE)) {
+                int x = width / 2 - 8;
+                this.addDrawableChild(new LimitedInventoryScreen.StoreItemWidget((LimitedInventoryScreen) (Object) this, x, y - 46, entry, i));
+                break;
+            }
+        }
     }
-  }
 }

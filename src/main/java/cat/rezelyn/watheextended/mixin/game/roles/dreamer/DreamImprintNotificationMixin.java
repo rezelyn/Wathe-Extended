@@ -18,22 +18,30 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(targets = "org.BsXinQin.kinswathe.items.DreamImprintItem")
 public abstract class DreamImprintNotificationMixin {
 
-	@WrapWithCondition(method = "useOnEntity", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/entity/player/PlayerEntity;sendMessage(Lnet/minecraft/text/Text;Z)V"),
-			require = 2)
-	private boolean watheextended$notifyImprintedPlayer(PlayerEntity recipient, Text message, boolean overlay, @Local(argsOnly = true) LivingEntity target) {
-		return recipient == target && WatheExtendedServerConfig.dreamerImprintNotificationEnabled;
-	}
+    @WrapWithCondition(method = "useOnEntity", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/player/PlayerEntity;sendMessage(Lnet/minecraft/text/Text;Z)V"),
+            require = 2
+    )
 
-	@Redirect(method = "useOnEntity", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"),
-			require = 2)
-	private void watheextended$playImprintSound(PlayerEntity recipient, SoundEvent sound, SoundCategory category, float volume, float pitch,
-			@Local(argsOnly = true) PlayerEntity dreamer) {
-		if (recipient == dreamer && WatheExtendedServerConfig.dreamerImprintNotificationEnabled) {
-			AbilityCue.DREAMER.play(dreamer, sound, category, pitch);
-		}
-	}
+    private boolean watheextended$notifyImprintedPlayer(PlayerEntity recipient, Text message, boolean overlay, @Local(argsOnly = true) LivingEntity target) {
+        return recipient == target && WatheExtendedServerConfig.DREAMER_IMPRINT_NOTIFICATION_ENABLED.serverValue();
+    }
+
+    @Redirect(method = "useOnEntity", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"),
+            require = 2
+    )
+
+    private void watheextended$playImprintSound(PlayerEntity recipient,
+                                                SoundEvent sound,
+                                                SoundCategory category,
+                                                float volume,
+                                                float pitch,
+                                                @Local(argsOnly = true) PlayerEntity dreamer) {
+        if (recipient == dreamer && WatheExtendedServerConfig.DREAMER_IMPRINT_NOTIFICATION_ENABLED.serverValue()) {
+            AbilityCue.DREAMER.play(dreamer, sound, category, pitch);
+        }
+    }
 }

@@ -13,12 +13,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ServerPlayerInteractionManager.class)
 public abstract class SpectatorVoiceGameModeMixin {
-  @Shadow @Final protected ServerPlayerEntity player;
 
-  @Inject(method = "changeGameMode", at = @At("RETURN"))
-  private void watheextended$leaveSpectatorGroup(GameMode mode, CallbackInfoReturnable<Boolean> cir) {
-    if (cir.getReturnValueZ() && mode != GameMode.SPECTATOR) {
-      SpectatorVoicePlugin.leaveSpectatorGroup(player);
+    @Shadow
+    @Final
+    protected ServerPlayerEntity player;
+
+    @Inject(method = "changeGameMode", at = @At("RETURN"))
+    private void watheextended$leaveSpectatorGroup(GameMode mode, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ() && mode != GameMode.SPECTATOR) {
+            SpectatorVoicePlugin.leaveSpectatorGroup(player);
+        }
     }
-  }
 }

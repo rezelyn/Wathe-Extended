@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ServerChunkLoadingManager.class)
 public interface RevivalChunkTrackingAccessor {
-  @Accessor("entityTrackers")
-  Int2ObjectMap<RevivalEntityTrackerAccessor> watheextended$getEntityTrackers();
+
+    @Accessor("entityTrackers")
+    Int2ObjectMap<RevivalEntityTrackerAccessor> watheextended$getEntityTrackers();
 }

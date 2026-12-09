@@ -27,215 +27,231 @@ import java.util.List;
 @Mixin(value = LimitedInventoryScreen.class, priority = 2000)
 public abstract class AbilityRowsMixin extends Screen {
 
-	private List<ClickableWidget> watheextended$morphlingWidgets = List.of();
-	private List<ClickableWidget> watheextended$swapperWidgets = List.of();
-	private List<ClickableWidget> watheextended$voodooWidgets = List.of();
-	private List<ClickableWidget> watheextended$judgeWidgets = List.of();
-	private List<ClickableWidget> watheextended$bodymakerWidgets = List.of();
-	private List<ClickableWidget> watheextended$bodymakerReasonWidgets = List.of();
-	private List<ClickableWidget> watheextended$guesserWidgets = List.of();
+    private List<ClickableWidget> watheextended$morphlingWidgets = List.of();
+    private List<ClickableWidget> watheextended$swapperWidgets = List.of();
+    private List<ClickableWidget> watheextended$voodooWidgets = List.of();
+    private List<ClickableWidget> watheextended$judgeWidgets = List.of();
+    private List<ClickableWidget> watheextended$bodymakerWidgets = List.of();
+    private List<ClickableWidget> watheextended$bodymakerReasonWidgets = List.of();
+    private List<ClickableWidget> watheextended$guesserWidgets = List.of();
 
-	private PlayerRowPagination watheextended$pagination;
+    private PlayerRowPagination watheextended$pagination;
 
-	protected AbilityRowsMixin() {
-		super(Text.empty());
-	}
+    protected AbilityRowsMixin() {
+        super(Text.empty());
+    }
 
-	@Inject(method = "init", at = @At("TAIL"))
-	private void watheextended$setUpAbilityRows(CallbackInfo ci) {
-		watheextended$createPagination();
-		watheextended$applyLayout();
-	}
+    @Inject(method = "init", at = @At("TAIL"))
+    private void watheextended$setUpAbilityRows(CallbackInfo ci) {
+        watheextended$createPagination();
+        watheextended$applyLayout();
+    }
 
-	@Inject(method = "render", at = @At("HEAD"))
-	private void watheextended$onRender(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-		watheextended$ensurePagination();
-		watheextended$applyLayout();
-		watheextended$drawLabels(context);
-	}
+    @Inject(method = "render", at = @At("HEAD"))
+    private void watheextended$onRender(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        watheextended$ensurePagination();
+        watheextended$applyLayout();
+        watheextended$drawLabels(context);
+    }
 
-	@Inject(method = "render", at = @At("TAIL"))
-	private void watheextended$drawPageLabel(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-		if (watheextended$pagination == null || watheextended$isRolePickerOpen()) {
-			return;
-		}
-		watheextended$pagination.renderPageLabel(context);
-	}
+    @Inject(method = "render", at = @At("TAIL"))
+    private void watheextended$drawPageLabel(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        if (watheextended$pagination == null || watheextended$isRolePickerOpen()) {
+            return;
+        }
 
-	@Unique
-	private void watheextended$createPagination() {
-		watheextended$pagination = new PlayerRowPagination();
-		this.addDrawableChild(watheextended$pagination.previousButton());
-		this.addDrawableChild(watheextended$pagination.nextButton());
-	}
+        watheextended$pagination.renderPageLabel(context);
+    }
 
-	@Unique
-	private void watheextended$ensurePagination() {
-		if (watheextended$pagination == null) {
-			watheextended$createPagination();
-		}
-	}
+    @Unique
+    private void watheextended$createPagination() {
+        watheextended$pagination = new PlayerRowPagination();
+        this.addDrawableChild(watheextended$pagination.previousButton());
+        this.addDrawableChild(watheextended$pagination.nextButton());
+    }
 
-	@Unique
-	private void watheextended$applyLayout() {
-		watheextended$ensurePagination();
-		PlayerRowPagination pagination = watheextended$pagination;
+    @Unique
+    private void watheextended$ensurePagination() {
+        if (watheextended$pagination == null) {
+            watheextended$createPagination();
+        }
+    }
 
-		watheextended$morphlingWidgets = watheextended$collect(AddonModCompat.MORPHLING_WIDGET);
-		watheextended$swapperWidgets = watheextended$collect(AddonModCompat.SWAPPER_WIDGET);
-		watheextended$voodooWidgets = watheextended$collect(AddonModCompat.VOODOO_WIDGET);
-		watheextended$guesserWidgets = watheextended$collect(AddonModCompat.GUESSER_WIDGET);
-		watheextended$judgeWidgets = watheextended$collect(AddonModCompat.JUDGE_WIDGET);
-		watheextended$bodymakerWidgets = watheextended$collect(AddonModCompat.BODYMAKER_WIDGET);
-		watheextended$bodymakerReasonWidgets = watheextended$collect(AddonModCompat.BODYMAKER_REASON_WIDGET);
+    @Unique
+    private void watheextended$applyLayout() {
+        watheextended$ensurePagination();
+        PlayerRowPagination pagination = watheextended$pagination;
 
-		// rows that share the same screen position and the same page control
-		List<List<ClickableWidget>> playerRows = List.of(
-				watheextended$morphlingWidgets,
-				watheextended$swapperWidgets,
-				watheextended$voodooWidgets,
-				watheextended$judgeWidgets,
-				watheextended$bodymakerWidgets);
+        watheextended$collectWidgets();
 
-		int rolePlayerCount = 0;
-		for (List<ClickableWidget> row : playerRows) {
-			rolePlayerCount = Math.max(rolePlayerCount, PlayerRowPagination.pageEligibleCount(row));
-		}
+        List<List<ClickableWidget>> playerRows = List.of(
+                watheextended$morphlingWidgets,
+                watheextended$swapperWidgets,
+                watheextended$voodooWidgets,
+                watheextended$judgeWidgets,
+                watheextended$bodymakerWidgets);
 
-		int reasonEntryCount = PlayerRowPagination.pageEligibleCount(watheextended$bodymakerReasonWidgets);
-		int playerCount = Math.max(rolePlayerCount, reasonEntryCount);
-		pagination.setEntryCount(playerCount, this.width);
+        int rolePlayerCount = 0;
+        for (List<ClickableWidget> row : playerRows) {
+            rolePlayerCount = Math.max(rolePlayerCount, PlayerRowPagination.pageEligibleCount(row));
+        }
 
-		boolean hasVisibleGuesserRow = watheextended$guesserWidgets.stream().anyMatch(widget -> widget.visible);
-		int guesserGap = PlayerRowLayout.secondaryRowGap();
-		int guesserSpace = hasVisibleGuesserRow ? guesserGap + PlayerRowLayout.rowGroupHeight(watheextended$guesserWidgets.size(), watheextended$guesserWidgets.size() > PlayerRowLayout.pageCapacity(this.width)) : 0;
-		int y = PlayerRowLayout.firstRowY(this.height, (this.height - 32) / 2 + 60, pagination.hasMultiplePages(), guesserSpace);
+        boolean hasVisibleGuesserRow = watheextended$guesserWidgets.stream().anyMatch(widget -> widget.visible);
+        int guesserGap = PlayerRowLayout.secondaryRowGap();
+        int guesserSpace = hasVisibleGuesserRow ? guesserGap + PlayerRowLayout.rowGroupHeight(watheextended$guesserWidgets.size(),
+                watheextended$guesserWidgets.size() > PlayerRowLayout.pageCapacity(this.width)) : 0;
 
-		for (List<ClickableWidget> row : playerRows) {
-			pagination.arrangeAt(row, this.width, y);
-		}
-		pagination.arrangeAt(watheextended$bodymakerReasonWidgets, this.width, y);
+        int reasonEntryCount = PlayerRowPagination.pageEligibleCount(watheextended$bodymakerReasonWidgets);
+        int playerCount = Math.max(rolePlayerCount, reasonEntryCount);
+        pagination.setEntryCount(playerCount, this.width);
 
-		boolean rolePickerOpen = watheextended$isRolePickerOpen();
-		pagination.setControlsVisible(!rolePickerOpen);
-		pagination.positionControls(this.width, y);
+        int y = PlayerRowLayout.firstRowY(this.height, (this.height - 32) / 2 + 60, pagination.hasMultiplePages(), guesserSpace);
+        for (List<ClickableWidget> row : playerRows) {
+            pagination.arrangeAt(row, this.width, y);
+        }
 
-		if (rolePickerOpen) {
-			for (List<ClickableWidget> row : playerRows) {
-				for (ClickableWidget widget : row) {
-					PlayerRowPagination.setPageVisibility(widget, false);
-				}
-			}
+        pagination.arrangeAt(watheextended$bodymakerReasonWidgets, this.width, y);
 
-			for (ClickableWidget widget : watheextended$bodymakerReasonWidgets) {
-				PlayerRowPagination.setPageVisibility(widget, false);
-			}
+        boolean rolePickerOpen = watheextended$isRolePickerOpen();
+        pagination.setControlsVisible(!rolePickerOpen);
+        pagination.positionControls(this.width, y);
 
-			for (ClickableWidget widget : watheextended$guesserWidgets) {
-				PlayerRowPagination.setPageVisibility(widget, false);
-			}
+        if (rolePickerOpen) {
+            for (List<ClickableWidget> row : playerRows) {
+                for (ClickableWidget widget : row) {
+                    PlayerRowPagination.setPageVisibility(widget, false);
+                }
+            }
 
-			for (Element child : this.children()) {
-				if (child instanceof ClickableWidget widget && PlayerRowPagination.isPageButton(widget)) {
-					widget.visible = false;
-				}
-			}
-		}
-	}
+            for (ClickableWidget widget : watheextended$bodymakerReasonWidgets) {
+                PlayerRowPagination.setPageVisibility(widget, false);
+            }
 
-	@Unique
-	private boolean watheextended$isRolePickerOpen() {
-		return RolePickerWidget.isOpen(this) || AddonModCompat.isGuesserPickerOpen();
-	}
+            for (ClickableWidget widget : watheextended$guesserWidgets) {
+                PlayerRowPagination.setPageVisibility(widget, false);
+            }
 
-	@Unique
-	private List<ClickableWidget> watheextended$collect(Class<?> type) {
-		if (type == null) {
-			return List.of();
-		}
-		List<ClickableWidget> widgets = new ArrayList<>();
-		for (Element element : this.children()) {
-			if (type.isInstance(element) && element instanceof ClickableWidget widget) {
-				if (widget instanceof PlayerPickerTarget target) {
-					boolean available = target.watheextended$isAvailableTarget();
+            for (Element child : this.children()) {
+                if (child instanceof ClickableWidget widget && PlayerRowPagination.isPageButton(widget)) {
+                    widget.visible = false;
+                }
+            }
+        }
+    }
 
-					if (widget.active != available) {
-						widget.active = available;
-						PlayerRowPagination.resetWidgetVisibility(widget, available);
-					}
+    @Unique
+    private boolean watheextended$isRolePickerOpen() {
+        return RolePickerWidget.isOpen(this) || AddonModCompat.isGuesserPickerOpen();
+    }
 
-					if (!available) {
-						continue;
-					}
-				}
-				widgets.add(widget);
-			}
-		}
-		return widgets;
-	}
+    @Unique
+    private void watheextended$collectWidgets() {
+        watheextended$morphlingWidgets = new ArrayList<>();
+        watheextended$swapperWidgets = new ArrayList<>();
+        watheextended$voodooWidgets = new ArrayList<>();
+        watheextended$guesserWidgets = new ArrayList<>();
+        watheextended$judgeWidgets = new ArrayList<>();
+        watheextended$bodymakerWidgets = new ArrayList<>();
+        watheextended$bodymakerReasonWidgets = new ArrayList<>();
 
-	@Unique
-	private static ClickableWidget watheextended$firstVisible(List<ClickableWidget> widgets) {
-		for (ClickableWidget widget : widgets) {
-			if (widget.visible) {
-				return widget;
-			}
-		}
-		return null;
-	}
+        for (Element element : this.children()) {
+            if (!(element instanceof ClickableWidget widget)) continue;
+            List<ClickableWidget> destination = watheextended$widgetGroup(widget);
+            if (destination == null) continue;
 
-	@Unique
-	private int watheextended$roleColor() {
-		AssignedRole.Assigned role = this.client.player == null ? null : AssignedRole.getRole(this.client.player);
-		return role == null ? 0xFFFFFF : role.color();
-	}
+            if (widget instanceof PlayerPickerTarget target) {
+                boolean available = target.watheextended$isAvailableTarget();
+                if (widget.active != available) {
+                    widget.active = available;
+                    PlayerRowPagination.resetWidgetVisibility(widget, available);
+                }
+                if (!available) continue;
+            }
+            destination.add(widget);
+        }
 
-	@Unique
-	private void watheextended$drawLabels(DrawContext context) {
-		if (watheextended$isRolePickerOpen()) {
-			return;
-		}
+    }
 
-		int color = watheextended$roleColor();
-		watheextended$pagination.setControlsColor(color);
+    @Unique
+    private List<ClickableWidget> watheextended$widgetGroup(ClickableWidget widget) {
+        if (AddonModCompat.MORPHLING_WIDGET != null && AddonModCompat.MORPHLING_WIDGET.isInstance(widget)) return watheextended$morphlingWidgets;
+        if (AddonModCompat.SWAPPER_WIDGET != null && AddonModCompat.SWAPPER_WIDGET.isInstance(widget)) return watheextended$swapperWidgets;
+        if (AddonModCompat.VOODOO_WIDGET != null && AddonModCompat.VOODOO_WIDGET.isInstance(widget)) return watheextended$voodooWidgets;
+        if (AddonModCompat.GUESSER_WIDGET != null && AddonModCompat.GUESSER_WIDGET.isInstance(widget)) return watheextended$guesserWidgets;
+        if (AddonModCompat.JUDGE_WIDGET != null && AddonModCompat.JUDGE_WIDGET.isInstance(widget)) return watheextended$judgeWidgets;
+        if (AddonModCompat.BODYMAKER_WIDGET != null && AddonModCompat.BODYMAKER_WIDGET.isInstance(widget)) return watheextended$bodymakerWidgets;
+        if (AddonModCompat.BODYMAKER_REASON_WIDGET != null && AddonModCompat.BODYMAKER_REASON_WIDGET.isInstance(widget)) return watheextended$bodymakerReasonWidgets;
+        return null;
+    }
 
-		watheextended$drawLabel(context,
-								watheextended$morphlingWidgets,
-								"gui.watheextended.inventory.morphling.morph",
-								color);
-		watheextended$drawLabel(context,
-								watheextended$swapperWidgets,
-								"gui.watheextended.inventory.swapper.swap",
-								color);
-		watheextended$drawLabel(context,
-								watheextended$judgeWidgets,
-								"gui.watheextended.inventory.judge.judgement",
-								color);
-		watheextended$drawLabel(context,
-								watheextended$bodymakerWidgets,
-								"gui.watheextended.inventory.bodymaker.select",
-								color);
-		watheextended$drawLabel(context,
-								watheextended$bodymakerReasonWidgets,
-								"gui.watheextended.inventory.bodymaker.reason",
-								color);
-		watheextended$drawLabel(context,
-								watheextended$voodooWidgets,
-								AddonModCompat.voodooHasTarget(this.client.player)
-										? "hud.voodoo.player_deaths_only" : "gui.watheextended.inventory.voodoo.doll",
-								color);
-	}
+    @Unique
+    private static ClickableWidget watheextended$firstVisible(List<ClickableWidget> widgets) {
+        for (ClickableWidget widget : widgets) {
+            if (widget.visible) {
+                return widget;
+            }
+        }
+        return null;
+    }
 
-	@Unique
-	private void watheextended$drawLabel(DrawContext context, List<ClickableWidget> widgets, String translationKey, int color) {
-		ClickableWidget first = watheextended$firstVisible(widgets);
-		if (first == null) {
-			return;
-		}
+    @Unique
+    private int watheextended$roleColor() {
+        var role = this.client.player == null ? null : AssignedRole.findRole(this.client.player).orElse(null);
+        return role == null ? 0xFFFFFF : role.color();
+    }
 
-		Text label = Text.translatable(translationKey);
-		int labelX = this.width / 2 - this.textRenderer.getWidth(label) / 2;
-		int labelY = first.getY() - this.textRenderer.fontHeight - 12;
-		context.drawText(this.textRenderer, label, labelX, labelY, color, true);
-	}
+    @Unique
+    private void watheextended$drawLabels(DrawContext context) {
+        if (watheextended$isRolePickerOpen()) {
+            return;
+        }
+
+        int color = watheextended$roleColor();
+        watheextended$pagination.setControlsColor(color);
+
+        watheextended$drawLabel(context,
+                watheextended$morphlingWidgets,
+                "gui.watheextended.inventory.morphling.morph",
+                color);
+
+        watheextended$drawLabel(context,
+                watheextended$swapperWidgets,
+                "gui.watheextended.inventory.swapper.swap",
+                color);
+
+        watheextended$drawLabel(context,
+                watheextended$judgeWidgets,
+                "gui.watheextended.inventory.judge.judgement",
+                color);
+
+        watheextended$drawLabel(context,
+                watheextended$bodymakerWidgets,
+                "gui.watheextended.inventory.bodymaker.select",
+                color);
+
+        watheextended$drawLabel(context,
+                watheextended$bodymakerReasonWidgets,
+                "gui.watheextended.inventory.bodymaker.reason",
+                color);
+
+        watheextended$drawLabel(context,
+                watheextended$voodooWidgets,
+                AddonModCompat.voodooHasTarget(this.client.player)
+                        ? "hud.voodoo.player_deaths_only"
+                        : "gui.watheextended.inventory.voodoo.doll",
+                color);
+    }
+
+    @Unique
+    private void watheextended$drawLabel(DrawContext context, List<ClickableWidget> widgets, String translationKey, int color) {
+        ClickableWidget first = watheextended$firstVisible(widgets);
+        if (first == null) {
+            return;
+        }
+
+        Text label = Text.translatable(translationKey);
+        int labelX = this.width / 2 - this.textRenderer.getWidth(label) / 2;
+        int labelY = first.getY() - this.textRenderer.fontHeight - 12;
+        context.drawText(this.textRenderer, label, labelX, labelY, color, true);
+    }
 }

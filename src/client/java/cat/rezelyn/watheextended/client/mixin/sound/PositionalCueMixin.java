@@ -18,6 +18,7 @@ import java.util.function.Consumer;
 
 @Mixin(SoundSystem.class)
 public abstract class PositionalCueMixin {
+
     @Unique
     private static final Set<Identifier> watheextended$audioCues = Set.of(
             Identifier.of("watheextended", "guidebook.open"),
@@ -31,9 +32,10 @@ public abstract class PositionalCueMixin {
 
     @ModifyArg(method = "play(Lnet/minecraft/client/sound/SoundInstance;)V", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/sound/Channel$SourceManager;run(Ljava/util/function/Consumer;)V"))
-    private Consumer<Source> watheextended$spatializeWorldCue(Consumer<Source> configure,
-                                                              @Local(argsOnly = true) SoundInstance sound) {
+            target = "Lnet/minecraft/client/sound/Channel$SourceManager;run(Ljava/util/function/Consumer;)V")
+    )
+
+    private Consumer<Source> watheextended$spatializeWorldCue(Consumer<Source> configure, @Local(argsOnly = true) SoundInstance sound) {
         if (sound.isRelative()
                 || sound.getAttenuationType()
                 != SoundInstance.AttenuationType.LINEAR
@@ -43,8 +45,7 @@ public abstract class PositionalCueMixin {
         return source -> {
             configure.accept(source);
             if (AL.getCapabilities().AL_SOFT_source_spatialize) {
-                AL10.alSourcei(((SourceAccessor) source).watheextended$getPointer(),
-                        SOFTSourceSpatialize.AL_SOURCE_SPATIALIZE_SOFT, AL10.AL_TRUE);
+                AL10.alSourcei(((SourceAccessor) source).watheextended$getPointer(), SOFTSourceSpatialize.AL_SOURCE_SPATIALIZE_SOFT, AL10.AL_TRUE);
             }
         };
     }

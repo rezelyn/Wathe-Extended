@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(KeyBinding.class)
 public abstract class AbilityKeyMixin {
+
     @Inject(method = "onKeyPressed", at = @At("HEAD"))
     private static void watheextended$pickpocket(InputUtil.Key key, CallbackInfo ci) {
         AbilityClient.onPress(key);

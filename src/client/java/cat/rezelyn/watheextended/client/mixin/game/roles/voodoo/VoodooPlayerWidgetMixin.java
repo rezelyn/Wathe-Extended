@@ -12,14 +12,15 @@ import java.util.UUID;
 
 @Mixin(VoodooPlayerWidget.class)
 public abstract class VoodooPlayerWidgetMixin implements PlayerPickerTarget {
-	@Shadow(remap = false)
-	@Final
-	public UUID targetUUID;
 
-	@Override
-	public boolean watheextended$isAvailableTarget() {
-		var network = MinecraftClient.getInstance().getNetworkHandler();
-		var entry = network == null ? null : network.getPlayerListEntry(targetUUID);
-		return entry != null && entry.getGameMode() != GameMode.SPECTATOR;
-	}
+    @Shadow(remap = false)
+    @Final
+    public UUID targetUUID;
+
+    @Override
+    public boolean watheextended$isAvailableTarget() {
+        var network = MinecraftClient.getInstance().getNetworkHandler();
+        var entry = network == null ? null : network.getPlayerListEntry(targetUUID);
+        return entry != null && entry.getGameMode() != GameMode.SPECTATOR;
+    }
 }

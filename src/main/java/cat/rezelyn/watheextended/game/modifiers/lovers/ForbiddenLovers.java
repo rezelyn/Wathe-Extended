@@ -23,13 +23,11 @@ public final class ForbiddenLovers {
         return announcing.get() == first;
     }
 
-    public static void assignPair(ServerPlayerEntity first, List<ServerPlayerEntity> players,
-                                  GameWorldComponent game, WorldModifierComponent modifiers, Modifier lovers) {
+    public static void assignPair(ServerPlayerEntity first, List<ServerPlayerEntity> players, GameWorldComponent game, WorldModifierComponent modifiers, Modifier lovers) {
         if (game.getRole(first) == null) return;
         boolean innocent = game.isInnocent(first);
-        List<ServerPlayerEntity> partners = players.stream()
-                .filter(player -> game.getRole(player) != null && game.isInnocent(player) != innocent)
-                .toList();
+        List<ServerPlayerEntity> partners = players.stream().filter(player -> game.getRole(player)
+                != null && game.isInnocent(player) != innocent).toList();
 
         if (partners.isEmpty()) return;
 
@@ -46,6 +44,7 @@ public final class ForbiddenLovers {
 
         PlayerEntity previous = announcing.get();
         announcing.set(first);
+
         try {
             ModifierAssigned.EVENT.invoker().assignModifier(first, lovers);
         } finally {

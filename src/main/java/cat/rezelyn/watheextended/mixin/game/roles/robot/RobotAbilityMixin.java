@@ -16,12 +16,10 @@ public class RobotAbilityMixin {
     @Redirect(method = "register", at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"),
-            require = 1)
-    private static void watheextended$playRobotSound(PlayerEntity player,
-                                                     SoundEvent sound,
-                                                     SoundCategory category,
-                                                     float volume,
-                                                     float pitch) {
+            require = 1
+    )
+
+    private static void watheextended$playRobotSound(PlayerEntity player, SoundEvent sound, SoundCategory category, float volume, float pitch) {
         AbilityCue.ROBOT.play(player, sound, category, pitch);
     }
 }

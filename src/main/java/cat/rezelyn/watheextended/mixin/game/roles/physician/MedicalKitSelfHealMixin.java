@@ -2,7 +2,6 @@ package cat.rezelyn.watheextended.mixin.game.roles.physician;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.SoundPlayer;
-import cat.rezelyn.watheextended.network.ConfigSettings;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import net.minecraft.entity.LivingEntity;
@@ -28,74 +27,80 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MedicalKitItem.class)
 public abstract class MedicalKitSelfHealMixin extends Item {
-	protected MedicalKitSelfHealMixin(Settings settings) {
-		super(settings);
-	}
 
-	@Override
-	public TypedActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
-		return new TypedActionResult<>(watheextended$selfHeal(player), player.getStackInHand(hand));
-	}
+    protected MedicalKitSelfHealMixin(Settings settings) {
+        super(settings);
+    }
 
-	@Inject(method = "useOnEntity", at = @At("HEAD"), cancellable = true)
-	private void watheextended$selfHealWhileTargeting(ItemStack stack,
-													  PlayerEntity player,
-													  LivingEntity target,
-													  Hand hand,
-													  CallbackInfoReturnable<ActionResult> cir) {
-		ActionResult result = watheextended$selfHeal(player);
-		if (result != ActionResult.PASS) {
-			cir.setReturnValue(result);
-		}
-	}
+    @Override
+    public TypedActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
+        return new TypedActionResult<>(watheextended$selfHeal(player), player.getStackInHand(hand));
+    }
 
-	@Unique
-	private ActionResult watheextended$selfHeal(PlayerEntity player) {
-		World world = player.getWorld();
-		if (!player.isSneaking()) {
-			return ActionResult.PASS;
-		}
+    @Inject(method = "useOnEntity", at = @At("HEAD"), cancellable = true)
+    private void watheextended$selfHealWhileTargeting(ItemStack stack,
+                                                      PlayerEntity player,
+                                                      LivingEntity target,
+                                                      Hand hand,
+                                                      CallbackInfoReturnable<ActionResult> cir) {
+        ActionResult result = watheextended$selfHeal(player);
+        if (result != ActionResult.PASS) {
+            cir.setReturnValue(result);
+        }
+    }
 
-		boolean enabled = world.isClient ? ConfigSettings.KINSWATHE_PHYSICIAN_SELF_HEAL.get() : WatheExtendedServerConfig.physicianSelfHeal;
-		if (!enabled || !GameWorldComponent.KEY.get(world).isRole(player, KinsWatheRoles.PHYSICIAN)) {
-			return ActionResult.PASS;
-		}
+    @Unique
+    private ActionResult watheextended$selfHeal(PlayerEntity player) {
+        World world = player.getWorld();
+        if (!player.isSneaking()) {
+            return ActionResult.PASS;
+        }
 
-		if (!player.isAlive() || player.isSpectator() || player.getItemCooldownManager().isCoolingDown(this)) {
-			return ActionResult.FAIL;
-		}
+        boolean enabled = world.isClient
+                ? WatheExtendedServerConfig.KINSWATHE_PHYSICIAN_SELF_HEAL.clientValue()
+                : WatheExtendedServerConfig.KINSWATHE_PHYSICIAN_SELF_HEAL.serverValue();
 
-		var poison = PlayerPoisonComponent.KEY.get(player);
-		if (poison.poisonTicks <= 0) {
-			return ActionResult.FAIL;
-		}
+        if (!enabled || !GameWorldComponent.KEY.get(world).isRole(player, KinsWatheRoles.PHYSICIAN)) {
+            return ActionResult.PASS;
+        }
 
-		if (world.isClient) {
-			return ActionResult.CONSUME;
-		}
+        if (!player.isAlive() || player.isSpectator() || player.getItemCooldownManager().isCoolingDown(this)) {
+            return ActionResult.FAIL;
+        }
 
-		poison.poisoner = null;
-		poison.reset();
-		int ticks = (int) Math.clamp(WatheExtendedServerConfig.medicalKitCooldown * 40L, 0, Integer.MAX_VALUE);
-		if (ticks > 0) {
-			player.getItemCooldownManager().set(this, ticks);
-		}
+        var poison = PlayerPoisonComponent.KEY.get(player);
+        if (poison.poisonTicks <= 0) {
+            return ActionResult.FAIL;
+        }
 
-		player.sendMessage(Text.translatable("tip.kinswathe.physician.medical_kit").formatted(Formatting.GREEN), true);
-		watheextended$playHealSound(player);
+        if (world.isClient) {
+            return ActionResult.CONSUME;
+        }
 
-		return ActionResult.SUCCESS;
-	}
+        poison.poisoner = null;
+        poison.reset();
+        int ticks = (int) Math.clamp(WatheExtendedServerConfig.MEDICAL_KIT_COOLDOWN.serverValue() * 40L, 0, Integer.MAX_VALUE);
+        if (ticks > 0) {
+            player.getItemCooldownManager().set(this, ticks);
+        }
 
-	@Redirect(method = "useOnEntity", at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/entity/player/PlayerEntity;playSound(Lnet/minecraft/sound/SoundEvent;FF)V"))
-	private void watheextended$replaceHealSound(PlayerEntity patient, SoundEvent sound, float volume, float pitch) {
-		watheextended$playHealSound(patient);
-	}
+        player.sendMessage(Text.translatable("tip.kinswathe.physician.medical_kit").formatted(Formatting.GREEN), true);
+        watheextended$playHealSound(player);
 
-	@Unique
-	private static void watheextended$playHealSound(PlayerEntity patient) {
-		SoundPlayer.atEntity(patient, SoundEvents.ENTITY_HORSE_ARMOR, 0.5f, 1);
-	}
+        return ActionResult.SUCCESS;
+    }
+
+    @Redirect(method = "useOnEntity", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/player/PlayerEntity;playSound(Lnet/minecraft/sound/SoundEvent;FF)V")
+    )
+
+    private void watheextended$replaceHealSound(PlayerEntity player, SoundEvent sound, float volume, float pitch) {
+        watheextended$playHealSound(player);
+    }
+
+    @Unique
+    private static void watheextended$playHealSound(PlayerEntity player) {
+        SoundPlayer.atEntity(player, SoundEvents.ENTITY_HORSE_ARMOR, 0.5f, 1);
+    }
 }

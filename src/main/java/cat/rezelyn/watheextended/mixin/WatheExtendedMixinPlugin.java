@@ -1,6 +1,5 @@
 package cat.rezelyn.watheextended.mixin;
 
-import cat.rezelyn.watheextended.compat.sodium.SceneryCompat;
 import cat.rezelyn.watheextended.compat.sodium.VeilFluidCompat;
 import cat.rezelyn.watheextended.mixin.compat.LegacyWatheImportsMixin;
 import net.fabricmc.loader.api.FabricLoader;
@@ -25,144 +24,150 @@ import java.util.Set;
  *
  * <p>Legacy targets are registered through {@link LegacyWatheImportsMixin}
  *
- * <p>Mixin class names are matched by <em>suffix</em> (package-relative, e.g.{@code
- * game.AbilityCancelMixin}), so the sets below must be kept in sync with the mixin config JSON. A
- * mixin that is not listed in any set is always applied.
+ * <p>Each gate uses the package and entry from its mixin manifest. Mixins listed under
+ * multiple add-ons require all of them.
  */
 public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
 
     /**
      * Internal paths before Wathe {@code 1.4}
      */
-    private static final List<String> OLD_PAYLOADS = List.of(
+    private static final List<String> OLD_PATHS = List.of(
             // "dev/doctor4t/wathe/util/GunShootPayload",
             "dev/doctor4t/wathe/util/AnnounceWelcomePayload"
     );
 
     /**
-     * Corresponding internal paths since Wathe {@code 1.4}
+     * Internal paths since Wathe {@code 1.4}
      */
-    private static final List<String> NEW_PAYLOADS = List.of(
+    private static final List<String> NEW_PATHS = List.of(
             // "dev/doctor4t/wathe/network/GunShootPayload",
             "dev/doctor4t/wathe/network/AnnounceWelcomePayload"
     );
 
+    private static final String COMMON = "cat.rezelyn.watheextended.mixin.";
+    private static final String CLIENT = "cat.rezelyn.watheextended.client.mixin.";
+
     /**
-     * Mixins that need the Noelle's Roles add-on (mod id {@code noellesroles})
+     * Compatibility mixins
+     */
+    private static final String LEGACY_IMPORTS_MIXIN = COMMON + "compat.LegacyWatheImportsMixin";
+    private static final String VOICE_CHAT_MIXIN = COMMON + "compat.SpectatorVoiceGameModeMixin";
+
+    /**
+     * Mixins that require {@code noellesroles}
      */
     private static final Set<String> NOELLES_ROLES_MIXINS = Set.of(
-            "client.game.shop.BinglusShopMixin",
-            "client.fix.GraverobberCoronerHudMixin",
-            "client.game.roles.infected.InfectedInstinctMixin",
-            "client.game.roles.morphling.MorphlingHudMixin",
-            "client.game.roles.morphling.MorphlingActiveRowMixin",
-            "client.game.roles.swapper.SwapperHudMixin",
-            "client.game.roles.swapper.SwapperPlayerWidgetMixin",
-            "client.game.roles.voodoo.VoodooHudMixin",
-            "client.game.roles.voodoo.VoodooPlayerWidgetMixin",
-            "client.game.modifiers.guesser.GuesserRolePickerMixin",
-            "client.game.modifiers.guesser.GuesserSlotTextureMixin",
-            "client.game.roles.awesomebinglus.BinglusShopRendererMixin",
-            "client.game.roles.awesomebinglus.BinglusInstinctMixin",
-            "fix.InfectedNullGuardMixin",
-            "game.AbilityCancelMixin",
-            "game.AbilityDurationMixin",
-            "game.item.RoleMineSoundMixin",
-            "game.modifiers.CivilianGuesserMixin",
-            "game.mood.DepressedAbilityMixin",
-            "game.roles.jester.JesterGunshotMixin",
-            "game.roles.morphling.MorphlingCooldownMixin",
-            "game.roles.recaller.RecallerTeleportMixin",
-            "game.roles.swapper.SwapperTeleportMixin",
-            "game.roles.voodoo.VoodooTargetDeathMixin",
-            "game.shop.ShopEntryBinglusMixin"
+            CLIENT + "fix.GraverobberCoronerHudMixin",
+            CLIENT + "game.modifiers.guesser.GuesserRolePickerMixin",
+            CLIENT + "game.modifiers.guesser.GuesserSlotTextureMixin",
+            CLIENT + "game.roles.awesomebinglus.BinglusInstinctMixin",
+            CLIENT + "game.roles.awesomebinglus.BinglusShopRendererMixin",
+            CLIENT + "game.roles.infected.InfectedInstinctMixin",
+            CLIENT + "game.roles.morphling.MorphlingActiveRowMixin",
+            CLIENT + "game.roles.morphling.MorphlingHudMixin",
+            CLIENT + "game.roles.phantom.PhantomHudMixin",
+            CLIENT + "game.roles.physician.PhysicianInfectionHighlightMixin",
+            CLIENT + "game.roles.swapper.SwapperHudMixin",
+            CLIENT + "game.roles.swapper.SwapperPlayerWidgetMixin",
+            CLIENT + "game.roles.swapper.SwapperTextSuppressMixin",
+            CLIENT + "game.roles.voodoo.VoodooHudMixin",
+            CLIENT + "game.roles.voodoo.VoodooPlayerWidgetMixin",
+            CLIENT + "game.roles.voodoo.VoodooTextSuppressMixin",
+            CLIENT + "game.shop.BinglusShopMixin",
+            COMMON + "game.AbilityCancelMixin",
+            COMMON + "game.AbilityDurationMixin",
+            COMMON + "game.item.RoleMineSoundMixin",
+            COMMON + "game.modifiers.CivilianGuesserMixin",
+            COMMON + "game.mood.DepressedAbilityMixin",
+            COMMON + "game.roles.awesomebinglus.AwesomeBinglusShopMixin",
+            COMMON + "game.roles.jester.JesterGunshotMixin",
+            COMMON + "game.roles.morphling.MorphlingCooldownMixin",
+            COMMON + "game.roles.physician.PhysicianInfectionAlertMixin",
+            COMMON + "game.roles.recaller.RecallerTeleportMixin",
+            COMMON + "game.roles.swapper.SwapperTeleportMixin",
+            COMMON + "game.roles.voodoo.VoodooTargetDeathMixin"
     );
 
     /**
-     * Mixins that need the Starry Express add-on (mod id {@code starexpress})
+     * Mixins that require {@code starexpress}
      */
     private static final Set<String> STARRY_EXPRESS_MIXINS = Set.of(
-            "client.compat.GuidebookButtonMixin",
-            "game.item.TapeSoundMixin",
-            "game.mood.StarryExpressAbilityMixin",
-            "game.roles.starstruck.StarstruckAbilityMixin",
-            "game.roles.starstruck.StarstruckAbilityMixin$Component"
+            CLIENT + "item.TapeTooltipMixin",
+            CLIENT + "compat.starexpress.GuidebookButtonMixin",
+            COMMON + "game.item.TapeSoundMixin",
+            COMMON + "game.roles.starstruck.StarstruckAbilityMixin",
+            COMMON + "game.roles.starstruck.StarstruckAbilityMixin$Component"
     );
 
     /**
-     * Mixins that need the Stupid Express add-on (mod id {@code stupid_express})
+     * Mixins that require {@code stupid_express}
      */
     private static final Set<String> STUPID_EXPRESS_MIXINS = Set.of(
-            "client.game.roles.arsonist.ArsonistHudMixin",
-            "client.game.roles.necromancer.NecromancerHudMixin",
-            "fix.InitiateRemoteDeathMixin",
-            "fix.RevivalItemGivingMixin",
-            "game.item.ArsonistItemsUseMixin",
-            "game.item.ThiefItemRulesMixin",
-            "game.modifiers.ForbiddenLoversAssignmentMixin",
-            "game.modifiers.ForbiddenLoversResultMixin",
-            "game.modifiers.ForbiddenLoversWinMixin",
-            "game.modifiers.LoversPartnerMixin",
-            "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
-            "game.roles.amnesiac.AmnesiacKeepAliveMixin",
-            "game.roles.bodymaker.BodymakerCorpseRoleMixin",
-            "game.roles.arsonist.DousedPlayerNotificationMixin",
-            "game.roles.necromancer.RevivalChunkTrackingAccessor",
-            "game.roles.necromancer.RevivalCooldownMixin",
-            "game.roles.necromancer.RevivalEntityTrackerAccessor",
-            "game.roles.necromancer.RevivalTrackedPositionAccessor",
-            "game.roles.necromancer.RevivalVisibilityMixin"
+            CLIENT + "item.StupidExpressItemDescriptionMixin",
+            CLIENT + "game.roles.arsonist.ArsonistHudMixin",
+            CLIENT + "game.roles.necromancer.NecromancerHudMixin",
+            CLIENT + "keybinds.AbilityKeyMixin",
+            COMMON + "fix.InitiateRemoteDeathMixin",
+            COMMON + "fix.RevivalItemGivingMixin",
+            COMMON + "game.item.ArsonistItemsUseMixin",
+            COMMON + "game.item.ThiefItemRulesMixin",
+            COMMON + "game.modifiers.ForbiddenLoversAssignmentMixin",
+            COMMON + "game.modifiers.ForbiddenLoversResultMixin",
+            COMMON + "game.modifiers.ForbiddenLoversWinMixin",
+            COMMON + "game.modifiers.LoversPartnerMixin",
+            COMMON + "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
+            COMMON + "game.roles.amnesiac.AmnesiacKeepAliveMixin",
+            COMMON + "game.roles.arsonist.DousedPlayerNotificationMixin",
+            COMMON + "game.roles.bodymaker.BodymakerCorpseRoleMixin",
+            COMMON + "game.roles.necromancer.RevivalChunkTrackingAccessor",
+            COMMON + "game.roles.necromancer.RevivalCooldownMixin",
+            COMMON + "game.roles.necromancer.RevivalEntityTrackerAccessor",
+            COMMON + "game.roles.necromancer.RevivalTrackedPositionAccessor",
+            COMMON + "game.roles.necromancer.RevivalVisibilityMixin"
     );
 
     /**
-     * Mixins that need the Kin's Wathe add-on (mod id {@code kinswathe})
+     * Mixins that require {@code kinswathe}
      */
     private static final Set<String> KINS_WATHE_MIXINS = Set.of(
-            "client.hud.DreamImprintOverlayMixin",
-            "client.item.MedicalKitCooldownTooltipMixin",
-            "client.item.MedicalKitInputMixin",
-            "client.item.MedicalKitVisibilityMixin",
-            "client.game.roles.bodymaker.BodymakerRolePickerMixin",
-            "client.game.roles.detective.DetectiveAbilityKeyMixin",
-            "client.game.roles.detective.DetectiveUseMixin",
-            "client.game.roles.dreamer.DreamerInstinctMixin",
-            "client.game.roles.judge.JudgeHudMixin",
-            "client.game.roles.judge.JudgePickerTooltipMixin",
-            "client.game.roles.physician.PhysicianDeathReasonTextMixin",
-            "client.game.roles.physician.PhysicianInfectionHighlightMixin",
-            "game.item.CaptureDeviceSoundMixin",
-            "game.roles.bellringer.BellringerAbilityMixin",
-            "game.roles.hunter.HunterAbilityMixin",
-            "game.roles.cleaner.CleanerAbilityMixin",
-            "game.roles.cook.PanShotBlockMixin",
-            "game.mood.KinsBellringerAbilityMixin",
-            "game.mood.KinsDetectiveAbilityMixin",
-            "game.mood.KinsJudgeAbilityMixin",
-            "game.mood.KinsTechnicianPurchaseMixin",
-            "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
-            "game.roles.bodymaker.BodymakerCorpseRoleMixin",
-            "game.roles.dreamer.DreamImprintNotificationMixin",
-            "game.roles.dreamer.DreamerImprintRecoveryMixin",
-            "game.roles.dreamer.DreamerKillerConversionMixin",
-            "game.roles.jester.JesterGunshotMixin",
-            "game.roles.physician.MedicalKitSelfHealMixin",
-            "game.roles.physician.PhysicianInfectionAlertMixin",
-            "game.roles.robot.RobotAbilityMixin",
-            "game.shop.AddonsPlayerShopComponentMixin",
-            "keybinds.AddonsAbilityKeyMixin"
+            CLIENT + "item.KinsItemDescriptionMixin",
+            CLIENT + "game.roles.bodymaker.BodymakerRolePickerMixin",
+            CLIENT + "game.roles.detective.DetectiveUseMixin",
+            CLIENT + "game.roles.dreamer.DreamerInstinctMixin",
+            CLIENT + "game.roles.judge.JudgeHudMixin",
+            CLIENT + "game.roles.judge.JudgePickerTooltipMixin",
+            CLIENT + "game.roles.physician.PhysicianDeathReasonTextMixin",
+            CLIENT + "game.roles.physician.PhysicianInfectionHighlightMixin",
+            CLIENT + "item.MedicalKitCooldownTooltipMixin",
+            CLIENT + "item.MedicalKitInputMixin",
+            CLIENT + "item.MedicalKitVisibilityMixin",
+            CLIENT + "keybinds.AddonsAbilityKeyMixin",
+            COMMON + "game.item.CaptureDeviceSoundMixin",
+            COMMON + "game.mood.KinsDetectiveAbilityMixin",
+            COMMON + "game.mood.KinsJudgeAbilityMixin",
+            COMMON + "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
+            COMMON + "game.roles.bellringer.BellringerAbilityMixin",
+            COMMON + "game.roles.bodymaker.BodymakerCorpseRoleMixin",
+            COMMON + "game.roles.cleaner.CleanerAbilityMixin",
+            COMMON + "game.roles.cook.PanShotBlockMixin",
+            COMMON + "game.roles.dreamer.DreamImprintNotificationMixin",
+            COMMON + "game.roles.dreamer.DreamerImprintRecoveryMixin",
+            COMMON + "game.roles.dreamer.DreamerKillerConversionMixin",
+            COMMON + "game.roles.hunter.HunterAbilityMixin",
+            COMMON + "game.roles.jester.JesterGunshotMixin",
+            COMMON + "game.roles.physician.MedicalKitSelfHealMixin",
+            COMMON + "game.roles.physician.PhysicianInfectionAlertMixin",
+            COMMON + "game.roles.robot.RobotAbilityMixin",
+            COMMON + "game.shop.AddonsPlayerShopComponentMixin"
     );
 
     /**
-     * Mixins that need the Wathe Extra Items add-on (mod id {@code watheextraitems}
+     * Mixins that require {@code watheextraitems}
      */
     private static final Set<String> WATHE_EXTRA_ITEMS_MIXINS = Set.of(
-            "compat.ExtraItemsRoundStartMixin");
-
-    private static final String LEGACY_IMPORTS_MIXIN = "compat.LegacyWatheImportsMixin";
-
-    private static boolean matches(String mixinClassName, Set<String> suffixes) {
-        return suffixes.stream().anyMatch(mixinClassName::endsWith);
-    }
+            COMMON + "compat.ExtraItemsRoundStartMixin"
+    );
 
     /**
      * Decides whether a mixin should be applied, based on which add-ons are installed
@@ -178,31 +183,26 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         FabricLoader loader = FabricLoader.getInstance();
 
-        // dev environment only mixins
-        if (mixinClassName.contains(".client.mixin.dev.")) return loader.isDevelopmentEnvironment();
+        // Development environment mixins
+        if (mixinClassName.startsWith(CLIENT + "dev.")) return loader.isDevelopmentEnvironment();
 
-        if (mixinClassName.contains(".client.mixin.compat.sodium.")) {
-            if (mixinClassName.endsWith(".VeilFluidNormalMixin")) return VeilFluidCompat.REQUIRED;
-            if (!SceneryCompat.WATHE) return false;
-            if (mixinClassName.contains(".sodium.render.")) return SceneryCompat.SODIUM;
-            if (mixinClassName.endsWith(".VanillaSceneryMixin")) return !loader.isModLoaded("sodium");
-        }
-
-        if (mixinClassName.endsWith(".compat.SpectatorVoiceGameModeMixin"))
-            return loader.isModLoaded("voicechat");
-
-        if (matches(mixinClassName, NOELLES_ROLES_MIXINS) && !loader.isModLoaded("noellesroles"))
+        // Compatibility mixins
+        if (mixinClassName.equals(CLIENT + "compat.sodium.VeilFluidNormalMixin")) return VeilFluidCompat.REQUIRED;
+        if (mixinClassName.equals(VOICE_CHAT_MIXIN) && !loader.isModLoaded("voicechat"))
             return false;
-        if (matches(mixinClassName, STARRY_EXPRESS_MIXINS) && !loader.isModLoaded("starexpress"))
-            return false;
-        if (matches(mixinClassName, STUPID_EXPRESS_MIXINS) && !loader.isModLoaded("stupid_express"))
-            return false;
-        if (matches(mixinClassName, KINS_WATHE_MIXINS) && !loader.isModLoaded("kinswathe"))
-            return false;
-        if (matches(mixinClassName, WATHE_EXTRA_ITEMS_MIXINS) && !loader.isModLoaded("watheextraitems"))
+        if (mixinClassName.equals(LEGACY_IMPORTS_MIXIN) && !loader.isModLoaded("kinswathe"))
             return false;
 
-        if (mixinClassName.endsWith(LEGACY_IMPORTS_MIXIN) && !loader.isModLoaded("kinswathe"))
+        // Add-ons mixins
+        if (NOELLES_ROLES_MIXINS.contains(mixinClassName) && !loader.isModLoaded("noellesroles"))
+            return false;
+        if (STARRY_EXPRESS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("starexpress"))
+            return false;
+        if (STUPID_EXPRESS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("stupid_express"))
+            return false;
+        if (KINS_WATHE_MIXINS.contains(mixinClassName) && !loader.isModLoaded("kinswathe"))
+            return false;
+        if (WATHE_EXTRA_ITEMS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("watheextraitems"))
             return false;
 
         return true;
@@ -219,11 +219,6 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
-    }
-
-    @Override
-    public List<String> getMixins() {
-        return null;
     }
 
     @Override
@@ -253,9 +248,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      * @param mixinInfo       metadata of the applied mixin
      */
     @Override
-    public void postApply(
-            String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
-        if (mixinClassName.endsWith("game.roles.jester.JesterGunshotMixin")) patchJesterGunshotCheck(targetClass);
+    public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if (mixinClassName.equals(COMMON + "game.roles.jester.JesterGunshotMixin")) patchJesterGunshotCheck(targetClass);
         rewriteAnnotations(targetClass.visibleAnnotations);
         rewriteAnnotations(targetClass.invisibleAnnotations);
 
@@ -298,8 +292,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
                 .orElseThrow();
 
         for (MethodNode handler : targetClass.methods) {
-            if (!handler.name.endsWith("$noellesroles$jesterJest")
-                    && !handler.name.endsWith("$kinswathe$setJesterJest")) continue;
+            if (!handler.name.endsWith("$noellesroles$jesterJest") && !handler.name.endsWith("$kinswathe$setJesterJest")) continue;
 
             LabelNode proceed = new LabelNode();
             InsnList guard = new InsnList();
@@ -319,11 +312,9 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
         if (value == null) return null;
 
         String result = value;
-        for (int i = 0; i < OLD_PAYLOADS.size(); i++) {
-            result = result.replace(OLD_PAYLOADS.get(i), NEW_PAYLOADS.get(i));
-            result =
-                    result.replace(
-                            OLD_PAYLOADS.get(i).replace('/', '.'), NEW_PAYLOADS.get(i).replace('/', '.'));
+        for (int path = 0; path < OLD_PATHS.size(); path++) {
+            result = result.replace(OLD_PATHS.get(path), NEW_PATHS.get(path));
+            result = result.replace(OLD_PATHS.get(path).replace('/', '.'), NEW_PATHS.get(path).replace('/', '.'));
         }
 
         return result;
@@ -335,8 +326,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
         for (AnnotationNode annotation : annotations) {
             if (annotation.values == null) continue;
 
-            for (int i = 1; i < annotation.values.size(); i += 2) {
-                annotation.values.set(i, rewriteAnnotationValue(annotation.values.get(i)));
+            for (int value = 1; value < annotation.values.size(); value += 2) {
+                annotation.values.set(value, rewriteAnnotationValue(annotation.values.get(value)));
             }
         }
     }
@@ -350,10 +341,10 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
         }
 
         if (value instanceof List<?> values) {
-            for (int i = 0; i < values.size(); i++) {
+            for (int v = 0; v < values.size(); v++) {
                 @SuppressWarnings("unchecked")
                 List<Object> mutableValues = (List<Object>) values;
-                mutableValues.set(i, rewriteAnnotationValue(values.get(i)));
+                mutableValues.set(v, rewriteAnnotationValue(values.get(v)));
             }
             return value;
         }

@@ -17,7 +17,9 @@ public abstract class SwapperPlayerWidgetMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/entity/player/PlayerEntity;hasVehicle()Z",
 			remap = true),
-			remap = false)
+			remap = false
+    )
+
 	private static boolean watheextended$allowRidingPlayers(PlayerEntity player) {
 		return false;
 	}

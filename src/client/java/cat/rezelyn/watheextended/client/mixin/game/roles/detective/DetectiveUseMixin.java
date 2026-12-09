@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.client.mixin.game.roles.detective;
 
-import cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper;
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityConditions;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -16,31 +17,31 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(MinecraftClient.class)
 public class DetectiveUseMixin {
-  @Shadow private int itemUseCooldown;
 
-  @WrapWithCondition(
-      method = "handleInputEvents",
-      at =
-          @At(
-              value = "INVOKE",
-              target = "Lnet/minecraft/client/MinecraftClient;doItemUse()V",
-              ordinal = 0))
-  private boolean watheextended$investigateOnUse(MinecraftClient client) {
-    if (client.currentScreen != null || !AbilityConditions.canInvestigate(client)) return true;
+    @Shadow
+    private int itemUseCooldown;
 
-    // starry express tape tearing compat
-    if (ConfigHelper.isLoaded()
-        && ConfigHelper.getMuzzlerTapeTearCheckCount() > 0
-        && client.crosshairTarget instanceof EntityHitResult hit
-        && hit.getEntity() instanceof PlayerEntity target
-        && SilenceComponent.KEY.get(target).isSilenced()
-        && !SilenceComponent.KEY.get(client.player).isSilenced()
-        && !client.player.getMainHandStack().isOf(StarryExpressItems.TAPE)) {
-      return true;
+    @WrapWithCondition(method = "handleInputEvents", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/MinecraftClient;doItemUse()V",
+            ordinal = 0)
+    )
+
+    private boolean watheextended$investigateOnUse(MinecraftClient client) {
+        if (client.currentScreen != null || !AbilityConditions.canInvestigate(client)) return true;
+
+        if (isLoaded.StarExpress
+                && WatheExtendedServerConfig.STAREXPRESS_TAPE_TEAR_CHECK_COUNT.get() > 0
+                && client.crosshairTarget instanceof EntityHitResult hit
+                && hit.getEntity() instanceof PlayerEntity target
+                && SilenceComponent.KEY.get(target).isSilenced()
+                && !SilenceComponent.KEY.get(client.player).isSilenced()
+                && !client.player.getMainHandStack().isOf(StarryExpressItems.TAPE)) {
+            return true;
+        }
+
+        ClientPlayNetworking.send(new AbilityC2SPacket());
+        itemUseCooldown = 4;
+        return false;
     }
-
-    ClientPlayNetworking.send(new AbilityC2SPacket());
-    itemUseCooldown = 4;
-    return false;
-  }
 }

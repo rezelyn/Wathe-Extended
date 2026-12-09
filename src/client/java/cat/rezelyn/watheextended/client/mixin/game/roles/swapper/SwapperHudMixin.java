@@ -17,29 +17,30 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RoleNameRenderer.class)
 public class SwapperHudMixin {
-	@Inject(method = "renderHud", at = @At("TAIL"))
-	private static void watheextended$renderSwapTip(TextRenderer renderer,
-													ClientPlayerEntity player,
-													DrawContext context,
-													RenderTickCounter tickCounter,
-													CallbackInfo ci) {
 
-		MinecraftClient client = MinecraftClient.getInstance();
-		if (player != client.player || AbilityTip.isHidden(client)) {
-			return;
-		}
+    @Inject(method = "renderHud", at = @At("TAIL"))
+    private static void watheextended$renderSwapTip(TextRenderer renderer,
+                                                    ClientPlayerEntity player,
+                                                    DrawContext context,
+                                                    RenderTickCounter tickCounter,
+                                                    CallbackInfo ci) {
 
-		GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
-		if (game.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE || !game.isRole(player, Noellesroles.SWAPPER)) {
-			return;
-		}
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (player != client.player || AbilityTip.isHidden(client)) {
+            return;
+        }
 
-		String key = client.options.inventoryKey.getBoundKeyLocalizedText().getString();
-		int cooldown = AbilityPlayerComponent.KEY.get(player).cooldown;
-		if (cooldown > 0) {
-			AbilityTip.drawNotReady(context, renderer, AbilityTip.cooldown(String.valueOf(Math.ceilDiv(cooldown, 20))), key, 0xFFFFFF);
-		} else {
-			AbilityTip.draw(context, renderer, AbilityTip.ready(key, true), 0xFFFFFF);
-		}
-	}
+        GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
+        if (game.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE || !game.isRole(player, Noellesroles.SWAPPER)) {
+            return;
+        }
+
+        String key = client.options.inventoryKey.getBoundKeyLocalizedText().getString();
+        int cooldown = AbilityPlayerComponent.KEY.get(player).cooldown;
+        if (cooldown > 0) {
+            AbilityTip.drawNotReady(context, renderer, AbilityTip.cooldown(String.valueOf(Math.ceilDiv(cooldown, 20))), key, 0xFFFFFF);
+        } else {
+            AbilityTip.draw(context, renderer, AbilityTip.ready(key, true), 0xFFFFFF);
+        }
+    }
 }

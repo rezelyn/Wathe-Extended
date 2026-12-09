@@ -1,7 +1,5 @@
 package cat.rezelyn.watheextended.client.render.icon;
 
-import java.util.HashMap;
-import java.util.Map;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
@@ -15,195 +13,202 @@ import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public final class IconRenderer {
     private static final Identifier FONT = Identifier.of("watheextended", "inline_icons");
 
-	private static final int DEFAULT = 16;
-	private static final char ICON_8 = '\uE001', ICON_12 = '\uE002', ICON_16 = '\uE003';
-	private static final char ITEM_8 = '\uE004', ITEM_12 = '\uE005', ITEM_16 = '\uE006';
+    private static final int DEFAULT = 16;
+    private static final char ICON_8 = '\uE001', ICON_12 = '\uE002', ICON_16 = '\uE003';
+    private static final char ITEM_8 = '\uE004', ITEM_12 = '\uE005', ITEM_16 = '\uE006';
 
-	private static final Map<String, IconRenderer> ITEMS = new HashMap<>();
-	private static final Identifier ENABLED = Identifier.of("watheextended", "textures/gui/guidebook/sprites/enabled.png");
-	private static final Identifier DISABLED = Identifier.of("watheextended", "textures/gui/guidebook/sprites/disabled.png");
+    private static final Map<String, IconRenderer> ITEMS = new HashMap<>();
+    private static final Identifier ENABLED = Identifier.of("watheextended", "textures/gui/guidebook/sprites/enabled.png");
+    private static final Identifier DISABLED = Identifier.of("watheextended", "textures/gui/guidebook/sprites/disabled.png");
 
-	private final ItemStack stack;
-	private final Identifier spriteId;
-	private final int size;
+    private final ItemStack stack;
+    private final Identifier spriteId;
+    private final int size;
 
-	private IconRenderer(ItemStack stack, Identifier spriteId, int size) {
-		this.stack = stack;
-		this.spriteId = spriteId;
-		this.size = size;
-	}
+    private IconRenderer(ItemStack stack, Identifier spriteId, int size) {
+        this.stack = stack;
+        this.spriteId = spriteId;
+        this.size = size;
+    }
 
-	public static IconRenderer Item(Identifier id) {
-		return Item(Registries.ITEM.getOrEmpty(id).map(Item::getDefaultStack).orElse(ItemStack.EMPTY));
-	}
+    public static IconRenderer Item(Identifier id) {
+        return Item(Registries.ITEM.getOrEmpty(id).map(Item::getDefaultStack).orElse(ItemStack.EMPTY));
+    }
 
-	public static IconRenderer Item(ItemStack stack) {
-		return new IconRenderer(stack.copy(), null, DEFAULT);
-	}
+    public static IconRenderer Item(ItemStack stack) {
+        return new IconRenderer(stack.copy(), null, DEFAULT);
+    }
 
-	public static IconRenderer sprite(Identifier id) {
-		return sprite(id, DEFAULT);
-	}
+    public static IconRenderer sprite(Identifier id) {
+        return sprite(id, DEFAULT);
+    }
 
-	public static IconRenderer sprite(Identifier id, int size) {
-		return new IconRenderer(ItemStack.EMPTY, id, size);
-	}
+    public static IconRenderer sprite(Identifier id, int size) {
+        return new IconRenderer(ItemStack.EMPTY, id, size);
+    }
 
-	public int size() {
-		return size;
-	}
+    public int size() {
+        return size;
+    }
 
-	public boolean isAvailable() {
-		if (spriteId == null) {
-			return !stack.isEmpty();
-		}
+    public boolean isAvailable() {
+        if (spriteId == null) {
+            return !stack.isEmpty();
+        }
 
-		var sprite = MinecraftClient.getInstance().getGuiAtlasManager().getSprite(spriteId);
-		return !sprite.getContents().getId().equals(MissingSprite.getMissingSpriteId());
-	}
+        var sprite = MinecraftClient.getInstance().getGuiAtlasManager().getSprite(spriteId);
+        return !sprite.getContents().getId().equals(MissingSprite.getMissingSpriteId());
+    }
 
-	public void draw(DrawContext context, int x, int y) {
-		if (!isAvailable()) {
-			return;
-		}
-		if (spriteId == null) {
-			drawItem(context, stack, x, y, DEFAULT);
-		} else {
-			context.drawGuiTexture(spriteId, x, y, size, size);
-		}
-	}
+    public void draw(DrawContext context, int x, int y) {
+        if (!isAvailable()) {
+            return;
+        }
 
-	public static void drawTexture(DrawContext context, Identifier texture, int x, int y, int width, int height) {
-		context.drawTexture(texture, x, y, 0, 0, width, height, width, height);
-	}
+        if (spriteId == null) {
+            drawItem(context, stack, x, y, DEFAULT);
+        } else {
+            context.drawGuiTexture(spriteId, x, y, size, size);
+        }
+    }
 
-	public static void drawItem(DrawContext context, ItemStack stack, int x, int y, int size) {
-		if (size == DEFAULT) {
-			context.drawItem(stack, x, y);
-			return;
-		}
+    public static void drawTexture(DrawContext context, Identifier texture, int x, int y, int width, int height) {
+        context.drawTexture(texture, x, y, 0, 0, width, height, width, height);
+    }
 
-		if (size <= 0 || stack.isEmpty()) return;
+    public static void drawItem(DrawContext context, ItemStack stack, int x, int y, int size) {
+        if (size == DEFAULT) {
+            context.drawItem(stack, x, y);
+            return;
+        }
 
-		var matrices = context.getMatrices();
-		matrices.push();
+        if (size <= 0 || stack.isEmpty()) return;
 
-		try {
-			matrices.translate(x, y, 0);
-			float scale = (float) size / DEFAULT;
-			matrices.scale(scale, scale, 1);
-			context.drawItem(stack, 0, 0);
-		} finally {
-			matrices.pop();
-		}
-	}
+        var matrices = context.getMatrices();
+        matrices.push();
 
-	public static Text resolve(String name, String defaultItemNamespace) {
-		if ("enabled".equals(name) || "disabled".equals(name)) return Bool("enabled".equals(name));
+        try {
+            matrices.translate(x, y, 0);
+            float scale = (float) size / DEFAULT;
+            matrices.scale(scale, scale, 1);
+            context.drawItem(stack, 0, 0);
+        } finally {
+            matrices.pop();
+        }
+    }
 
-		Identifier id = Identifier.tryParse(name.contains(":") ? name : defaultItemNamespace + ":" + name);
-		if (id == null) return Glyph(name);
+    public static Text resolve(String name, String defaultItemNamespace) {
+        if ("enabled".equals(name) || "disabled".equals(name)) return Bool("enabled".equals(name));
 
-		return Registries.ITEM.getOrEmpty(id)
-				.map(item -> compactItem(item.getDefaultStack()))
-				.orElseGet(() -> Glyph(name));
-	}
+        Identifier id = Identifier.tryParse(name.contains(":") ? name : defaultItemNamespace + ":" + name);
+        if (id == null) return Glyph(name);
 
-	public static Text Glyph(String name) {
-		return IconGlyphs.get(name);
-	}
+        return Registries.ITEM.getOrEmpty(id).map(item -> compactItem(item.getDefaultStack())).orElseGet(() -> Glyph(name));
+    }
 
-	public static Text Item(String id, Text label) {
-		IconRenderer icon = ITEMS.computeIfAbsent(id, key -> IconRenderer.Item(Identifier.of(key)));
-		if (!icon.isAvailable()) {
-			return label;
-		}
+    public static Text Glyph(String name) {
+        return IconGlyphs.get(name);
+    }
 
-		return Text.empty().append(marker(ITEM_16, id)).append(" ").append(label);
-	}
+    public static Text Item(String id, Text label) {
+        IconRenderer icon = ITEMS.computeIfAbsent(id, key -> IconRenderer.Item(Identifier.of(key)));
+        if (!icon.isAvailable()) {
+            return label;
+        }
 
-	public static Text compactItem(ItemStack stack) {
-		if (stack.isEmpty()) return Text.empty();
-		var hover = new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackContent(stack));
-		return Text.literal(String.valueOf(ITEM_12))
-				.setStyle(Style.EMPTY.withFont(FONT).withHoverEvent(hover).withBold(false));
-	}
+        return Text.empty().append(marker(ITEM_16, id)).append(" ").append(label);
+    }
 
-	public static Text Bool(boolean enabled) {
-		var client = MinecraftClient.getInstance();
-		if (client.getResourceManager().getResource(enabled ? ENABLED : DISABLED).isEmpty()) {
-			return Text.translatable(enabled ? "options.on" : "options.off");
-		}
+    public static Text compactItem(ItemStack stack) {
+        if (stack.isEmpty()) return Text.empty();
+        var hover = new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackContent(stack));
+        return Text.literal(String.valueOf(ITEM_12)).setStyle(Style.EMPTY.withFont(FONT).withHoverEvent(hover).withBold(false));
+    }
 
-		return marker(statusMarker(client.textRenderer.fontHeight), enabled ? "on" : "off");
-	}
+    public static Text Bool(boolean enabled) {
+        var client = MinecraftClient.getInstance();
+        if (client.getResourceManager().getResource(enabled ? ENABLED : DISABLED).isEmpty()) {
+            return Text.translatable(enabled ? "options.on" : "options.off");
+        }
 
-	private static char statusMarker(int height) {
-		if (height >= 16) return ICON_16;
-		if (height >= 12) return ICON_12;
-		return ICON_8;
-	}
+        return marker(statusMarker(client.textRenderer.fontHeight), enabled ? "on" : "off");
+    }
 
-	/** Size the leading status icon before OreLib trims the title. */
-	public static Text fitHeader(Text title, int availableHeight) {
-		var spans = title.getSiblings();
-		if (spans.isEmpty()) return title;
-		Style style = spans.getFirst().getStyle();
-		if (!FONT.equals(style.getFont())) return title;
-		String state = style.getInsertion();
-		if (!"on".equals(state) && !"off".equals(state)) return title;
+    private static char statusMarker(int height) {
+        if (height >= 16) return ICON_16;
+        if (height >= 12) return ICON_12;
+        return ICON_8;
+    }
 
-		char code = statusMarker(availableHeight);
-		var fitted = title.copy();
-		fitted.getSiblings().set(0, marker(code, state));
-		return fitted;
-	}
+    /**
+     * Size the leading status icon before OreLib trims the title.
+     */
+    public static Text fitHeader(Text title, int availableHeight) {
+        var spans = title.getSiblings();
+        if (spans.isEmpty()) return title;
 
-	private static Text marker(char codePoint, String id) {
-		return Text.literal(String.valueOf(codePoint)).setStyle(Style.EMPTY.withFont(FONT).withInsertion(id).withBold(false));
-	}
+        Style style = spans.getFirst().getStyle();
+        if (!FONT.equals(style.getFont())) return title;
 
-	public static void drawInline(DrawContext context, TextRenderer renderer, OrderedText line, int x, int y) {
-		if (line.accept((index, style, code) -> !FONT.equals(style.getFont()))) {
-			return;
-		}
+        String state = style.getInsertion();
+        if (!"on".equals(state) && !"off".equals(state)) return title;
 
-		float[] offset = {0};
+        char code = statusMarker(availableHeight);
+        var fitted = title.copy();
+        fitted.getSiblings().set(0, marker(code, state));
+        return fitted;
+    }
 
-		line.accept((index, style, code) -> {
-			if (FONT.equals(style.getFont())) {
-				int left = x + Math.round(offset[0]);
-				if (code == ITEM_16) {
-					IconRenderer icon = ITEMS.get(style.getInsertion());
-					if (icon != null) icon.draw(context, left, y + (8 - icon.size()) / 2);
-				} else if (code == ITEM_12 && style.getHoverEvent() != null) {
-					var item = style.getHoverEvent().getValue(HoverEvent.Action.SHOW_ITEM);
-					if (item != null) drawItem(context, item.asStack(), left, y - 2, 12);
-				} else {
-					int size = switch (code) {
-						case ICON_8 -> 8;
-						case ICON_12 -> 12;
-						case ICON_16 -> 16;
-						default -> 0;
-					};
-					if (size > 0) drawStatus(context, "on".equals(style.getInsertion()), left, y, size);
-				}
-			}
+    private static Text marker(char codePoint, String id) {
+        return Text.literal(String.valueOf(codePoint)).setStyle(Style.EMPTY.withFont(FONT).withInsertion(id).withBold(false));
+    }
 
-			offset[0] += renderer.getTextHandler().getWidth(OrderedText.styled(code, style));
+    public static void drawInline(DrawContext context, TextRenderer renderer, OrderedText line, int x, int y) {
+        if (line.accept((index, style, code) -> !FONT.equals(style.getFont()))) {
+            return;
+        }
 
-			return true;
-		});
-	}
+        float[] offset = {0};
 
-	private static void drawStatus(DrawContext context, boolean enabled, int x, int y, int width) {
-		int sourceWidth = 12;
-		int sourceHeight = enabled ? 11 : 12;
-		int height = Math.round((float) width * sourceHeight / sourceWidth);
-		context.drawTexture(enabled ? ENABLED : DISABLED, x, y + (8 - height) / 2, width, height,
-				0f, 0f, sourceWidth, sourceHeight, sourceWidth, sourceHeight);
-	}
+        line.accept((index, style, code) -> {
+            if (FONT.equals(style.getFont())) {
+                int left = x + Math.round(offset[0]);
+
+                if (code == ITEM_16) {
+                    IconRenderer icon = ITEMS.get(style.getInsertion());
+                    if (icon != null) icon.draw(context, left, y + (8 - icon.size()) / 2);
+
+                } else if (code == ITEM_12 && style.getHoverEvent() != null) {
+                    var item = style.getHoverEvent().getValue(HoverEvent.Action.SHOW_ITEM);
+                    if (item != null) drawItem(context, item.asStack(), left, y - 2, 12);
+
+                } else {
+                    int size = switch (code) {
+                        case ICON_8 -> 8;
+                        case ICON_12 -> 12;
+                        case ICON_16 -> 16;
+                        default -> 0;
+                    };
+                    if (size > 0) drawStatus(context, "on".equals(style.getInsertion()), left, y, size);
+                }
+            }
+
+            offset[0] += renderer.getTextHandler().getWidth(OrderedText.styled(code, style));
+
+            return true;
+        });
+    }
+
+    private static void drawStatus(DrawContext context, boolean enabled, int x, int y, int width) {
+        int sourceWidth = 12;
+        int sourceHeight = enabled ? 11 : 12;
+        int height = Math.round((float) width * sourceHeight / sourceWidth);
+        context.drawTexture(enabled ? ENABLED : DISABLED, x, y + (8 - height) / 2, width, height, 0f, 0f, sourceWidth, sourceHeight, sourceWidth, sourceHeight);
+    }
 }

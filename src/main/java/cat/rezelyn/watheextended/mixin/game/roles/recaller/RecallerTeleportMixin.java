@@ -13,12 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "org.agmas.noellesroles.recaller.RecallerPlayerComponent", remap = false)
 public abstract class RecallerTeleportMixin {
 
-  @Shadow @Final private PlayerEntity player;
+    @Shadow
+    @Final
+    private PlayerEntity player;
 
-  @Inject(method = "teleport", at = @At("HEAD"), remap = false)
-  private void watheextended$stopRidingBeforeTeleport(CallbackInfo ci) {
-    if (player.hasVehicle()) {
-      player.stopRiding();
+    @Inject(method = "teleport", at = @At("HEAD"), remap = false)
+    private void watheextended$stopRidingBeforeTeleport(CallbackInfo ci) {
+        if (player.hasVehicle()) {
+            player.stopRiding();
+        }
     }
-  }
 }

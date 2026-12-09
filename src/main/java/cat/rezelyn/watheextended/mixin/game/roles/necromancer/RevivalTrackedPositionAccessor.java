@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(EntityTrackerEntry.class)
 public interface RevivalTrackedPositionAccessor {
-  @Accessor("trackedPos")
-  TrackedPosition watheextended$getTrackedPosition();
+
+    @Accessor("trackedPos")
+    TrackedPosition watheextended$getTrackedPosition();
 }

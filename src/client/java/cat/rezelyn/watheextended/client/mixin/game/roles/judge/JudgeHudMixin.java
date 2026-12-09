@@ -20,33 +20,37 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RoleNameRenderer.class)
 public class JudgeHudMixin {
-  @Inject(method = "renderHud", at = @At("TAIL"))
-  private static void watheextended$renderJudgementTip(
-      TextRenderer renderer, ClientPlayerEntity player, DrawContext context,
-      RenderTickCounter tickCounter, CallbackInfo ci) {
-    MinecraftClient client = MinecraftClient.getInstance();
-    if (player != client.player || AbilityTip.isHidden(client)) return;
-    GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
-    if (game.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE
-        || !game.isRole(player, KinsWatheRoles.JUDGE)) return;
 
-    if (AbilityConditions.isDisabledByMood(player, KinsWatheRoles.JUDGE)) {
-      AbilityTip.draw(context, renderer, AbilityTip.disabled(), 0xFFFFFF);
-      return;
-    }
+    @Inject(method = "renderHud", at = @At("TAIL"))
+    private static void watheextended$renderJudgementTip(TextRenderer renderer,
+                                                         ClientPlayerEntity player,
+                                                         DrawContext context,
+                                                         RenderTickCounter tickCounter,
+                                                         CallbackInfo ci) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (player != client.player || AbilityTip.isHidden(client)) return;
 
-    String key = client.options.inventoryKey.getBoundKeyLocalizedText().getString();
-    int cooldown = AbilityPlayerComponent.KEY.get(player).cooldown;
-    if (cooldown > 0) {
-      AbilityTip.drawNotReady(context, renderer,
-          AbilityTip.cooldown(String.valueOf(Math.ceilDiv(cooldown, 20))), key, 0xFFFFFF);
-      return;
+        GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
+        if (game.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE || !game.isRole(player, KinsWatheRoles.JUDGE)) return;
+
+        if (AbilityConditions.isDisabledByMood(player, KinsWatheRoles.JUDGE)) {
+            AbilityTip.draw(context, renderer, AbilityTip.disabled(), 0xFFFFFF);
+            return;
+        }
+
+        String key = client.options.inventoryKey.getBoundKeyLocalizedText().getString();
+        int cooldown = AbilityPlayerComponent.KEY.get(player).cooldown;
+        if (cooldown > 0) {
+            AbilityTip.drawNotReady(context, renderer, AbilityTip.cooldown(String.valueOf(Math.ceilDiv(cooldown, 20))), key, 0xFFFFFF);
+            return;
+        }
+
+        int price = ConfigWorldComponent.KEY.get(player.getWorld()).JudgeAbilityPrice;
+        if (PlayerShopComponent.KEY.get(player).balance < price) {
+            AbilityTip.drawNotReady(context, renderer, AbilityTip.price(String.valueOf(price)), key, 0xFFFFFF);
+            return;
+        }
+
+        AbilityTip.draw(context, renderer, AbilityTip.ready(key, true), 0xFFFFFF);
     }
-    int price = ConfigWorldComponent.KEY.get(player.getWorld()).JudgeAbilityPrice;
-    if (PlayerShopComponent.KEY.get(player).balance < price) {
-      AbilityTip.drawNotReady(context, renderer, AbilityTip.price(String.valueOf(price)), key, 0xFFFFFF);
-      return;
-    }
-    AbilityTip.draw(context, renderer, AbilityTip.ready(key, true), 0xFFFFFF);
-  }
 }

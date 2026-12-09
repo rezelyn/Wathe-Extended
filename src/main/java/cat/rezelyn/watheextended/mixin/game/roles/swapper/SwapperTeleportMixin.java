@@ -22,93 +22,82 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "org.agmas.noellesroles.Noellesroles", remap = false)
 public class SwapperTeleportMixin {
 
-  @Inject(method = "lambda$registerPackets$13", at = @At("HEAD"), remap = false)
-  private static void watheextended$stopRidingBeforeSwap(
-      SwapperC2SPacket packet, ServerPlayNetworking.Context context, CallbackInfo ci) {
-    World world = context.player().getWorld();
+    @Inject(method = "lambda$registerPackets$13", at = @At("HEAD"), remap = false)
+    private static void watheextended$stopRidingBeforeSwap(SwapperC2SPacket packet, ServerPlayNetworking.Context context, CallbackInfo ci) {
+        World world = context.player().getWorld();
 
-    if (!GameWorldComponent.KEY.get(world).isRole(context.player(), Noellesroles.SWAPPER)) {
-      return;
+        if (!GameWorldComponent.KEY.get(world).isRole(context.player(), Noellesroles.SWAPPER)) {
+            return;
+        }
+
+        PlayerEntity first = world.getPlayerByUuid(packet.player());
+        PlayerEntity second = world.getPlayerByUuid(packet.player2());
+
+        watheextended$stopRiding(first);
+        watheextended$stopRiding(second);
     }
 
-    PlayerEntity first = world.getPlayerByUuid(packet.player());
-    PlayerEntity second = world.getPlayerByUuid(packet.player2());
+    @Redirect(method = "lambda$registerPackets$13", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/World;isSpaceEmpty(Lnet/minecraft/entity/Entity;)Z"),
+            allow = 2,
+            remap = false
+    )
 
-    watheextended$stopRiding(first);
-    watheextended$stopRiding(second);
-  }
-
-  @Redirect(
-      method = "lambda$registerPackets$13",
-      at =
-          @At(
-              value = "INVOKE",
-              target = "Lnet/minecraft/world/World;isSpaceEmpty(Lnet/minecraft/entity/Entity;)Z"),
-      allow = 2,
-      remap = false)
-  private static boolean watheextended$allowSelectedPlayersToSwap(World world, Entity entity) {
-    if (entity instanceof PlayerEntity) {
-      return true;
+    private static boolean watheextended$allowSelectedPlayersToSwap(World world, Entity entity) {
+        if (entity instanceof PlayerEntity) {
+            return true;
+        }
+        return world.isSpaceEmpty(entity);
     }
-    return world.isSpaceEmpty(entity);
-  }
 
-  @Inject(
-      method = "lambda$registerPackets$13",
-      at =
-          @At(
-              value = "INVOKE",
-              ordinal = 0,
-              target =
-                  "Lnet/minecraft/entity/player/PlayerEntity;refreshPositionAfterTeleport(DDD)V"),
-      remap = false)
-  private static void watheextended$wakeSleepingPair(
-      SwapperC2SPacket packet,
-      ServerPlayNetworking.Context context,
-      CallbackInfo ci,
-      @Local(ordinal = 0) PlayerEntity first,
-      @Local(ordinal = 1) PlayerEntity second) {
-    if (first.isSleeping()) first.wakeUp(true, true);
-    if (second.isSleeping()) second.wakeUp(true, true);
-  }
+    @Inject(method = "lambda$registerPackets$13", at = @At(
+            value = "INVOKE",
+            ordinal = 0,
+            target = "Lnet/minecraft/entity/player/PlayerEntity;refreshPositionAfterTeleport(DDD)V"),
+            remap = false
+    )
 
-  @Redirect(
-      method = "lambda$registerPackets$13",
-      at =
-          @At(
-              value = "INVOKE",
-              target =
-                  "Lnet/minecraft/entity/player/PlayerEntity;refreshPositionAfterTeleport(DDD)V"),
-      require = 2,
-      allow = 2,
-      remap = false)
-  private static void watheextended$selectedPair(
-      PlayerEntity p,
-      double x,
-      double y,
-      double z,
-      SwapperC2SPacket packet,
-      ServerPlayNetworking.Context context,
-      @Local(ordinal = 0) Vec3d player2Origin,
-      @Local(ordinal = 1) Vec3d player1Origin) {
-    ServerPlayerEntity player = (ServerPlayerEntity) p;
-    boolean isPlayer1 = player.getUuid().equals(packet.player());
-    var pairUuid = isPlayer1 ? packet.player2() : packet.player();
-    var pair = player.getWorld().getPlayerByUuid(pairUuid);
-    if (pair != null
-        && pair != player
-        && ServerPlayNetworking.canSend(player, SwapperTeleportPayload.ID)) {
-      ServerPlayNetworking.send(
-          player,
-          new SwapperTeleportPayload(
-              pair.getId(), isPlayer1 ? player1Origin : player2Origin, new Vec3d(x, y, z)));
+    private static void watheextended$wakeSleepingPair(SwapperC2SPacket packet,
+                                                       ServerPlayNetworking.Context context,
+                                                       CallbackInfo ci,
+                                                       @Local(ordinal = 0) PlayerEntity first,
+                                                       @Local(ordinal = 1) PlayerEntity second) {
+        if (first.isSleeping()) first.wakeUp(true, true);
+        if (second.isSleeping()) second.wakeUp(true, true);
     }
-    player.networkHandler.requestTeleport(x, y, z, player.getYaw(), player.getPitch());
-  }
 
-  private static void watheextended$stopRiding(PlayerEntity player) {
-    if (player != null && player.hasVehicle()) {
-      player.stopRiding();
+    @Redirect(method = "lambda$registerPackets$13", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/player/PlayerEntity;refreshPositionAfterTeleport(DDD)V"),
+            require = 2,
+            allow = 2,
+            remap = false
+    )
+
+    private static void watheextended$selectedPair(PlayerEntity p,
+                                                   double x,
+                                                   double y,
+                                                   double z,
+                                                   SwapperC2SPacket packet,
+                                                   ServerPlayNetworking.Context context,
+                                                   @Local(ordinal = 0) Vec3d second,
+                                                   @Local(ordinal = 1) Vec3d first) {
+        ServerPlayerEntity player = (ServerPlayerEntity) p;
+        boolean isFirst = player.getUuid().equals(packet.player());
+        var pairUuid = isFirst ? packet.player2() : packet.player();
+        var pair = player.getWorld().getPlayerByUuid(pairUuid);
+        if (pair != null && pair != player && ServerPlayNetworking.canSend(player, SwapperTeleportPayload.ID)) {
+            ServerPlayNetworking.send(player, new SwapperTeleportPayload(
+                    pair.getId(), isFirst ? first : second, new Vec3d(x, y, z)));
+        }
+
+        player.networkHandler.requestTeleport(x, y, z, player.getYaw(), player.getPitch());
     }
-  }
+
+    private static void watheextended$stopRiding(PlayerEntity player) {
+        if (player != null && player.hasVehicle()) {
+            player.stopRiding();
+        }
+    }
 }

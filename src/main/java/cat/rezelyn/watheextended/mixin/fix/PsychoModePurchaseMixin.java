@@ -13,15 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PlayerShopComponent.class)
 public class PsychoModePurchaseMixin {
 
-	@Inject(method = "usePsychoMode", at = @At("HEAD"), cancellable = true)
-	private static void watheextended$cooldownAfterActivation(PlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
-		boolean activated = PlayerPsychoComponent.KEY.get(player).startPsycho();
-		if (activated) {
-			player.getItemCooldownManager()
-				  .set(WatheItems.PSYCHO_MODE,
-					   GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.PSYCHO_MODE, 0));
-		}
+    @Inject(method = "usePsychoMode", at = @At("HEAD"), cancellable = true)
+    private static void watheextended$cooldownAfterActivation(PlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
+        boolean activated = PlayerPsychoComponent.KEY.get(player).startPsycho();
+        if (activated) {
+            player.getItemCooldownManager().set(WatheItems.PSYCHO_MODE,
+                    GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.PSYCHO_MODE, 0));
+        }
 
-		cir.setReturnValue(activated);
-	}
+        cir.setReturnValue(activated);
+    }
 }

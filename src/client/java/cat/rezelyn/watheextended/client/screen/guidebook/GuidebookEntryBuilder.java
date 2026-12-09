@@ -1,8 +1,8 @@
 package cat.rezelyn.watheextended.client.screen.guidebook;
 
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.ModifiersDisplay;
 import cat.rezelyn.watheextended.api.RolesDisplay;
-import cat.rezelyn.watheextended.api.config.hml.ConfigHelper;
 import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
 import dev.doctor4t.wathe.api.WatheRoles;
 import net.minecraft.text.Text;
@@ -23,53 +23,18 @@ public final class GuidebookEntryBuilder {
             "secret_killer"
     );
 
-    private static final int HEADER_COLOR = 0x9B8B6B;
-    private static final int ENTRY_COLOR = 0x202020;
+    private static final int ENTRY_COLOR = 0x505050;
 
-    private static final List<GuideSection> GUIDE_SECTIONS =
-            List.of(
-                    new GuideSection(
-                            "gui.watheextended.guidebook.left_page.guide.section.overview",
-                            HEADER_COLOR,
-                            "question",
-                            List.of(
-                                    "overview",
-                                    "sides",
-                                    "round_flow",
-                                    "voice_chat",
-                                    "doors",
-                                    "coins",
-                                    "abilities",
-                                    "bodies")
-                    ),
+    private static final List<GuideSection> GUIDE_SECTIONS = List.of(
+            new GuideSection("gui.watheextended.guidebook.left_page.guide.section.overview", 0xFFFFFF, "question", List.of(
+                    "overview", "sides", "round_flow", "voice_chat", "doors", "coins", "abilities", "bodies")),
 
-                    new GuideSection(
-                            "gui.watheextended.guidebook.left_page.guide.section.civilians",
-                            WatheRoles.CIVILIAN.color(),
-                            "civilian",
-                            List.of(
-                                    "mood",
-                                    "vigilante",
-                                    "civilian_tips",
-                                    "poison_tip",
-                                    "shootouts")
-                    ),
+            new GuideSection("gui.watheextended.guidebook.left_page.guide.section.civilians", WatheRoles.CIVILIAN.color(), "civilian", List.of(
+                    "mood", "vigilante", "civilian_tips", "poison_tip", "shootouts")),
 
-                    new GuideSection(
-                            "gui.watheextended.guidebook.left_page.guide.section.killers",
-                            WatheRoles.KILLER.color(),
-                            "killer",
-                            List.of(
-                                    "instinct",
-                                    "killer_tips",
-                                    "knife_tip",
-                                    "lockpick_tip",
-                                    "grenade_tip",
-                                    "blackout_tip",
-                                    "psycho_tip",
-                                    "countering_grouping")
-                    )
-            );
+            new GuideSection("gui.watheextended.guidebook.left_page.guide.section.killers", WatheRoles.KILLER.color(), "killer", List.of(
+                    "instinct", "killer_tips", "knife_tip", "lockpick_tip", "grenade_tip", "blackout_tip", "psycho_tip", "countering_grouping"))
+    );
 
     private GuidebookEntryBuilder() {
     }
@@ -112,30 +77,14 @@ public final class GuidebookEntryBuilder {
                 }
             }
 
-            record Group(
-                    String headerKey,
-                    int headerColor,
-                    String iconName,
-                    List<RolesDisplay.RoleDisplay> entries) {
+            record Group(String headerKey, int headerColor, String iconName, List<RolesDisplay.RoleDisplay> entries) {
             }
 
-            List<Group> groups =
-                    List.of(
-                            new Group(
-                                    "gui.watheextended.guidebook.left_page.roles.side.killer",
-                                    WatheRoles.KILLER.color(),
-                                    "killer",
-                                    killers),
-                            new Group(
-                                    "gui.watheextended.guidebook.left_page.roles.side.civilian",
-                                    WatheRoles.CIVILIAN.color(),
-                                    "civilian",
-                                    innocents),
-                            new Group(
-                                    "gui.watheextended.guidebook.left_page.roles.side.neutral",
-                                    0xDE6F00,
-                                    "neutral",
-                                    neutrals));
+            List<Group> groups = List.of(
+                    new Group("gui.watheextended.guidebook.left_page.roles.side.killer", WatheRoles.KILLER.color(), "killer", killers),
+                    new Group("gui.watheextended.guidebook.left_page.roles.side.civilian", WatheRoles.CIVILIAN.color(), "civilian", innocents),
+                    new Group("gui.watheextended.guidebook.left_page.roles.side.neutral", 0xDE6F00, "neutral", neutrals)
+            );
 
             boolean first = true;
 
@@ -148,16 +97,14 @@ public final class GuidebookEntryBuilder {
                 int color = group.headerColor();
                 Text text = IconRenderer.Glyph(group.iconName())
                         .copy()
-                        .append(Text.literal(" ")
-                                .styled(style -> style.withFont(null).withColor(color)))
-                        .append(Text.translatable(group.headerKey())
-                                .styled(style -> style.withBold(true).withColor(color)));
+                        .append(Text.literal(" ").styled(style -> style.withFont(null).withColor(color)))
+                        .append(Text.translatable(group.headerKey()).styled(style -> style.withBold(true).withColor(color)));
 
                 list.add(GuidebookEntry.header(text, color));
                 for (RolesDisplay.RoleDisplay display : group.entries()) {
                     String descKey = "gui.watheextended.guidebook.role.desc." + display.id().replace(":", ".");
 
-                    boolean active = !ConfigHelper.getDisabledRoles().contains(display.id());
+                    boolean active = !WatheExtendedServerConfig.HML_DISABLED_ROLES.get().contains(display.id());
                     boolean killerSided = display.side() == RolesDisplay.Side.KILLER;
 
                     Text entryText = Text.empty()
@@ -165,15 +112,7 @@ public final class GuidebookEntryBuilder {
                             .append(" ")
                             .append(display.display().copy().styled(style -> style.withColor(display.color())));
 
-                    list.add(GuidebookEntry.entry(
-                            entryText,
-                            display.color(),
-                            display.id(),
-                            descKey,
-                            display.display(),
-                            active,
-                            killerSided)
-                    );
+                    list.add(GuidebookEntry.entry(entryText, display.color(), display.id(), descKey, display.display(), active, killerSided));
                 }
             }
         } catch (Throwable ignored) {
@@ -191,21 +130,14 @@ public final class GuidebookEntryBuilder {
                 if (isDenied(display.id())) continue;
 
                 String descKey = "gui.watheextended.guidebook.modifier.desc." + display.id().replace(":", ".");
-                boolean active = !ConfigHelper.getDisabledModifiers().contains(display.id());
+                boolean active = !WatheExtendedServerConfig.HML_DISABLED_MODIFIERS.get().contains(display.id());
 
                 Text text = Text.empty()
                         .append(IconRenderer.Bool(active))
                         .append(" ")
                         .append(display.display().copy().styled(style -> style.withColor(display.color())));
 
-                list.add(GuidebookEntry.entry(
-                        text,
-                        display.color(),
-                        display.id(),
-                        descKey,
-                        display.display(),
-                        active)
-                );
+                list.add(GuidebookEntry.entry(text, display.color(), display.id(), descKey, display.display(), active));
             }
         } catch (Throwable ignored) {
         }
@@ -225,10 +157,8 @@ public final class GuidebookEntryBuilder {
                 int color = section.headerColor();
                 Text header = IconRenderer.Glyph(section.iconName())
                         .copy()
-                        .append(Text.literal(" ")
-                                .styled(style -> style.withFont(null).withColor(color)))
-                        .append(Text.translatable(section.headerKey())
-                                .styled(style -> style.withBold(true).withColor(color)));
+                        .append(Text.literal(" ").styled(style -> style.withFont(null).withColor(color)))
+                        .append(Text.translatable(section.headerKey()).styled(style -> style.withBold(true).withColor(color)));
 
                 list.add(GuidebookEntry.header(header, color));
 
@@ -238,14 +168,7 @@ public final class GuidebookEntryBuilder {
 
                     Text text = title.copy().styled(style -> style.withColor(ENTRY_COLOR));
 
-                    list.add(GuidebookEntry.entry(
-                            text,
-                            ENTRY_COLOR,
-                            "guide:" + topic,
-                            descKey,
-                            title,
-                            true)
-                    );
+                    list.add(GuidebookEntry.entry(text, ENTRY_COLOR, "guide:" + topic, descKey, title, true));
                 }
             }
         } catch (Throwable ignored) {
@@ -253,7 +176,6 @@ public final class GuidebookEntryBuilder {
         return list;
     }
 
-    private record GuideSection(
-            String headerKey, int headerColor, String iconName, List<String> topics) {
+    private record GuideSection(String headerKey, int headerColor, String iconName, List<String> topics) {
     }
 }

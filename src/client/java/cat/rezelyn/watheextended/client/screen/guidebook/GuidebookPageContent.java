@@ -1,7 +1,8 @@
 package cat.rezelyn.watheextended.client.screen.guidebook;
 
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
-import cat.rezelyn.watheextended.network.ConfigSettings;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
@@ -10,10 +11,6 @@ import net.minecraft.util.Formatting;
 import java.util.ArrayList;
 import java.util.List;
 
-import static cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.getAllergicNothingChance;
-import static cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.getAllergicArmorChance;
-import static cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.getAllergicInstinctChance;
-import static cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.getAllergicPoisonChance;
 
 public final class GuidebookPageContent {
 
@@ -83,12 +80,12 @@ public final class GuidebookPageContent {
 
         if (!string.contains("?/?")) return string;
         try {
-            if (!cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.isLoaded()) return string;
+            if (!isLoaded.StarExpress) return string;
 
-            int nothing = getAllergicNothingChance();
-            int instinct = getAllergicInstinctChance();
-            int armor = getAllergicArmorChance();
-            int poison = getAllergicPoisonChance();
+            int nothing = WatheExtendedServerConfig.STAREXPRESS_NOTHING_CHANCE.get();
+            int instinct = WatheExtendedServerConfig.STAREXPRESS_INSTINCT_CHANCE.get();
+            int armor = WatheExtendedServerConfig.STAREXPRESS_ARMOR_CHANCE.get();
+            int poison = WatheExtendedServerConfig.STAREXPRESS_POISON_CHANCE.get();
             int total = nothing + instinct + armor + poison;
 
             string = replaceFirst(string, "?/?", nothing + "/" + total);
@@ -104,16 +101,16 @@ public final class GuidebookPageContent {
         if (id == null || !string.contains("%s")) return string;
         try {
             if (id.contains("introverted")) {
-                int crowdCount = ConfigSettings.INTROVERTED_CROWD_COUNT.get();
-                float crowdRange = ConfigSettings.INTROVERTED_CROWD_RANGE.get();
+                int crowdCount = WatheExtendedServerConfig.INTROVERTED_CROWD_COUNT.clientValue();
+                float crowdRange = WatheExtendedServerConfig.INTROVERTED_CROWD_RANGE.clientValue();
 
                 string = replaceFirst(string, "%s", String.valueOf(crowdCount));
                 string = replaceFirst(string, "%s", crowdRange == (int) crowdRange ? String.valueOf((int) crowdRange) : String.valueOf(crowdRange));
 
             } else if (id.contains("taxed")) {
-                int killThreshold = ConfigSettings.TAXED_KILL_THRESHOLD.get();
-                int killWindow = ConfigSettings.TAXED_KILL_WINDOW_SECONDS.get();
-                float reduction = ConfigSettings.TAXED_COIN_REDUCTION.get();
+                int killThreshold = WatheExtendedServerConfig.TAXED_KILL_THRESHOLD.clientValue();
+                int killWindow = WatheExtendedServerConfig.TAXED_KILL_WINDOW_SECONDS.clientValue();
+                float reduction = WatheExtendedServerConfig.TAXED_COIN_REDUCTION.clientValue();
                 int percent = Math.round(reduction * 100f);
 
                 string = replaceFirst(string, "%s", String.valueOf(killThreshold));
@@ -121,8 +118,8 @@ public final class GuidebookPageContent {
                 string = replaceFirst(string, "%s", String.valueOf(percent));
 
             } else if (id.contains("adaptive")) {
-                float penalty = ConfigSettings.ADAPTIVE_PENALTY_REDUCTION.get(0.25f);
-                float bonus = ConfigSettings.ADAPTIVE_BONUS_MULTIPLIER.get();
+                float penalty = WatheExtendedServerConfig.guidebookAdaptivePenalty();
+                float bonus = WatheExtendedServerConfig.ADAPTIVE_BONUS_MULTIPLIER.clientValue();
                 int penaltyPercent = Math.round((1f - penalty) * 100f);
                 int bonusPercent = Math.round(bonus * 100f);
 

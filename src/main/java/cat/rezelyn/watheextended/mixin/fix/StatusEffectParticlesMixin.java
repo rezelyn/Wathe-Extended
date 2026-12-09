@@ -8,8 +8,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(StatusEffectInstance.class)
 public class StatusEffectParticlesMixin {
-	@Inject(method = "shouldShowParticles", at = @At("HEAD"), cancellable = true)
-	private void watheextended$hideParticles(CallbackInfoReturnable<Boolean> cir) {
-		cir.setReturnValue(false);
-	}
+
+    @Inject(method = "shouldShowParticles", at = @At("HEAD"), cancellable = true)
+    private void watheextended$hideParticles(CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(false);
+    }
 }

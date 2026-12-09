@@ -5,12 +5,12 @@ import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.AbilityCue;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.game.mood.DepressedAbilityDisable;
+import cat.rezelyn.watheextended.index.WatheExtendedSounds;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.event.GameEvents;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
-import cat.rezelyn.watheextended.index.WatheExtendedSounds;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 public final class PickpocketAbility {
+
     private static final Map<ServerPlayerEntity, Boolean> lastInRange = new WeakHashMap<>();
 
     private PickpocketAbility() {
@@ -90,7 +91,7 @@ public final class PickpocketAbility {
     }
 
     private static boolean inRange(PlayerEntity player, PlayerEntity target) {
-        double range = Math.max(0, WatheExtendedServerConfig.avariciousMaxDistance);
+        double range = Math.max(0, WatheExtendedServerConfig.AVARICIOUS_MAX_DISTANCE.serverValue());
 
         return target != player && player.squaredDistanceTo(target) <= range * range;
     }
@@ -115,7 +116,7 @@ public final class PickpocketAbility {
 
     private static void startCooldown(PlayerEntity player) {
         var cooldown = AbilityCooldownComponent.KEY.get(player);
-        cooldown.setCooldown(Math.clamp(WatheExtendedServerConfig.avariciousAbilityCooldown, 0, Integer.MAX_VALUE / 20) * 20);
+        cooldown.setCooldown(Math.clamp(WatheExtendedServerConfig.AVARICIOUS_ABILITY_COOLDOWN.serverValue(), 0, Integer.MAX_VALUE / 20) * 20);
         cooldown.sync();
     }
 
@@ -144,8 +145,8 @@ public final class PickpocketAbility {
         if (alive * 3L <= starting) tier = 2;
         else if (alive * 3L <= starting * 2L) tier = 1;
 
-        double multiplier = 1d + tier * (double) Math.max(0f, WatheExtendedServerConfig.avariciousIncomeStep);
-        double coins = nearby * (double) Math.max(1, WatheExtendedServerConfig.avariciousBaseIncome) * multiplier;
+        double multiplier = 1d + tier * (double) Math.max(0f, WatheExtendedServerConfig.AVARICIOUS_INCOME_STEP.serverValue());
+        double coins = nearby * (double) Math.max(1, WatheExtendedServerConfig.AVARICIOUS_BASE_INCOME.serverValue()) * multiplier;
 
         var shop = PlayerShopComponent.KEY.get(player);
         int payout = (int) Math.clamp(Math.round(coins), 0L, (long) Integer.MAX_VALUE - Math.max(0, shop.balance));

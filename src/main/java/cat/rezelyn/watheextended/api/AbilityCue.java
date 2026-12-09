@@ -23,11 +23,11 @@ public enum AbilityCue {
     }
 
     public boolean isPublic() {
-        return WatheExtendedServerConfig.audibleAbilityCues.getOrDefault(role.toString(), true);
+        return WatheExtendedServerConfig.abilityCueEnabled(role);
     }
 
     public void play(PlayerEntity actor, SoundEvent sound, SoundCategory category, float pitch) {
-        if (WatheExtendedServerConfig.suppressAbilityVfxSfx || !(actor instanceof ServerPlayerEntity player)) return;
+        if (WatheExtendedServerConfig.SUPPRESS_ABILITY_VFX_SFX.serverValue() || !(actor instanceof ServerPlayerEntity player)) return;
 
         if (isPublic()) {
             SoundPlayer.atEntity(player, sound, category, SoundPlayer.ABILITY_VOLUME, pitch);

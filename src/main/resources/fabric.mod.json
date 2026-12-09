@@ -28,16 +28,11 @@
   "entrypoints": {
     "mixinsquared-adjuster": [
       "cat.rezelyn.watheextended.compat.AbilityHudLayerAdjuster",
-      "cat.rezelyn.watheextended.compat.InstinctInputAdjuster",
-      "cat.rezelyn.watheextended.compat.sodium.IrisMixinAdjuster"
+      "cat.rezelyn.watheextended.compat.InstinctInputAdjuster"
     ],
     "mixinsquared": [
       "cat.rezelyn.watheextended.compat.MixinCanceller",
-      "cat.rezelyn.watheextended.compat.sodium.SceneryCompat",
       "cat.rezelyn.watheextended.compat.sodium.VeilFluidCompat"
-    ],
-    "fabric-datagen": [
-      "cat.rezelyn.watheextended.client.WatheExtendedDataGenerator"
     ],
     "client": [
       "cat.rezelyn.watheextended.client.WatheExtendedClient"
@@ -67,7 +62,6 @@
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
-    "orelib": ">=${orelib_version}",
     "wathe": ">=${wathe_version}",
     "harpymodloader": ">=${harpymodloader_version}",
     "veil": ">=${veil_version}"

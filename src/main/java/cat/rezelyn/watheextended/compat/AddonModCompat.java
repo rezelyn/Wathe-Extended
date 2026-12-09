@@ -1,6 +1,6 @@
 package cat.rezelyn.watheextended.compat;
 
-import cat.rezelyn.watheextended.api.config.hml.ConfigHelper;
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
@@ -12,8 +12,8 @@ import java.lang.reflect.Field;
 import java.util.UUID;
 
 /**
- * Reflective bridge to optional role mods (Noelle's Roles, KinsWathe). Everything is resolved once,
- * anything that isn't installed is {@code null} / {@code false}
+ * Reflective bridge to optional add-ons mods. Everything is resolved once,
+ * anything that isn't installed is either {@code null} or {@code false}
  */
 public final class AddonModCompat {
 
@@ -48,7 +48,7 @@ public final class AddonModCompat {
             for (Role role : WatheRoles.ROLES) {
                 if (role.identifier().toString().equals(roleId)
                         && !Harpymodloader.SPECIAL_ROLES.contains(role)
-                        && !ConfigHelper.readDisabledRoles().contains(roleId)) {
+                        && !WatheExtendedServerConfig.disabledRolesOnServer().contains(roleId)) {
                     body.addCommandTag(TAG_PREFIX + roleId);
                     return;
                 }

@@ -12,17 +12,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = DefaultFluidRenderer.class, remap = false)
 public class VeilFluidNormalMixin {
-  @Inject(
-      method = "writeQuad",
-      at =
-          @At(
-              value = "INVOKE",
-              target =
-                  "Lnet/caffeinemc/mods/sodium/client/model/quad/ModelQuadView;sodium$getTexV(I)F"))
-  private void watheextended$writeFluidNormal(
-      CallbackInfo ci,
-      @Local(argsOnly = true) ModelQuadView quad,
-      @Local ChunkVertexEncoder.Vertex vertex) {
-    ((ChunkVertexEncoderVertexExtension) vertex).veil$setNormal(quad.sodium$getFaceNormal());
-  }
+
+    @Inject(method = "writeQuad", at = @At(
+            value = "INVOKE",
+            target = "Lnet/caffeinemc/mods/sodium/client/model/quad/ModelQuadView;sodium$getTexV(I)F")
+    )
+
+    private void watheextended$writeFluidNormal(
+            CallbackInfo ci,
+            @Local(argsOnly = true) ModelQuadView quad,
+            @Local ChunkVertexEncoder.Vertex vertex) {
+        ((ChunkVertexEncoderVertexExtension) vertex).veil$setNormal(quad.sodium$getFaceNormal());
+    }
 }

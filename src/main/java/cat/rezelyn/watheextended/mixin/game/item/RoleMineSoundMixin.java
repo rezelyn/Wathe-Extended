@@ -15,9 +15,12 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Pseudo
 @Mixin(targets = "org.agmas.noellesroles.entities.RoleMineEntity")
 public abstract class RoleMineSoundMixin {
+
     @Redirect(method = "tick", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/World;playSound(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"))
+            target = "Lnet/minecraft/world/World;playSound(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V")
+    )
+
     private void watheextended$playTriggerSound(World world,
                                                 Entity source,
                                                 BlockPos pos,
@@ -31,7 +34,9 @@ public abstract class RoleMineSoundMixin {
     @Redirect(method = "tick", at = @At(
             value = "INVOKE",
             ordinal = 1,
-            target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V"))
+            target = "Lnet/minecraft/entity/player/PlayerEntity;playSoundToPlayer(Lnet/minecraft/sound/SoundEvent;Lnet/minecraft/sound/SoundCategory;FF)V")
+    )
+
     private void watheextended$skipDuplicate(PlayerEntity owner,
                                              SoundEvent sound,
                                              SoundCategory category,

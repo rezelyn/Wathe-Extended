@@ -1,7 +1,7 @@
 package cat.rezelyn.watheextended.client.screen.guidebook;
 
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
-import cat.rezelyn.watheextended.network.ConfigSettings;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
@@ -14,25 +14,31 @@ import java.util.function.IntSupplier;
 import java.util.stream.Collectors;
 
 public final class GuidebookEntryItems {
-    /** Items that are explicitly included in the entries */
+    /**
+     * Items that are explicitly included in the entries
+     */
     private static final Map<String, List<Entry>> INCLUDE = new LinkedHashMap<>();
-    /** Items that are excluded from the entries */
+    /**
+     * Items that are excluded from the entries
+     */
     private static final Map<String, Set<String>> EXCLUDE = new HashMap<>();
 
-    /** Default items that are available to all killer-sided roles */
+    /**
+     * Default items that are available to all killer-sided roles
+     */
     private static final List<Entry> DEFAULTS = List.of(
-            Shop("wathe:knife", ConfigSettings.KNIFE_PRICE::get),
-            Shop("wathe:revolver", ConfigSettings.REVOLVER_PRICE::get),
-            Shop("wathe:grenade", ConfigSettings.GRENADE_PRICE::get),
-            Shop("wathe:psycho_mode", ConfigSettings.PSYCHO_MODE_PRICE::get),
-            Shop("wathe:poison_vial", ConfigSettings.POISON_VIAL_PRICE::get),
-            Shop("wathe:scorpion", ConfigSettings.SCORPION_PRICE::get),
-            Shop("wathe:firecracker", ConfigSettings.FIRECRACKER_PRICE::get),
-            Shop("wathe:lockpick", ConfigSettings.LOCKPICK_PRICE::get),
-            Shop("wathe:crowbar", ConfigSettings.CROWBAR_PRICE::get),
-            Shop("wathe:body_bag", ConfigSettings.BODY_BAG_PRICE::get),
-            Shop("wathe:blackout", ConfigSettings.BLACKOUT_PRICE::get),
-            Shop("wathe:note", ConfigSettings.NOTE_PRICE::get));
+            Shop("wathe:knife", WatheExtendedServerConfig.KNIFE_PRICE::clientValue),
+            Shop("wathe:revolver", WatheExtendedServerConfig.REVOLVER_PRICE::clientValue),
+            Shop("wathe:grenade", WatheExtendedServerConfig.GRENADE_PRICE::clientValue),
+            Shop("wathe:psycho_mode", WatheExtendedServerConfig.PSYCHO_MODE_PRICE::clientValue),
+            Shop("wathe:poison_vial", WatheExtendedServerConfig.POISON_VIAL_PRICE::clientValue),
+            Shop("wathe:scorpion", WatheExtendedServerConfig.SCORPION_PRICE::clientValue),
+            Shop("wathe:firecracker", WatheExtendedServerConfig.FIRECRACKER_PRICE::clientValue),
+            Shop("wathe:lockpick", WatheExtendedServerConfig.LOCKPICK_PRICE::clientValue),
+            Shop("wathe:crowbar", WatheExtendedServerConfig.CROWBAR_PRICE::clientValue),
+            Shop("wathe:body_bag", WatheExtendedServerConfig.BODY_BAG_PRICE::clientValue),
+            Shop("wathe:blackout", WatheExtendedServerConfig.BLACKOUT_PRICE::clientValue),
+            Shop("wathe:note", WatheExtendedServerConfig.NOTE_PRICE::clientValue));
 
     static {
         // Wathe
@@ -46,8 +52,8 @@ public final class GuidebookEntryItems {
         INCLUDE.put("noellesroles:jester", List.of(
                 Starter("noellesroles:fake_knife"),
                 Starter("noellesroles:fake_revolver"),
-                Shop("wathe:lockpick", ConfigSettings.LOCKPICK_PRICE::get),
-                Shop("noellesroles:delusion_vial", ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE::get),
+                Shop("wathe:lockpick", WatheExtendedServerConfig.LOCKPICK_PRICE::clientValue),
+                Shop("noellesroles:delusion_vial", WatheExtendedServerConfig.NOELLESROLES_DELUSION_VIAL_PRICE::clientValue),
                 Shop("wathe:firecracker", 5),
                 Shop("wathe:note", 5))
         );
@@ -69,7 +75,7 @@ public final class GuidebookEntryItems {
 
         /// BARTENDER
         INCLUDE.put("noellesroles:bartender", List.of(
-                Shop("noellesroles:defense_vial", ConfigSettings.NOELLESROLES_DEFENSE_VIAL_PRICE::get)));
+                Shop("noellesroles:defense_vial", WatheExtendedServerConfig.NOELLESROLES_DEFENSE_VIAL_PRICE::clientValue)));
 
         /// NOISEMAKER
         INCLUDE.put("noellesroles:noisemaker", List.of(
@@ -78,14 +84,14 @@ public final class GuidebookEntryItems {
 
         /// TRAPPER
         INCLUDE.put("noellesroles:trapper", List.of(
-                Shop("noellesroles:role_mine", ConfigSettings.NOELLESROLES_ROLE_MINE_PRICE::get))
+                Shop("noellesroles:role_mine", WatheExtendedServerConfig.NOELLESROLES_ROLE_MINE_PRICE::clientValue))
         );
 
         /// MIMIC
         INCLUDE.put("noellesroles:mimic", List.of(
                 Starter("noellesroles:fake_knife"),
-                Shop("wathe:lockpick", ConfigSettings.LOCKPICK_PRICE::get),
-                Shop("noellesroles:delusion_vial", ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE::get),
+                Shop("wathe:lockpick", WatheExtendedServerConfig.LOCKPICK_PRICE::clientValue),
+                Shop("noellesroles:delusion_vial", WatheExtendedServerConfig.NOELLESROLES_DELUSION_VIAL_PRICE::clientValue),
                 Shop("wathe:firecracker", 5),
                 Shop("wathe:note", 5))
         );
@@ -97,8 +103,8 @@ public final class GuidebookEntryItems {
 
         /// EXECUTIONER
         INCLUDE.put("noellesroles:executioner", List.of(
-                Shop("wathe:lockpick", ConfigSettings.LOCKPICK_PRICE::get),
-                Shop("noellesroles:delusion_vial", ConfigSettings.NOELLESROLES_DELUSION_VIAL_PRICE::get),
+                Shop("wathe:lockpick", WatheExtendedServerConfig.LOCKPICK_PRICE::clientValue),
+                Shop("noellesroles:delusion_vial", WatheExtendedServerConfig.NOELLESROLES_DELUSION_VIAL_PRICE::clientValue),
                 Shop("wathe:firecracker", 5),
                 Shop("wathe:note", 5))
         );
@@ -107,9 +113,9 @@ public final class GuidebookEntryItems {
         /// HACKER
         INCLUDE.put("kinswathe:hacker", List.of(
                 Starter("kinswathe:phone"),
-                Shop("kinswathe:icon_weapon_cooldown_refresh", ConfigSettings.REFRESH_WEAPON_COOLDOWN_PRICE::get),
-                Shop("kinswathe:icon_ability_cooldown_refresh", ConfigSettings.REFRESH_ABILITY_COOLDOWN_PRICE::get),
-                Shop("kinswathe:icon_potion_effect_refresh", ConfigSettings.REFRESH_POTION_EFFECT_PRICE::get))
+                Shop("kinswathe:icon_weapon_cooldown_refresh", WatheExtendedServerConfig.REFRESH_WEAPON_COOLDOWN_PRICE::clientValue),
+                Shop("kinswathe:icon_ability_cooldown_refresh", WatheExtendedServerConfig.REFRESH_ABILITY_COOLDOWN_PRICE::clientValue),
+                Shop("kinswathe:icon_potion_effect_refresh", WatheExtendedServerConfig.REFRESH_POTION_EFFECT_PRICE::clientValue))
         );
 
         /// CLEANER
@@ -119,7 +125,7 @@ public final class GuidebookEntryItems {
 
         /// COOK
         INCLUDE.put("kinswathe:cook", List.of(
-                Shop("kinswathe:pan", ConfigSettings.PAN_PRICE::get),
+                Shop("kinswathe:pan", WatheExtendedServerConfig.PAN_PRICE::clientValue),
                 Shop("minecraft:cooked_beef", 75),
                 Shop("minecraft:cooked_chicken", 75),
                 Shop("minecraft:cooked_porkchop", 75))
@@ -132,8 +138,8 @@ public final class GuidebookEntryItems {
 
         /// DRUGMAKER
         INCLUDE.put("kinswathe:drugmaker", List.of(
-                Shop("kinswathe:poison_injector", ConfigSettings.POISON_INJECTOR_PRICE::get),
-                Shop("kinswathe:blowgun", ConfigSettings.BLOWGUN_PRICE::get))
+                Shop("kinswathe:poison_injector", WatheExtendedServerConfig.POISON_INJECTOR_PRICE::clientValue),
+                Shop("kinswathe:blowgun", WatheExtendedServerConfig.BLOWGUN_PRICE::clientValue))
         );
         EXCLUDE.put("kinswathe:drugmaker", Set.of(
                 "psycho_mode")
@@ -141,7 +147,7 @@ public final class GuidebookEntryItems {
 
         /// HUNTER
         INCLUDE.put("kinswathe:hunter", List.of(
-                Shop("kinswathe:hunting_knife", ConfigSettings.HUNTING_KNIFE_PRICE::get))
+                Shop("kinswathe:hunting_knife", WatheExtendedServerConfig.HUNTING_KNIFE_PRICE::clientValue))
         );
         EXCLUDE.put("kinswathe:hunter", Set.of(
                 "knife")
@@ -149,26 +155,26 @@ public final class GuidebookEntryItems {
 
         /// KIDNAPPER
         INCLUDE.put("kinswathe:kidnapper", List.of(
-                Shop("kinswathe:knockout_drug", ConfigSettings.KNOCKOUT_DRUG_PRICE::get))
+                Shop("kinswathe:knockout_drug", WatheExtendedServerConfig.KNOCKOUT_DRUG_PRICE::clientValue))
         );
 
         /// LICENSED VILLAIN
         INCLUDE.put("kinswathe:licensed_villain", List.of(
                 Starter("wathe:lockpick"),
-                Shop("wathe:revolver", ConfigSettings.REVOLVER_PRICE::get))
+                Shop("wathe:revolver", WatheExtendedServerConfig.REVOLVER_PRICE::clientValue))
         );
 
         /// PHYSICIAN
         INCLUDE.put("kinswathe:physician", List.of(
                 Starter("kinswathe:medical_kit"),
-                Shop("kinswathe:pill", ConfigSettings.PILL_PRICE::get))
+                Shop("kinswathe:pill", WatheExtendedServerConfig.PILL_PRICE::clientValue))
         );
 
         /// TECHNICIAN
         INCLUDE.put("kinswathe:technician", List.of(
-                Shop("kinswathe:wrench", ConfigSettings.WRENCH_PRICE::get),
-                Shop("kinswathe:capture_device", ConfigSettings.CAPTURE_DEVICE_PRICE::get),
-                Shop("kinswathe:icon_power_restoration", ConfigSettings.POWER_RESTORATION_PRICE::get))
+                Shop("kinswathe:wrench", WatheExtendedServerConfig.WRENCH_PRICE::clientValue),
+                Shop("kinswathe:capture_device", WatheExtendedServerConfig.CAPTURE_DEVICE_PRICE::clientValue),
+                Shop("kinswathe:icon_power_restoration", WatheExtendedServerConfig.POWER_RESTORATION_PRICE::clientValue))
         );
 
         // Stupid Express
@@ -186,7 +192,7 @@ public final class GuidebookEntryItems {
         // Starry Express
         /// MUZZLER
         INCLUDE.put("starexpress:muzzler", List.of(
-                Shop("starexpress:tape", ConfigSettings.STAREXPRESS_TAPE_PRICE::get))
+                Shop("starexpress:tape", WatheExtendedServerConfig.STAREXPRESS_TAPE_PRICE::clientValue))
         );
     }
 
@@ -215,17 +221,23 @@ public final class GuidebookEntryItems {
         return INCLUDE.containsKey(roleId);
     }
 
-    /** Available shop item with the configured price */
+    /**
+     * Available shop item with the configured price
+     */
     private static Entry Shop(String itemId, IntSupplier price) {
         return new Entry(itemId, price);
     }
 
-    /** Available shop item with a fixed price */
+    /**
+     * Available shop item with a fixed price
+     */
     private static Entry Shop(String itemId, int price) {
         return new Entry(itemId, () -> price);
     }
 
-    /** Starter item that is given to the player at the start of the game */
+    /**
+     * Starter item that is given to the player at the start of the game
+     */
     private static Entry Starter(String itemId) {
         return Shop(itemId, 0);
     }

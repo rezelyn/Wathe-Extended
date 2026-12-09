@@ -1,9 +1,8 @@
 package cat.rezelyn.watheextended.client.render.hud.ability;
 
-import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
 import cat.rezelyn.watheextended.client.WatheExtendedClientConfig;
+import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
 import dev.doctor4t.wathe.game.GameFunctions;
-import java.util.Arrays;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
@@ -11,18 +10,24 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
-/** Builds and draws the bottom-right ability tips. */
+import java.util.Arrays;
+
+/**
+ * Builds and draws the bottom-right ability tips.
+ */
 public final class AbilityTip {
+
     private static final String KEY = "gui.watheextended.hud.ability.";
 
     private static final int MARGIN_RIGHT = 5;
     private static final int MARGIN_BOTTOM = 12;
     private static final int SPACING = 2;
 
-    private AbilityTip() {}
+    private AbilityTip() {
+    }
 
     public static boolean isHidden(MinecraftClient client) {
-        return !GameFunctions.isPlayerAliveAndSurvival(client.player) || !WatheExtendedClientConfig.showWatheHud;
+        return !GameFunctions.isPlayerAliveAndSurvival(client.player) || !WatheExtendedClientConfig.SHOW_WATHE_HUD.get();
     }
 
     public static MutableText ready(String keybind, boolean canUse) {
@@ -37,8 +42,7 @@ public final class AbilityTip {
                 .append(keybind(keybind));
     }
 
-    public static int drawNotReady(
-            DrawContext context, TextRenderer renderer, Text detail, String keybind, int color) {
+    public static int drawNotReady(DrawContext context, TextRenderer renderer, Text detail, String keybind, int color) {
         draw(context, renderer, detail, color, 1);
         return draw(context, renderer, notReady(keybind), color);
     }
@@ -91,8 +95,7 @@ public final class AbilityTip {
                 .append(Text.literal("]").formatted(Formatting.DARK_GRAY));
     }
 
-    public static void drawDuration(
-            DrawContext context, TextRenderer renderer, int ticks, boolean canCancel, String keyName) {
+    public static void drawDuration(DrawContext context, TextRenderer renderer, int ticks, boolean canCancel, String keyName) {
         String seconds = String.valueOf(Math.ceilDiv(ticks, 20));
         MutableText duration = timer(seconds, Formatting.DARK_GRAY, Formatting.GRAY);
 
@@ -100,6 +103,7 @@ public final class AbilityTip {
             draw(context, renderer, duration, 0xFFFFFF);
             return;
         }
+
         draw(context, renderer, duration, 0xFFFFFF, 1);
         draw(context, renderer, cancel(boundKeyLabel(keyName)), 0xFFFFFF);
     }
@@ -114,8 +118,7 @@ public final class AbilityTip {
      *
      * @return the value of the underlying {@code drawText} call, or 0 if nothing was drawn
      */
-    public static int draw(
-            DrawContext context, TextRenderer renderer, Text text, int color, int row) {
+    public static int draw(DrawContext context, TextRenderer renderer, Text text, int color, int row) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (isHidden(client)) return 0;
 

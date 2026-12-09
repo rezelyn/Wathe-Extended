@@ -1,32 +1,31 @@
 package cat.rezelyn.watheextended.mixin.game.roles.dreamer;
 
 import dev.doctor4t.wathe.api.Role;
-import java.util.ArrayList;
-import java.util.concurrent.ThreadLocalRandom;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-// fix: Dreamer conversion should choose randomly from the enabled killer roles
+import java.util.ArrayList;
+import java.util.concurrent.ThreadLocalRandom;
+
 @Mixin(targets = "org.BsXinQin.kinswathe.roles.dreamer.DreamerKillerComponent", remap = false)
 public abstract class DreamerKillerConversionMixin {
 
-  @Redirect(
-      method = "triggerBecomeKiller",
-      at =
-          @At(
-              value = "INVOKE",
-              target = "Ljava/util/ArrayList;getFirst()Ljava/lang/Object;",
-              ordinal = 0),
-      require = 0,
-      remap = false)
-  private Object watheextended$chooseRandomEnabledKiller(ArrayList<Role> enabledKillerRoles) {
-    if (enabledKillerRoles.size() <= 1) return enabledKillerRoles.getFirst();
+    @Redirect(method = "triggerBecomeKiller", at = @At(
+            value = "INVOKE",
+            target = "Ljava/util/ArrayList;getFirst()Ljava/lang/Object;",
+            ordinal = 0),
+            require = 0,
+            remap = false
+    )
 
-    int selectedIndex = ThreadLocalRandom.current().nextInt(enabledKillerRoles.size());
-    Role selected = enabledKillerRoles.get(selectedIndex);
+    private Object watheextended$chooseRandomEnabledKiller(ArrayList<Role> enabledKillerRoles) {
+        if (enabledKillerRoles.size() <= 1) return enabledKillerRoles.getFirst();
 
-    enabledKillerRoles.set(0, selected);
-    return selected;
-  }
+        int selectedIndex = ThreadLocalRandom.current().nextInt(enabledKillerRoles.size());
+        Role selected = enabledKillerRoles.get(selectedIndex);
+
+        enabledKillerRoles.set(0, selected);
+        return selected;
+    }
 }
