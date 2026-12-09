@@ -12,6 +12,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.GameMode;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -92,8 +93,11 @@ public class StarstruckAbilityMixin {
                                                               double deltaX,
                                                               double deltaY,
                                                               double deltaZ,
-                                                              double speed) {
-            if (!WatheExtendedServerConfig.SUPPRESS_ABILITY_VFX_SFX.serverValue()) {
+                                                              double speed,
+                                                              @Local(argsOnly = true) ServerPlayerEntity player) {
+            if (player.isAlive()
+                    && player.interactionManager.getGameMode() == GameMode.SURVIVAL
+                    && !WatheExtendedServerConfig.SUPPRESS_ABILITY_VFX_SFX.serverValue()) {
                 return world.spawnParticles(effect, x, y, z, count, deltaX, deltaY, deltaZ, speed);
             }
 
