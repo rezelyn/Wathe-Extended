@@ -82,7 +82,7 @@ A configuration screen accessible from the pause menu that can be used to direct
   > Client-side only settings such as keybindings, visual effects, personal pronouns...
 
 > [!NOTE]
-> The following categories won't be shown to players that are not OP (Permission Level =< 2)
+> The following categories are shown only to operators (Permission Level ≥ 2)
 
 - `GAME`
   > Extra game rules and gameplay balancing settings, such as player collisions, ability VFX/SFX suppression, roles & modifiers dividends, economy settings...
@@ -125,8 +125,7 @@ Displayed under the players username when a nearby player looks at them at close
   |:--------------------------:|:---------------------------------------------------------------------------------------------------------------:|:-----------:|
   | **Teleport to Ready Area** |                            Teleports players to the ready area spawn point upon use                             |     ❌      |
   |  **Teleport to Scenery**   |                              Teleports players to the scenery spawn point upon use                              |     ✅      |
-  |    **Create RTP Slot**     |       Creates a random teleportation slot based on the player's current position and view pitch upon use        |     ✅      |
-  |      **Trigger RTP**       | Manualy triggers the random teleportation function and randomly teleports players across all the slots upon use |     ✅      |
+  |    **Copy Position**       | Copies a block position, or two positions for a region, to the clipboard for map configuration                  |     ✅      |
   |    **Add Fake Players**    |             Spawns fake players for testing, requires [Carpet](https://modrinth.com/mod/carpet) mod             |     ✅      |
   |  **Remove Fake Players**   |           Kicks all fake players for testing, requires [Carpet](https://modrinth.com/mod/carpet) mod            |     ✅      |
 
