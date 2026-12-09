@@ -1,3 +1,49 @@
+# Licensing Overview
+
+This repository contains two separate works and is related to one that is external.
+Each is licensed on its own terms, as set out below.
+
+  1. **Wathe: Extended** <br>
+     Copyright © 2026 Rezelyn <br>
+     Licensed under the GNU General Public License, version 3 only <br>
+     *(SPDX: GPL-3.0-only). The full license text follows below.*
+  2. **OreLib** <br>
+     Copyright © 2025-2025 Rezelyn <br>
+     All Rights Reserved.
+  3. **The Harpy Express: Extended** <br>
+     Copyright © 2025-2026 Rezelyn <br>
+     All Rights Reserved.
+
+## Scope of the GPL-3.0
+
+The GPL-3.0 text below applies only to Wathe: Extended. Wherever that text
+refers to "the Program", it means Wathe: Extended and nothing else. It
+grants no rights in OreLib or The Harpy Express: Extended.
+
+
+## All Rights Reserved works
+
+OreLib (Bundled JAR) and The Harpy Express: Extended (Modpack) are proprietary.
+Except where applicable law permits (for example, fair use or an equivalent exception),
+or where the terms of the hosting platform permit (for example, viewing and
+forking this repository on GitHub), no permission is granted to copy,
+modify, distribute, sublicense, or otherwise use these works without the
+copyright holder's prior written permission.
+
+
+### Aggregation
+
+These works are kept in one repository for convenience only. Their
+presence together is a mere aggregate in the sense of section 5 of the
+GPL-3.0. It does not make the GPL-3.0 apply to OreLib or The Harpy Express:
+Extended, and it does not make the All Rights Reserved terms apply to
+Wathe: Extended.
+
+For permission requests and licensing questions: rezelxn@gmail.com
+
+
+# GNU GENERAL PUBLIC LICENSE (Applies to Wathe: Extended only)
+
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
