@@ -21,6 +21,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.Vec3i;
 import net.minecraft.world.World;
 
 import java.util.*;
@@ -875,7 +876,15 @@ public final class WatheExtendedServerConfig {
     }
 
     public static final Box DEFAULT_LOBBY_AREA = new Box(-1424, -50, -512, -753, 50, -225);
+    public static final Box DEFAULT_PLAY_AREA = new Box(-140, 118, -550.5, 230, 200, -520.5);
+    public static final Vec3i DEFAULT_PLAY_AREA_OFFSET = new Vec3i(963, 121, -175);
+    public static final Box DEFAULT_READY_AREA = new Box(-1017, -1, -363.75, -813, 3, -357.25);
+    public static final Box DEFAULT_RESET_TEMPLATE_AREA = new Box(-57, 64, -531, 177, 74, -541);
+    public static final Vec3i DEFAULT_RESET_PASTE_OFFSET = new Vec3i(0, 55, 0);
+    public static final PosWithOrientation DEFAULT_SPAWN_POSITION = new PosWithOrientation(new Vec3d(-872.5, 0, -323), 90f, 0f);
+    public static final PosWithOrientation DEFAULT_SPECTATOR_SPAWN_POSITION = new PosWithOrientation(new Vec3d(-68, 133, -535.5), -90f, 15f);
     public static final PosWithOrientation DEFAULT_READY_AREA_SPAWN_POS = new PosWithOrientation(new Vec3d(-999.5, 1.0, -360.5), -90f, 0f);
+
     public static final CommandOption<Integer> COMMAND_AUTO_START = new CommandOption<>(SettingKey.of("command.autoStart", Integer.class),
             "wathe:gameSettings set autoStart ", 0, world -> AutoStartComponent.KEY.get(world).startTime / 20);
     public static final CommandOption<Integer> COMMAND_BACKFIRE = new CommandOption<>(SettingKey.of("command.backfire", Integer.class),
@@ -887,21 +896,21 @@ public final class WatheExtendedServerConfig {
     public static final CommandOption<String> COMMAND_LOBBY_AREA = new CommandOption<>(SettingKey.of("command.lobbyArea", String.class),
             "wathe:mapVariables set lobbyArea ", CommandSettings.box(DEFAULT_LOBBY_AREA), world -> CommandSettings.box(MapVariables.getLobbyArea(world)));
     public static final CommandOption<String> COMMAND_PLAY_AREA = new CommandOption<>(SettingKey.of("command.playArea", String.class),
-            "wathe:mapVariables set playArea ", "0 0 0 0 0 0", world -> CommandSettings.box(MapVariables.getPlayArea(world)));
+            "wathe:mapVariables set playArea ", CommandSettings.box(DEFAULT_PLAY_AREA), world -> CommandSettings.box(MapVariables.getPlayArea(world)));
     public static final CommandOption<String> COMMAND_PLAY_AREA_OFFSET = new CommandOption<>(SettingKey.of("command.playAreaOffset", String.class),
-            "wathe:mapVariables set playAreaOffset ", "0 0 0", world -> CommandSettings.vec(MapVariables.getPlayAreaOffset(world)));
+            "wathe:mapVariables set playAreaOffset ", CommandSettings.vec(DEFAULT_PLAY_AREA_OFFSET), world -> CommandSettings.vec(MapVariables.getPlayAreaOffset(world)));
     public static final CommandOption<String> COMMAND_READY_AREA = new CommandOption<>(SettingKey.of("command.readyArea", String.class),
-            "wathe:mapVariables set readyArea ", "0 0 0 0 0 0", world -> CommandSettings.box(MapVariables.getReadyArea(world)));
+            "wathe:mapVariables set readyArea ", CommandSettings.box(DEFAULT_READY_AREA), world -> CommandSettings.box(MapVariables.getReadyArea(world)));
     public static final CommandOption<String> COMMAND_RESET_TEMPLATE_AREA = new CommandOption<>(SettingKey.of("command.resetTemplateArea", String.class),
-            "wathe:mapVariables set resetTemplateArea ", "0 0 0 0 0 0", world -> CommandSettings.box(MapVariables.getResetTemplateArea(world)));
+            "wathe:mapVariables set resetTemplateArea ", CommandSettings.box(DEFAULT_RESET_TEMPLATE_AREA), world -> CommandSettings.box(MapVariables.getResetTemplateArea(world)));
     public static final CommandOption<String> COMMAND_RESET_PASTE_OFFSET = new CommandOption<>(SettingKey.of("command.resetPasteOffset", String.class),
-            "wathe:mapVariables set resetPasteOffset ", "0 0 0", world -> CommandSettings.vec(MapVariables.getResetPasteOffset(world)));
+            "wathe:mapVariables set resetPasteOffset ", CommandSettings.vec(DEFAULT_RESET_PASTE_OFFSET), world -> CommandSettings.vec(MapVariables.getResetPasteOffset(world)));
     public static final CommandOption<String> COMMAND_SPAWN_POSITION = new CommandOption<>(SettingKey.of("command.spawnPosition", String.class),
-            "wathe:mapVariables set spawnPosition ", "0 0 0 0 0", world -> CommandSettings.pos(MapVariables.getSpawnPosition(world)));
+            "wathe:mapVariables set spawnPosition ", CommandSettings.pos(DEFAULT_SPAWN_POSITION), world -> CommandSettings.pos(MapVariables.getSpawnPosition(world)));
     public static final CommandOption<String> COMMAND_READY_AREA_SPAWN_POSITION = new CommandOption<>(SettingKey.of("command.readyAreaSpawnPosition", String.class),
             "wathe:mapVariables set readyAreaSpawnPosition ", CommandSettings.pos(DEFAULT_READY_AREA_SPAWN_POS), world -> CommandSettings.pos(MapVariables.getReadyAreaSpawnPosition(world)));
     public static final CommandOption<String> COMMAND_SPECTATOR_SPAWN_POSITION = new CommandOption<>(SettingKey.of("command.spectatorSpawnPosition", String.class),
-            "wathe:mapVariables set spectatorSpawnPosition ", "0 0 0 0 0", world -> CommandSettings.pos(MapVariables.getSpectatorSpawnPosition(world)));
+            "wathe:mapVariables set spectatorSpawnPosition ", CommandSettings.pos(DEFAULT_SPECTATOR_SPAWN_POSITION), world -> CommandSettings.pos(MapVariables.getSpectatorSpawnPosition(world)));
 
     public static final Map<String, CommandOption<?>> COMMAND_OPTIONS = Stream.of(
             COMMAND_AUTO_START,
