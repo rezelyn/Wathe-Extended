@@ -157,6 +157,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             COMMON + "game.modifiers.dreamer.DreamerStealthyModifierMixin",
             COMMON + "game.roles.hunter.HunterAbilityMixin",
             COMMON + "game.roles.hacker.HackerCooldownRefreshNotificationMixin",
+            COMMON + "game.roles.hacker.HackerPhoneAssignmentMixin",
             COMMON + "game.roles.jester.JesterGunshotMixin",
             COMMON + "game.roles.physician.MedicalKitSelfHealMixin",
             COMMON + "game.roles.physician.PhysicianInfectionAlertMixin",
