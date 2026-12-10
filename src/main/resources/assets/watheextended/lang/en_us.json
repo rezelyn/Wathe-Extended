@@ -343,6 +343,8 @@
   "gui.watheextended.config.category.map.group.variables.label.offsets": "Offsets",
   "gui.watheextended.config.category.map.group.variables.opt.playareaoffset": "Play Area Offset",
   "gui.watheextended.config.category.map.group.variables.opt.playareaoffset.desc": "Format: <x> <y> <z>\n\n§fThe offset players will be teleported by from the ready area into the play area.",
+  "gui.watheextended.config.category.map.group.variables.opt.resettemplatearea": "Reset Template Area",
+  "gui.watheextended.config.category.map.group.variables.opt.resettemplatearea.desc": "Format: <x1> <y1> <z1> <x2> <y2> <z2>\n\n§fThe area copied as a template and pasted to the Reset Paste Offset when the map is reset.",
   "gui.watheextended.config.category.map.group.variables.opt.resetpasteoffset": "Reset Paste Offset",
   "gui.watheextended.config.category.map.group.variables.opt.resetpasteoffset.desc": "Format: <x> <y> <z>\n\n§fThe offset at which the template should be pasted.",
   "gui.watheextended.config.category.map.group.rtp_slots": "Random Teleportation Slots",

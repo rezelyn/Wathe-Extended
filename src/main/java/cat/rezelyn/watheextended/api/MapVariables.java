@@ -62,6 +62,18 @@ public class MapVariables {
     }
 
     @Nullable
+    public static Box getResetTemplateArea(World world) {
+        if (world == null) return null;
+
+        try {
+            MapVariablesWorldComponent component = MapVariablesWorldComponent.KEY.get(world);
+            return component != null ? component.getResetTemplateArea() : null;
+        } catch (Throwable throwable) {
+            return null;
+        }
+    }
+
+    @Nullable
     public static MapVariablesWorldComponent.PosWithOrientation getSpawnPosition(World world) {
         if (world == null) return null;
 

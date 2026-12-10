@@ -892,6 +892,8 @@ public final class WatheExtendedServerConfig {
             "wathe:mapVariables set playAreaOffset ", "0 0 0", world -> CommandSettings.vec(MapVariables.getPlayAreaOffset(world)));
     public static final CommandOption<String> COMMAND_READY_AREA = new CommandOption<>(SettingKey.of("command.readyArea", String.class),
             "wathe:mapVariables set readyArea ", "0 0 0 0 0 0", world -> CommandSettings.box(MapVariables.getReadyArea(world)));
+    public static final CommandOption<String> COMMAND_RESET_TEMPLATE_AREA = new CommandOption<>(SettingKey.of("command.resetTemplateArea", String.class),
+            "wathe:mapVariables set resetTemplateArea ", "0 0 0 0 0 0", world -> CommandSettings.box(MapVariables.getResetTemplateArea(world)));
     public static final CommandOption<String> COMMAND_RESET_PASTE_OFFSET = new CommandOption<>(SettingKey.of("command.resetPasteOffset", String.class),
             "wathe:mapVariables set resetPasteOffset ", "0 0 0", world -> CommandSettings.vec(MapVariables.getResetPasteOffset(world)));
     public static final CommandOption<String> COMMAND_SPAWN_POSITION = new CommandOption<>(SettingKey.of("command.spawnPosition", String.class),
@@ -910,6 +912,7 @@ public final class WatheExtendedServerConfig {
             COMMAND_PLAY_AREA,
             COMMAND_PLAY_AREA_OFFSET,
             COMMAND_READY_AREA,
+            COMMAND_RESET_TEMPLATE_AREA,
             COMMAND_RESET_PASTE_OFFSET,
             COMMAND_SPAWN_POSITION,
             COMMAND_READY_AREA_SPAWN_POSITION,

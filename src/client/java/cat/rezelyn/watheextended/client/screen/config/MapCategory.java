@@ -162,6 +162,14 @@ public final class MapCategory {
                     .controller(Controllers.string())
                     .validator(value -> coordinates(value, 6, false)));
 
+            /// RESET TEMPLATE AREA
+            group.option(WatheExtendedServerConfig.COMMAND_RESET_TEMPLATE_AREA.key(), option -> option
+                    .name(text("category.map.group.variables.opt.resettemplatearea"))
+                    .description(text("category.map.group.variables.opt.resettemplatearea.desc").styled(style -> style.withColor(0x757575)))
+                    .defaultValue(WatheExtendedServerConfig.COMMAND_RESET_TEMPLATE_AREA.fallback())
+                    .controller(Controllers.string())
+                    .validator(value -> coordinates(value, 6, false)));
+
             /// RESET PASTE OFFSET
             group.option(WatheExtendedServerConfig.COMMAND_RESET_PASTE_OFFSET.key(), option -> option
                     .name(text("category.map.group.variables.opt.resetpasteoffset"))
