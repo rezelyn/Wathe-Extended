@@ -94,8 +94,12 @@ public final class ServerNetworking {
         PayloadTypeRegistry.playC2S().register(PlayerMovement.SetPronePayload.ID, PlayerMovement.SetPronePayload.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(
-                GuidebookSoundPayload.ID, (cue, context) ->
-                        SoundPlayer.atEntity(context.player(), cue.sound, SoundCategory.PLAYERS, 0.4f, 1f));
+                GuidebookSoundPayload.ID, (cue, context) -> {
+                    var player = context.player();
+                    if (player.isSpectator()) return;
+
+                    SoundPlayer.atEntity(player, cue.sound, SoundCategory.PLAYERS, 0.4f, 1f);
+                });
 
         ServerPlayNetworking.registerGlobalReceiver(
                 PronounsManager.UpdatePayload.ID, (payload, context) -> {
