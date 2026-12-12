@@ -58,27 +58,15 @@ public final class ServerNetworking {
     }
 
     public static void register() {
-        ServerLoginConnectionEvents.QUERY_START.register((
-                handler,
-                server,
-                sender,
-                synchronizer) -> sender.sendPacket(VERSION_CHECK, PacketByteBufs.empty())
-        );
-
-        ServerLoginNetworking.registerGlobalReceiver(VERSION_CHECK, (
-                server,
-                handler,
-                understood,
-                buf,
-                synchronizer,
-                sender) -> {
+        ServerLoginConnectionEvents.QUERY_START.register((handler, server, sender, synchronizer) -> sender.sendPacket(VERSION_CHECK, PacketByteBufs.empty()));
+        ServerLoginNetworking.registerGlobalReceiver(VERSION_CHECK, (server, handler, understood, buf, synchronizer, sender) -> {
             if (!understood || !MOD_VERSION.equals(buf.readString())) {
-                handler.disconnect(Text.literal("Mod(s) versions mismatch!").formatted(Formatting.DARK_RED)
+                handler.disconnect(Text.literal("Mod(s) version mismatch!\n\n").formatted(Formatting.DARK_RED)
                         .append(Text.literal("Update ").formatted(Formatting.RED))
-                        .append(Text.literal("'" + WatheExtended.MOD_ID + "'").formatted(Formatting.YELLOW))
+                        .append(Text.literal("'" + WatheExtended.MOD_ID + "' ").formatted(Formatting.YELLOW))
                         .append(Text.literal("to version ").formatted(Formatting.RED))
-                        .append(Text.literal("'" + MOD_VERSION + "'").formatted(Formatting.YELLOW))
-                        .append(Text.literal(" to join this server!").formatted(Formatting.RED)));
+                        .append(Text.literal("'" + MOD_VERSION + "' ").formatted(Formatting.YELLOW))
+                        .append(Text.literal("to join this server!").formatted(Formatting.RED)));
             }
         });
 
@@ -93,25 +81,22 @@ public final class ServerNetworking {
         PayloadTypeRegistry.playS2C().register(LastStand.LastStandPayload.ID, LastStand.LastStandPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(PlayerMovement.SetPronePayload.ID, PlayerMovement.SetPronePayload.CODEC);
 
-        ServerPlayNetworking.registerGlobalReceiver(
-                GuidebookSoundPayload.ID, (cue, context) -> {
-                    var player = context.player();
-                    if (player.isSpectator()) return;
+        ServerPlayNetworking.registerGlobalReceiver(GuidebookSoundPayload.ID, (cue, context) -> {
+            var player = context.player();
+            if (player.isSpectator()) return;
 
-                    SoundPlayer.atEntity(player, cue.sound, SoundCategory.PLAYERS, 0.4f, 1f);
-                });
+            SoundPlayer.atEntity(player, cue.sound, SoundCategory.PLAYERS, 0.4f, 1f);
+        });
 
-        ServerPlayNetworking.registerGlobalReceiver(
-                PronounsManager.UpdatePayload.ID, (payload, context) -> {
-                    try {
-                        setPronouns(context.player(), payload.pronouns());
-                    } catch (UncheckedIOException failure) {
-                        context.player().sendMessage(Text.translatable("command.watheextended.pronouns.save_failed"));
-                    }
-                });
+        ServerPlayNetworking.registerGlobalReceiver(PronounsManager.UpdatePayload.ID, (payload, context) -> {
+            try {
+                setPronouns(context.player(), payload.pronouns());
+            } catch (UncheckedIOException failure) {
+                context.player().sendMessage(Text.translatable("command.watheextended.pronouns.save_failed"));
+            }
+        });
 
-        ServerPlayNetworking.registerGlobalReceiver(
-                PlayerMovement.SetPronePayload.ID, PlayerMovement::handleSetProne);
+        ServerPlayNetworking.registerGlobalReceiver(PlayerMovement.SetPronePayload.ID, PlayerMovement::handleSetProne);
 
         ServerPlayerEvents.JOIN.register(ServerNetworking::onPlayerJoin);
         ServerPlayerEvents.LEAVE.register(ServerNetworking::onPlayerLeave);
@@ -123,8 +108,7 @@ public final class ServerNetworking {
     }
 
     private static void onPlayerJoin(ServerPlayerEntity joining) {
-        PronounsManager.getAll().forEach((uuid, pronouns) ->
-                ServerPlayNetworking.send(joining, new PronounsManager.SyncPayload(uuid, pronouns)));
+        PronounsManager.getAll().forEach((uuid, pronouns) -> ServerPlayNetworking.send(joining, new PronounsManager.SyncPayload(uuid, pronouns)));
 
         ServerWorld overworld = joining.getServerWorld().getServer().getOverworld();
         if (GameStatus.State(overworld)
@@ -133,10 +117,9 @@ public final class ServerNetworking {
                 || WatheExtendedWorldComponent.KEY.get(overworld).isPlayerKilled(joining.getUuid()))) {
             var spawn = MapVariablesWorldComponent.KEY.get(overworld).getSpectatorSpawnPos();
             joining.changeGameMode(GameMode.SPECTATOR);
-            joining.teleportTo(
-                    new TeleportTarget(
-                            overworld, spawn.pos, Vec3d.ZERO, spawn.yaw, spawn.pitch, TeleportTarget.NO_OP));
+            joining.teleportTo(new TeleportTarget(overworld, spawn.pos, Vec3d.ZERO, spawn.yaw, spawn.pitch, TeleportTarget.NO_OP));
         }
+
         PlayerItem.applyItemState(joining, overworld);
         LastStand.onJoin(joining);
     }
