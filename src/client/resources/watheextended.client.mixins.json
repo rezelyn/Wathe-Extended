@@ -5,6 +5,7 @@
   "plugin": "cat.rezelyn.watheextended.mixin.WatheExtendedMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "compat.svc.GroupChatManagerMixin",
     "compat.kinswathe.ItemTooltipsMixin",
     "compat.orelib.HeaderIconMixin",
     "compat.orelib.InlineIconTextMixin",

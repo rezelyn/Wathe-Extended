@@ -52,7 +52,15 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      * Compatibility mixins
      */
     private static final String LEGACY_IMPORTS_MIXIN = COMMON + "compat.LegacyWatheImportsMixin";
-    private static final String VOICE_CHAT_MIXIN = COMMON + "compat.SpectatorVoiceGameModeMixin";
+
+
+    /**
+     * Mixins that require {@code voicechat}
+     */
+    private static final Set<String> VOICE_CHAT_MIXIN = Set.of(
+            CLIENT + "compat.svc.GroupChatManagerMixin",
+            COMMON + "compat.SpectatorVoiceGameModeMixin"
+    );
 
     /**
      * Mixins that require {@code noellesroles}
@@ -186,17 +194,20 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         FabricLoader loader = FabricLoader.getInstance();
 
-        // Development environment mixins
+        // Development Environment Mixins
         if (mixinClassName.startsWith(CLIENT + "dev.")) return loader.isDevelopmentEnvironment();
 
-        // Compatibility mixins
+        // Veil Mixins
         if (mixinClassName.equals(CLIENT + "compat.sodium.VeilFluidNormalMixin")) return VeilFluidCompat.REQUIRED;
-        if (mixinClassName.equals(VOICE_CHAT_MIXIN) && !loader.isModLoaded("voicechat"))
+
+        // SVC Mixins
+        if (VOICE_CHAT_MIXIN.contains(mixinClassName) && !loader.isModLoaded("noellesroles"))
             return false;
+
+        // Add-ons Mixins
         if (mixinClassName.equals(LEGACY_IMPORTS_MIXIN) && !loader.isModLoaded("kinswathe"))
             return false;
 
-        // Add-ons mixins
         if (NOELLES_ROLES_MIXINS.contains(mixinClassName) && !loader.isModLoaded("noellesroles"))
             return false;
         if (STARRY_EXPRESS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("starexpress"))
