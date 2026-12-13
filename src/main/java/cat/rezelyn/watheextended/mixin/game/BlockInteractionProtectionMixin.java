@@ -62,17 +62,7 @@ public class BlockInteractionProtectionMixin {
             if (!WatheExtendedServerConfig.BLOCK_PROTECTION.value(world)) return;
 
             BlockPos pos = hitResult.getBlockPos();
-            if (stack.getItem() instanceof BlockItem) {
-                BlockPos placementPos = world.getBlockState(pos).isReplaceable() ? pos : pos.offset(hitResult.getSide());
-                if (watheExtended$isInsideProtectedArea(world, placementPos)) {
-                    cir.setReturnValue(ActionResult.FAIL);
-                    return;
-                }
-            }
-
             BlockState state = world.getBlockState(pos);
-            if (!ProtectedBlocks.isProtected(state)) return;
-
             Vec3d center = Vec3d.ofCenter(pos);
             Box playArea = MapVariables.getPlayArea(world);
             Box readyArea = MapVariables.getReadyArea(world);
@@ -80,27 +70,32 @@ public class BlockInteractionProtectionMixin {
 
             boolean inPlayArea = playArea != null && playArea.contains(center);
             boolean inReadyArea = readyArea != null && readyArea.contains(center);
-            boolean inLobbyArea = lobbyArea.contains(center);
+            boolean inLobbyArea = lobbyArea != null && lobbyArea.contains(center);
 
-            if (!inLobbyArea && !inReadyArea && !inPlayArea) {
+            if (ProtectedBlocks.isProtected(state) && (inLobbyArea || inReadyArea || inPlayArea)) {
+                if (inPlayArea) {
+                    if (ProtectedBlocks.isInAnyCategory(
+                            state,
+                            Category.LAMPS,
+                            Category.DOORS,
+                            Category.BUTTONS,
+                            Category.DECORATIONS,
+                            Category.PRIVACY_GLASS)
+                    ) return;
+                }
+
+                if (inReadyArea && ProtectedBlocks.isInCategory(state, Category.DOORS)) return;
+
+                cir.setReturnValue(ActionResult.FAIL);
                 return;
             }
 
-            if (inPlayArea) {
-                if (ProtectedBlocks.isInAnyCategory(
-                        state,
-                        Category.LAMPS,
-                        Category.DOORS,
-                        Category.BUTTONS,
-                        Category.DECORATIONS,
-                        Category.PRIVACY_GLASS)) return;
+            if (stack.getItem() instanceof BlockItem) {
+                BlockPos placementPos = world.getBlockState(pos).isReplaceable() ? pos : pos.offset(hitResult.getSide());
+                if (watheExtended$isInsideProtectedArea(world, placementPos)) {
+                    cir.setReturnValue(ActionResult.FAIL);
+                }
             }
-
-            if (inReadyArea) {
-                if (ProtectedBlocks.isInCategory(state, Category.DOORS)) return;
-            }
-
-            cir.setReturnValue(ActionResult.FAIL);
         } catch (Throwable ignored) {
         }
     }
