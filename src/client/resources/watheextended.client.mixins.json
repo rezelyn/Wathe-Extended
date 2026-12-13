@@ -59,6 +59,7 @@
     "item.MedicalKitInputMixin",
     "item.model.ItemRendererAccessor",
     "item.model.ItemRendererMixin",
+    "item.model.MasterKeyVisibilityMixin",
     "item.model.MedicalKitVisibilityMixin",
     "item.model.ModelLoaderMixin",
     "item.model.TrapRendererMixin",

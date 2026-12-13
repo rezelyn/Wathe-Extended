@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.client.mixin.item.model;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
+import dev.doctor4t.wathe.cca.GameWorldComponent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.index.WatheItems;
@@ -8,7 +9,6 @@ import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.feature.HeldItemFeatureRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,14 +34,9 @@ public abstract class MedicalKitVisibilityMixin {
         ItemStack stack = original.call(entity);
         if (!stack.isOf(KinsWatheItems.MEDICAL_KIT)) return stack;
 
-        long livingPlayers = entity
-                .getWorld()
-                .getPlayers()
-                .stream()
-                .filter(PlayerEntity::isAlive)
-                .filter(player -> !player.isSpectator())
-                .count();
-        if (livingPlayers < WatheExtendedServerConfig.MEDICAL_KIT_VISIBLE_PLAYER_COUNT.clientValue()) {
+        var game = GameWorldComponent.KEY.get(entity.getWorld());
+        int roundPlayers = game.getRoles().size();
+        if (roundPlayers < WatheExtendedServerConfig.MEDICAL_KIT_VISIBLE_PLAYER_COUNT.clientValue()) {
             return WatheItems.LOCKPICK.getDefaultStack();
         }
 
