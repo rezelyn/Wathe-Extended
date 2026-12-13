@@ -16,6 +16,7 @@
     "dev.DebugHudMixin",
     "dev.KeyboardMixin",
     "fix.GraverobberCoronerHudMixin",
+    "fix.MorphlingRendererMixin",
     "fix.PlayerBodyNullRendererMixin",
     "fix.PsychosisItemsRenderMixin",
     "fix.WatheVisualSettingsMixin",

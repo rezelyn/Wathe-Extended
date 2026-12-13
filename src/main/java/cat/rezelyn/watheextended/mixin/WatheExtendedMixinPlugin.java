@@ -67,6 +67,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      */
     private static final Set<String> NOELLES_ROLES_MIXINS = Set.of(
             CLIENT + "fix.GraverobberCoronerHudMixin",
+            CLIENT + "fix.MorphlingRendererMixin",
             CLIENT + "game.modifiers.guesser.GuesserRolePickerMixin",
             CLIENT + "game.modifiers.guesser.GuesserSlotTextureMixin",
             CLIENT + "game.roles.awesomebinglus.BinglusInstinctMixin",
