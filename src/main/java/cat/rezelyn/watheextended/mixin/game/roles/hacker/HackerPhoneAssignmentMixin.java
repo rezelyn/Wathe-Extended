@@ -1,5 +1,6 @@
 package cat.rezelyn.watheextended.mixin.game.roles.hacker;
 
+import cat.rezelyn.watheextended.api.AssignedRole;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.BsXinQin.kinswathe.KinsWatheItems;
@@ -20,6 +21,13 @@ public abstract class HackerPhoneAssignmentMixin {
 
     private static boolean watheextended$avoidDuplicateHackerPhone(ServerPlayerEntity recipient, ItemStack stack) {
         if (stack.isOf(KinsWatheItems.PHONE)) {
+            if (AssignedRole.hasRole(recipient, "noellesroles:vulture")) {
+                for (int slot = 0; slot < recipient.getInventory().size(); slot++) {
+                    if (recipient.getInventory().getStack(slot).isOf(KinsWatheItems.PHONE)) return false;
+                }
+                return recipient.giveItemStack(stack);
+            }
+
             for (int slot = 0; slot < recipient.getInventory().size(); slot++) {
                 if (recipient.getInventory().getStack(slot).isOf(KinsWatheItems.PHONE)) return false;
             }
