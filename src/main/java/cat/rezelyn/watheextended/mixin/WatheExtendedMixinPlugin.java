@@ -84,6 +84,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "game.roles.voodoo.VoodooPlayerWidgetMixin",
             CLIENT + "game.roles.voodoo.VoodooTextSuppressMixin",
             CLIENT + "game.shop.BinglusShopMixin",
+            CLIENT + "item.model.MasterKeyVisibilityMixin",
             COMMON + "compat.SoundSuppressorMixin",
             COMMON + "game.AbilityCancelMixin",
             COMMON + "game.AbilityDurationMixin",
