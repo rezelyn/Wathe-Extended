@@ -16,7 +16,9 @@ public class ChatKeyMixin {
         MinecraftClient client = MinecraftClient.getInstance();
         KeyBinding input = (KeyBinding) (Object) this;
         if (input.equals(client.options.togglePerspectiveKey)) {
-            return WatheClient.gameComponent != null && WatheClient.gameComponent.isRunning();
+            return WatheClient.gameComponent != null
+                    && WatheClient.gameComponent.isRunning()
+                    && WatheClient.isPlayerAliveAndInSurvival();
         }
 
         if (!original) return false;
