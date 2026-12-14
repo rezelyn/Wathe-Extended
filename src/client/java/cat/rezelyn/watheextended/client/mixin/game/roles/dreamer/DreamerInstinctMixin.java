@@ -21,7 +21,8 @@ public class DreamerInstinctMixin {
 
     @Inject(method = "isInstinctEnabled()Z", at = @At("HEAD"), order = 900, cancellable = true, require = 1)
     private static void watheextended$disableDreamerInstinct(CallbackInfoReturnable<Boolean> cir) {
-        if (watheextended$isDreamer(MinecraftClient.getInstance().player)) {
+        PlayerEntity player = MinecraftClient.getInstance().player;
+        if (watheextended$isDreamer(player) && !player.isSpectator()) {
             cir.setReturnValue(false);
         }
     }

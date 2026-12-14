@@ -35,6 +35,8 @@ public final class InstinctAccess {
     public static boolean canUse(PlayerEntity player) {
         if (player == null) return false;
 
+        if (player.isSpectator()) return true;
+
         Role role = GameWorldComponent.KEY.get(player.getWorld()).getRole(player);
         if (role != null && INSTINCT_DENYLIST.contains(role.identifier())) return false;
 
