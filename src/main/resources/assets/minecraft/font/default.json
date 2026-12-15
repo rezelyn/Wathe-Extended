@@ -2,178 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/enabled.png",
-      "ascent": 7,
-      "height": 8,
-      "chars": [
-        "\uE400"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/disabled.png",
-      "ascent": 7,
-      "height": 8,
-      "chars": [
-        "\uE401"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/mood.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE504"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/knife.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE100"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/revolver.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE101"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "stupid_express:item/lighter.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE102"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/lockpick.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE103"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "noellesroles:item/master_key.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE104"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "noellesroles:item/role_mine.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE105"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "starexpress:item/tape.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE106"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "stupid_express:item/jerry_can.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE107"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "noellesroles:item/defense_vial.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE108"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "noellesroles:item/delusion_vial.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE109"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/psycho_mode.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE10A"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/bat.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE10B"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/blowgun.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE10C"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/body_bag.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE10D"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/crowbar.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE10E"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/dream_imprint.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE10F"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/firecracker.png",
+      "file": "watheextended:gui/guidebook/sprites/civilian.png",
       "ascent": 9,
       "height": 12,
       "chars": [
@@ -182,101 +11,11 @@
     },
     {
       "type": "bitmap",
-      "file": "wathe:item/grenade.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE201"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/hunting_knife.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE202"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/knockout_drug.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE203"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/medical_kit.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE204"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/note.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE205"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/pan.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE206"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/pill.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE207"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/poison_injector.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE208"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/poison_vial.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE209"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/sulfuric_acid_barrel.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE210"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "watheextended:gui/guidebook/sprites/coin.png",
       "ascent": 7,
       "height": 7,
       "chars": [
-        "\uE211"
+        "\uE201"
       ]
     },
     {
@@ -285,16 +24,16 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE212"
+        "\uE202"
       ]
     },
     {
       "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/civilian.png",
+      "file": "watheextended:gui/guidebook/sprites/mood.png",
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE213"
+        "\uE203"
       ]
     },
     {
@@ -303,115 +42,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE214"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/scorpion.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE217"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "wathe:item/blackout.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE218"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/phone.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE219"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/icon_ability_cooldown_refresh.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE21A"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/icon_potion_effect_refresh.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE21B"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/icon_weapon_cooldown_refresh.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE21C"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/wrench.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE21D"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/capture_device.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE21E"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "kinswathe:item/icon_power_restoration.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE21F"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:item/cooked_beef.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE220"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:item/cooked_chicken.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE221"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:item/cooked_porkchop.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE222"
+        "\uE204"
       ]
     },
     {
@@ -420,7 +51,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE300"
+        "\uE500"
       ]
     },
     {
@@ -429,7 +60,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE301"
+        "\uE501"
       ]
     },
     {
@@ -438,7 +69,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE302"
+        "\uE502"
       ]
     },
     {
@@ -447,7 +78,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE303"
+        "\uE503"
       ]
     },
     {
@@ -456,7 +87,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE304"
+        "\uE504"
       ]
     },
     {
@@ -465,7 +96,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE305"
+        "\uE505"
       ]
     },
     {
@@ -474,151 +105,7 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE306"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/instinct.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE307"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/invisibility.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE308"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/judgement.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE309"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/last_words.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE310"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/morph.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE311"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/nemesis.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE312"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/psychosis.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE313"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/question.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE314"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/recall.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE315"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/revive.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE316"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/sense.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE317"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/starstruck.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE318"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/swap.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE319"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/time.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE321"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/undercover.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE322"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "watheextended:gui/guidebook/sprites/abilities/voodoo.png",
-      "ascent": 9,
-      "height": 12,
-      "chars": [
-        "\uE323"
+        "\uE506"
       ]
     },
     {
@@ -627,7 +114,151 @@
       "ascent": 9,
       "height": 12,
       "chars": [
-        "\uE324"
+        "\uE507"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/instinct.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE508"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/invisibility.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE509"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/judgement.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE510"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/last_words.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE511"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/morph.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE512"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/nemesis.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE513"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/psychosis.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE514"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/question.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE515"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/recall.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE516"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/revive.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE517"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/sense.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE518"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/starstruck.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE519"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/swap.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE520"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/time.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE521"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/undercover.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE522"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "watheextended:gui/guidebook/sprites/abilities/voodoo.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        "\uE523"
       ]
     }
   ]

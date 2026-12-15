@@ -17,43 +17,42 @@ import net.minecraft.world.World;
 
 public class TeleportToReadyAreaItem extends Item {
 
-  public TeleportToReadyAreaItem(Settings settings) {
-    super(settings);
-  }
-
-  @Override
-  public Text getName(ItemStack stack) {
-    return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x20BB20)));
-  }
-
-  @Override
-  public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-    ItemStack stack = user.getStackInHand(hand);
-
-    if (world.isClient()) {
-      return TypedActionResult.pass(stack);
-    }
-    if (GameStatus.State(world)) {
-      return TypedActionResult.fail(stack);
+    public TeleportToReadyAreaItem(Settings settings) {
+        super(settings);
     }
 
-    if (!(user instanceof ServerPlayerEntity serverPlayer)) {
-      return TypedActionResult.pass(stack);
+    @Override
+    public Text getName(ItemStack stack) {
+        return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x20BB20)));
     }
 
-    MapVariablesWorldComponent.PosWithOrientation destination =
-        WatheExtendedWorldComponent.KEY.get(world).getReadyAreaSpawnPos();
+    @Override
+    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+        ItemStack stack = user.getStackInHand(hand);
 
-    TeleportTarget target =
-        new TeleportTarget(
-            serverPlayer.getServerWorld(),
-            destination.pos,
-            net.minecraft.util.math.Vec3d.ZERO,
-            destination.yaw,
-            destination.pitch,
-            TeleportTarget.NO_OP);
-    serverPlayer.teleportTo(target);
+        if (world.isClient()) {
+            return TypedActionResult.pass(stack);
+        }
 
-    return TypedActionResult.success(stack);
-  }
+        if (GameStatus.State(world)) {
+            return TypedActionResult.fail(stack);
+        }
+
+        if (!(user instanceof ServerPlayerEntity serverPlayer)) {
+            return TypedActionResult.pass(stack);
+        }
+
+        MapVariablesWorldComponent.PosWithOrientation destination = WatheExtendedWorldComponent.KEY.get(world).getReadyAreaSpawnPos();
+
+        TeleportTarget target = new TeleportTarget(
+                serverPlayer.getServerWorld(),
+                destination.pos,
+                net.minecraft.util.math.Vec3d.ZERO,
+                destination.yaw,
+                destination.pitch,
+                TeleportTarget.NO_OP);
+        serverPlayer.teleportTo(target);
+
+        return TypedActionResult.success(stack);
+    }
 }

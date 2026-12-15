@@ -14,15 +14,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "org.agmas.noellesroles.Noellesroles", remap = false)
 public abstract class DepressedAbilityMixin {
 
-  @Inject(
-      method = "lambda$registerPackets$16",
-      at = @At("HEAD"),
-      cancellable = true,
-      require = 0,
-      remap = false)
-  private static void watheextended$blockAbilityWhenSeverelyDepressed(
-      AbilityC2SPacket payload, ServerPlayNetworking.Context context, CallbackInfo ci) {
-    ServerPlayerEntity player = context.player();
-    if (DepressedAbilityDisable.shouldDisable(player)) ci.cancel();
-  }
+    @Inject(method = "lambda$registerPackets$16",
+            at = @At("HEAD"),
+            cancellable = true,
+            require = 0,
+            remap = false
+    )
+
+    private static void watheextended$blockAbilityWhenSeverelyDepressed(AbilityC2SPacket payload,
+                                                                        ServerPlayNetworking.Context context,
+                                                                        CallbackInfo ci) {
+        ServerPlayerEntity player = context.player();
+        if (DepressedAbilityDisable.shouldDisable(player)) ci.cancel();
+    }
 }

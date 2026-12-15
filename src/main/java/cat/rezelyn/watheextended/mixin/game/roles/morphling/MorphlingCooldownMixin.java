@@ -12,9 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "org.agmas.noellesroles.morphling.MorphlingPlayerComponent", remap = false)
 public class MorphlingCooldownMixin {
 
-  @Inject(method = "stopMorph", at = @At("TAIL"), require = 0, remap = false)
-  private void watheextended$applyMorphlingCooldown(CallbackInfo ci) {
-    ((MorphlingPlayerComponent) (Object) this)
-        .setMorphTicks(-(WatheExtendedServerConfig.morphlingAbilityCooldown * 20));
-  }
+    @Inject(method = "stopMorph", at = @At("TAIL"), require = 0, remap = false)
+    private void watheextended$applyMorphlingCooldown(CallbackInfo ci) {
+        ((MorphlingPlayerComponent) (Object) this).setMorphTicks(-(WatheExtendedServerConfig.MORPHLING_ABILITY_COOLDOWN.serverValue() * 20));
+    }
 }

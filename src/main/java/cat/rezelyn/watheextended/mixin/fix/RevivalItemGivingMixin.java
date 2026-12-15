@@ -1,5 +1,6 @@
 package cat.rezelyn.watheextended.mixin.fix;
 
+import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
@@ -26,25 +27,25 @@ import pro.fazeclan.river.stupid_express.role.necromancer.RevivalSelectionHandle
 @Mixin(value = RevivalSelectionHandler.class, remap = false)
 public class RevivalItemGivingMixin {
 
-  @Inject(method = "lambda$init$0", at = @At("RETURN"), remap = false)
-  private static void watheextended$giveRevivalRoleItems(
-      PlayerEntity player,
-      World level,
-      Hand interactionHand,
-      Entity entity,
-      EntityHitResult entityHitResult,
-      CallbackInfoReturnable<ActionResult> cir) {
-    if (cir.getReturnValue() != ActionResult.CONSUME) return;
-    if (!(entity instanceof PlayerBodyEntity body)) return;
-    if (!(level instanceof ServerWorld serverWorld)) return;
+    @Inject(method = "lambda$init$0", at = @At("RETURN"), remap = false)
+    private static void watheextended$giveRevivalRoleItems(PlayerEntity player,
+                                                           World level,
+                                                           Hand interactionHand,
+                                                           Entity entity,
+                                                           EntityHitResult entityHitResult,
+                                                           CallbackInfoReturnable<ActionResult> cir) {
+        if (cir.getReturnValue() != ActionResult.CONSUME) return;
+        if (!(entity instanceof PlayerBodyEntity body)) return;
+        if (!(level instanceof ServerWorld serverWorld)) return;
 
-    PlayerEntity revivedPlayer = serverWorld.getPlayerByUuid(body.getPlayerUuid());
-    if (revivedPlayer == null) return;
+        PlayerEntity revivedPlayer = serverWorld.getPlayerByUuid(body.getPlayerUuid());
+        if (revivedPlayer == null) return;
+        WatheExtendedWorldComponent.KEY.get(serverWorld).clearKilledPlayersUUID(revivedPlayer.getUuid());
 
-    GameWorldComponent role = GameWorldComponent.KEY.get(level);
-    Role assignedRole = role.getRole(revivedPlayer);
-    if (assignedRole == null) return;
+        GameWorldComponent role = GameWorldComponent.KEY.get(level);
+        Role assignedRole = role.getRole(revivedPlayer);
+        if (assignedRole == null) return;
 
-    ModdedRoleAssigned.EVENT.invoker().assignModdedRole(revivedPlayer, assignedRole);
-  }
+        ModdedRoleAssigned.EVENT.invoker().assignModdedRole(revivedPlayer, assignedRole);
+    }
 }

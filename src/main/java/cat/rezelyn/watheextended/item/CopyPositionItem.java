@@ -12,21 +12,22 @@ import net.minecraft.world.World;
 
 public class CopyPositionItem extends Item {
 
-  public CopyPositionItem(Settings settings) {
-    super(settings);
-  }
-
-  @Override
-  public Text getName(ItemStack stack) {
-    return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x55AAFF)));
-  }
-
-  @Override
-  public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-    ItemStack stack = user.getStackInHand(hand);
-    if (!user.isCreative()) {
-      return TypedActionResult.fail(stack);
+    public CopyPositionItem(Settings settings) {
+        super(settings);
     }
-    return TypedActionResult.success(stack, world.isClient());
-  }
+
+    @Override
+    public Text getName(ItemStack stack) {
+        return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x55AAFF)));
+    }
+
+    @Override
+    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+        ItemStack stack = user.getStackInHand(hand);
+        if (!user.isCreative()) {
+            return TypedActionResult.fail(stack);
+        }
+
+        return TypedActionResult.success(stack, world.isClient());
+    }
 }

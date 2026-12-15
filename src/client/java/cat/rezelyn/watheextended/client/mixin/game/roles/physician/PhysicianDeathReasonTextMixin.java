@@ -1,6 +1,6 @@
 package cat.rezelyn.watheextended.client.mixin.game.roles.physician;
 
-import cat.rezelyn.watheextended.api.config.kinswathe.ConfigHelper;
+import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.DrawContext;
@@ -14,19 +14,20 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(DrawContext.class)
 public abstract class PhysicianDeathReasonTextMixin {
 
-  @ModifyVariable(
-      method =
-          "drawTextWithShadow(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;III)I",
-      at = @At("HEAD"),
-      argsOnly = true,
-      ordinal = 0)
-  private Text watheextended$hidePhysicianDeathReason(Text text) {
-    if (!ConfigHelper.getDisablePhysicianDeathReason()
-        || !(text.getContent() instanceof TranslatableTextContent content)
-        || !"hud.death_info".equals(content.getKey())) {
-      return text;
-    }
+    @ModifyVariable(
+            method = "drawTextWithShadow(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;III)I",
+            at = @At("HEAD"),
+            argsOnly = true,
+            ordinal = 0
+    )
 
-    return Text.empty();
-  }
+    private Text watheextended$hidePhysicianDeathReason(Text text) {
+        if (!WatheExtendedServerConfig.KINSWATHE_DISABLE_PHYSICIAN_DEATH_REASON.clientValue()
+                || !(text.getContent() instanceof TranslatableTextContent content)
+                || !"hud.death_info".equals(content.getKey())) {
+            return text;
+        }
+
+        return Text.empty();
+    }
 }

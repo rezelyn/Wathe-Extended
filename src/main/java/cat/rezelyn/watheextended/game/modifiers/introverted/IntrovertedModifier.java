@@ -16,67 +16,64 @@ import org.agmas.harpymodloader.component.WorldModifierComponent;
 
 public final class IntrovertedModifier {
 
-  private IntrovertedModifier() {}
+    private IntrovertedModifier() {
+    }
 
-  public static void tick(ServerWorld world) {
-    try {
-      if (!GameWorldComponent.KEY.get(world).isRunning()) return;
+    public static void tick(ServerWorld world) {
+        try {
+            if (!GameWorldComponent.KEY.get(world).isRunning()) return;
 
-      WatheExtendedWorldComponent component = WatheExtendedWorldComponent.KEY.get(world);
-      long gameStartWorldTime = component.getGameStartWorldTime();
-      if (gameStartWorldTime < 0
-          || world.getTime() - gameStartWorldTime < GameConstants.TIME_TO_FIRST_TASK) return;
+            WatheExtendedWorldComponent component = WatheExtendedWorldComponent.KEY.get(world);
+            long gameStartWorldTime = component.getGameStartWorldTime();
+            if (gameStartWorldTime < 0) {
+                component.setGameStartWorldTime(world.getTime());
+                return;
+            }
+            if (world.getTime() - gameStartWorldTime < GameConstants.TIME_TO_FIRST_TASK) return;
 
-      WorldModifierComponent worldComponent = WorldModifierComponent.KEY.get(world);
+            WorldModifierComponent worldComponent = WorldModifierComponent.KEY.get(world);
+            for (PlayerEntity player : world.getPlayers()) {
+                if (!(player instanceof ServerPlayerEntity sp)) continue;
+                if (!GameFunctions.isPlayerAliveAndSurvival(sp)) continue;
+                if (!worldComponent.isModifier(sp, WatheExtendedModifiers.INTROVERTED)) continue;
 
-      for (PlayerEntity player : world.getPlayers()) {
-        if (!(player instanceof ServerPlayerEntity sp)) continue;
-        if (!GameFunctions.isPlayerAliveAndSurvival(sp)) continue;
-        if (!worldComponent.isModifier(sp, WatheExtendedModifiers.INTROVERTED)) continue;
+                // Only affect affected by the mood system
+                Role role = GameWorldComponent.KEY.get(world).getRole(sp);
+                if (role == null
+                        || role.getMoodType() == Role.MoodType.NONE
+                        || role.getMoodType() == Role.MoodType.FAKE) continue;
+                if (role.canUseKiller()) continue;
 
-        // only affect roles that are subject to the mood system
-        Role role = GameWorldComponent.KEY.get(world).getRole(sp);
-        if (role == null
-            || role.getMoodType() == Role.MoodType.NONE
-            || role.getMoodType() == Role.MoodType.FAKE) continue;
-        if (role.canUseKiller()) continue;
+                PlayerMoodComponent mood = PlayerMoodComponent.KEY.get(sp);
+                int nearbyPlayers = countNearbyAliveSurvivalPlayers(world, sp);
 
-        PlayerMoodComponent mood = PlayerMoodComponent.KEY.get(sp);
-        int nearbyPlayers = countNearbyAliveSurvivalPlayers(world, sp);
-
-        // if crowd count exceed = faster drain
-        if (nearbyPlayers >= WatheExtendedServerConfig.introvertedCrowdCount) {
-          mood.setMood(
-              mood.getMood()
-                  - GameConstants.MOOD_DRAIN
-                      * WatheExtendedServerConfig.introvertedCrowdDrainMultiplier);
-        } else {
-          // alone or with one other player = slower drain
-          float newMood =
-              Math.clamp(
-                  mood.getMood()
-                      + GameConstants.MOOD_DRAIN
-                          * WatheExtendedServerConfig.introvertedAloneDrainMultiplier,
-                  0.0f,
-                  1.0f);
-          ((PlayerMoodDirectAccessor) mood).watheextended$setMoodDirect(newMood);
+                // If Crowd Count exceed: Faster drain
+                if (nearbyPlayers >= WatheExtendedServerConfig.INTROVERTED_CROWD_COUNT.serverValue()) {
+                    mood.setMood(mood.getMood()
+                            - GameConstants.MOOD_DRAIN
+                            * WatheExtendedServerConfig.INTROVERTED_CROWD_DRAIN_MULTIPLIER.serverValue());
+                // If Crowd Count doesn't exceed: Slower drain
+                } else {
+                    float newMood = Math.clamp(mood.getMood()
+                            + GameConstants.MOOD_DRAIN
+                            * WatheExtendedServerConfig.INTROVERTED_ALONE_DRAIN_MULTIPLIER.serverValue(), 0.0f, 1.0f);
+                    ((PlayerMoodDirectAccessor) mood).watheextended$setMoodDirect(newMood);
+                }
+            }
+        } catch (Throwable ignored) {
         }
-      }
-    } catch (Throwable ignored) {
     }
-  }
 
-  private static int countNearbyAliveSurvivalPlayers(ServerWorld world, ServerPlayerEntity self) {
-    float rangeSq =
-        WatheExtendedServerConfig.introvertedCrowdRange
-            * WatheExtendedServerConfig.introvertedCrowdRange;
-    int count = 0;
-    for (PlayerEntity other : world.getPlayers()) {
-      if (other == self) continue;
-      if (!(other instanceof ServerPlayerEntity sp)) continue;
-      if (!GameFunctions.isPlayerAliveAndSurvival(sp)) continue;
-      if (other.squaredDistanceTo(self) <= rangeSq) count++;
+    private static int countNearbyAliveSurvivalPlayers(ServerWorld world, ServerPlayerEntity self) {
+        float range = WatheExtendedServerConfig.INTROVERTED_CROWD_RANGE.serverValue() * WatheExtendedServerConfig.INTROVERTED_CROWD_RANGE.serverValue();
+        int count = 0;
+        for (PlayerEntity other : world.getPlayers()) {
+            if (other == self) continue;
+            if (!(other instanceof ServerPlayerEntity sp)) continue;
+            if (!GameFunctions.isPlayerAliveAndSurvival(sp)) continue;
+            if (other.squaredDistanceTo(self) <= range) count++;
+        }
+
+        return count;
     }
-    return count;
-  }
 }

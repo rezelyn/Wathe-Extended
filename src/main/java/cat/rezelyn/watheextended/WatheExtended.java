@@ -1,14 +1,20 @@
 package cat.rezelyn.watheextended;
 
-import cat.rezelyn.watheextended.command.*;
-import cat.rezelyn.watheextended.game.*;
+import cat.rezelyn.watheextended.command.MapVariablesCommand;
+import cat.rezelyn.watheextended.command.PronounsCommand;
+import cat.rezelyn.watheextended.command.TeleportationSlotsCommand;
+import cat.rezelyn.watheextended.game.GameEvents;
+import cat.rezelyn.watheextended.game.ItemCooldowns;
+import cat.rezelyn.watheextended.game.ItemPrices;
+import cat.rezelyn.watheextended.game.LastStand;
+import cat.rezelyn.watheextended.game.compat.AllergicShieldCompatibility;
 import cat.rezelyn.watheextended.game.modifiers.WatheExtendedModifiers;
 import cat.rezelyn.watheextended.game.roles.arsonist.ArsonistDousedNotification;
+import cat.rezelyn.watheextended.game.roles.avaricious.PickpocketAbility;
 import cat.rezelyn.watheextended.index.*;
-import cat.rezelyn.watheextended.network.PronounsManager;
-import cat.rezelyn.watheextended.network.ConfigEntries;
-import cat.rezelyn.watheextended.network.ServerNetworking;
-import cat.rezelyn.watheextended.network.ServerTick;
+import cat.rezelyn.watheextended.network.*;
+import cat.rezelyn.watheextended.network.config.ConfigEntries;
+import cat.rezelyn.watheextended.network.config.pronouns.PronounsManager;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.util.Identifier;
@@ -22,7 +28,7 @@ import org.slf4j.LoggerFactory;
  * Only wires things together, the actual logic lives in:
  *
  * <ul>
- *   <li>{@link ConfigEntries} - every setting exposed through {@code ServerConfig}
+ *   <li>{@link ConfigEntries} - settings exposed through OreLib
  *   <li>{@link ServerNetworking} - payload types, receivers and join sync
  *   <li>{@link ServerTick} - the world tick loop
  * </ul>
@@ -55,23 +61,15 @@ public class WatheExtended implements ModInitializer {
     }
 
     private static void registerIntegrations() {
-        cat.rezelyn.watheextended.api.config.hml.ConfigHelper.registerEntries();
-        cat.rezelyn.watheextended.api.config.kinswathe.ConfigHelper.registerEntries();
-        cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper.registerEntries();
-        cat.rezelyn.watheextended.api.config.stupidexpress.ConfigHelper.registerEntries();
-        cat.rezelyn.watheextended.api.config.starexpress.ConfigHelper.registerEntries();
+        WatheExtendedServerConfig.registerAddons();
     }
 
     private static void registerCommands() {
-        CommandRegistrationCallback.EVENT.register(
-                (dispatcher, registryAccess, environment) -> {
-                    MapVariablesCommand.register(dispatcher);
-                    TeleportationSlotsCommand.register(dispatcher);
-                    GamemodeRulesCommand.register(dispatcher);
-                    MapEffectCommand.register(dispatcher);
-                    AddonsConfigCommand.register(dispatcher);
-                    PronounsCommand.register(dispatcher);
-                });
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            MapVariablesCommand.register(dispatcher);
+            PronounsCommand.register(dispatcher);
+            TeleportationSlotsCommand.register(dispatcher);
+        });
     }
 
     /**
@@ -94,7 +92,15 @@ public class WatheExtended implements ModInitializer {
 
         GameEvents.register();
         LastStand.register();
-        ArsonistDousedNotification.register();
+
+        if (ServerNetworking.isLoaded.StarExpress) {
+            AllergicShieldCompatibility.register();
+        }
+
+        if (ServerNetworking.isLoaded.StupidExpress) {
+            ArsonistDousedNotification.register();
+            PickpocketAbility.register();
+        }
 
         registerCommands();
 

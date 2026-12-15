@@ -70,9 +70,6 @@ locale: add French translation
 - Data that must survive reconnects or restarts must be serialized correctly.
 - Remove debug output, dead code, and commented-out code before submitting.
 
-> [!NOTE]
-> Java code is formatted with [google-java-format](https://github.com/google/google-java-format). Please run it (or enable the IDE plugin) before opening a pull request so reviews can focus on the change itself.
-
 ## 6. Compatibility with Other Add-ons
 
 If a bug originates in another add-on, it must be **reported to that add-on's author first**.

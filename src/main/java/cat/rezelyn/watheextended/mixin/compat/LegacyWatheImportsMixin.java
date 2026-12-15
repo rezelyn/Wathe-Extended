@@ -10,12 +10,13 @@ import org.spongepowered.asm.mixin.Pseudo;
  */
 @Pseudo
 @Mixin(
-    targets = {
-      // "org.BsXinQin.kinswathe.mixin.host.KillerNoBackfireMixin",
-      // "org.BsXinQin.kinswathe.mixin.roles.licensed_villain.LicensedVillainNoBackfireMixin",
-      // "org.BsXinQin.kinswathe.mixin.host.NeutralAnnouncementMixin",
-      "org.BsXinQin.kinswathe.roles.dreamer.DreamerKillerComponent"
-    },
-    remap = false,
-    priority = 2000)
-public abstract class LegacyWatheImportsMixin {}
+        targets = {
+                // "org.BsXinQin.kinswathe.mixin.host.KillerNoBackfireMixin",
+                // "org.BsXinQin.kinswathe.mixin.roles.licensed_villain.LicensedVillainNoBackfireMixin",
+                // "org.BsXinQin.kinswathe.mixin.host.NeutralAnnouncementMixin",
+                "org.BsXinQin.kinswathe.roles.dreamer.DreamerKillerComponent"
+        },
+        remap = false,
+        priority = 2000)
+public abstract class LegacyWatheImportsMixin {
+}
