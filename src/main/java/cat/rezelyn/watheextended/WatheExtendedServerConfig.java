@@ -93,6 +93,8 @@ public final class WatheExtendedServerConfig {
   // Adaptive
   public static float adaptivePenaltyReduction = 0.50f;
   public static float adaptiveBonusMultiplier = 0.50f;
+  // Haunted
+  public static float hauntedVoicesMaxDistanceMultiplier = 0.5f;
 
   // ITEMS
 

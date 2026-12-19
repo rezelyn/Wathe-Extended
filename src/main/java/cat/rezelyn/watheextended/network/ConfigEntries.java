@@ -208,6 +208,13 @@ public final class ConfigEntries {
         () -> WatheExtendedServerConfig.adaptiveBonusMultiplier,
         "adaptiveBonusMultiplier");
 
+    // Haunted Modifier
+    registerFloat(
+            "watheextended.haunted.voicesMaxDistanceMultiplier",
+            0.5f,
+            () -> WatheExtendedServerConfig.hauntedVoicesMaxDistanceMultiplier,
+            "hauntedVoicesMaxDistanceMultiplier");
+
     // Cleaner
     registerInt(
         "watheextended.cleaner.playerLimit",

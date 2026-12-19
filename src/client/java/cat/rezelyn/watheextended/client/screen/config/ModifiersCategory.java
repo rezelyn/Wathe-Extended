@@ -188,6 +188,18 @@ public final class ModifiersCategory {
                     .formatter(ConfigText::percent)
                     .validator(value -> range(value, 0.0f, 1.0f)));
       }
+      case "watheextended:haunted" -> {
+        builder.option(
+                SettingKey.of("watheextended.haunted.voicesMaxDistanceMultiplier", Float.class),
+                option ->
+                        option
+                                .name(text("category.modifiers.opt.haunted.voicesmaxdistancemultiplier"))
+                                .description(text("category.modifiers.opt.haunted.voicesmaxdistancemultiplier.desc"))
+                                .defaultValue(0.5f)
+                                .controller(Controllers.numberSlider(Float.class, 0.0f, 2.0f, 0.01f, false))
+                                .formatter(ConfigText::percent)
+                                .validator(value -> range(value, 0.0f, 2.0f)));
+      }
       case "noellesroles:guesser" -> {
         if (!cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper.isLoaded()) return;
         builder.option(

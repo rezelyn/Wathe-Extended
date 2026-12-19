@@ -37,6 +37,9 @@
     ],
     "cardinal-components": [
       "cat.rezelyn.watheextended.component.WatheExtendedComponents"
+    ],
+    "voicechat": [
+      "cat.rezelyn.watheextended.game.modifiers.haunted.HauntedVoiceChatPlugin"
     ]
   },
   "mixins": [
