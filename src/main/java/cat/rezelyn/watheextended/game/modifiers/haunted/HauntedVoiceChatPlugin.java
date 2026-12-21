@@ -9,10 +9,12 @@ import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.VoicechatServerApi;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
 import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
+import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.GameMode;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
+import org.agmas.noellesroles.Noellesroles;
 
 public class HauntedVoiceChatPlugin implements VoicechatPlugin
 {
@@ -21,16 +23,21 @@ public class HauntedVoiceChatPlugin implements VoicechatPlugin
         return WatheExtended.MOD_ID;
     }
 
+    //Sends spectator voice packets to all (killer) players with the haunted modifier (skipping those that already are the noelles roles "IDPKoDDDaW")
     public void hauntedMicrophoneEvent(MicrophonePacketEvent event)
     {
         VoicechatServerApi api = event.getVoicechat();
         ServerPlayerEntity spectator = ((ServerPlayerEntity) event.getSenderConnection().getPlayer().getPlayer());
         WorldModifierComponent modifier = WorldModifierComponent.KEY.get(spectator.getWorld());
+        GameWorldComponent worldComponent = GameWorldComponent.KEY.get(spectator.getWorld());
 
-        if (spectator.interactionManager.getGameMode().equals(GameMode.SPECTATOR))
+        if (spectator.interactionManager.getGameMode().equals(GameMode.SPECTATOR)
+        && (WatheExtendedServerConfig.hauntedAllowKillersToHaunt || worldComponent.isInnocent(spectator)))
         {
             spectator.getWorld().getPlayers().forEach((p) -> {
-                if (modifier.isModifier(p, WatheExtendedModifiers.HAUNTED) && GameFunctions.isPlayerAliveAndSurvival(p))
+                if (modifier.isModifier(p, WatheExtendedModifiers.HAUNTED)
+                    && !worldComponent.isRole(p, Noellesroles.THE_INSANE_DAMNED_PARANOID_KILLER_OF_DOOM_DEATH_DESTRUCTION_AND_WAFFLES)
+                    && GameFunctions.isPlayerAliveAndSurvival(p))
                 {
                     double distanceModifier = (double) WatheExtendedServerConfig.hauntedVoicesMaxDistanceMultiplier;
                     if (spectator.distanceTo(p) <= api.getVoiceChatDistance() * distanceModifier)

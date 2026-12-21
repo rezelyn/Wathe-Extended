@@ -199,6 +199,15 @@ public final class ModifiersCategory {
                                 .controller(Controllers.numberSlider(Float.class, 0.0f, 2.0f, 0.01f, false))
                                 .formatter(ConfigText::percent)
                                 .validator(value -> range(value, 0.0f, 2.0f)));
+        builder.option(
+                SettingKey.of("watheextended.haunted.allowKillersToHaunt", Boolean.class),
+                option ->
+                        option
+                                .name(text("category.modifiers.opt.haunted.allowkillerstohaunt"))
+                                .description(text("category.modifiers.opt.haunted.allowkillerstohaunt.desc"))
+                                .defaultValue(true)
+                                .controller(Controllers.bool(true))
+                                .formatter(ConfigText::onOff));
       }
       case "noellesroles:guesser" -> {
         if (!cat.rezelyn.watheextended.api.config.noellesroles.ConfigHelper.isLoaded()) return;

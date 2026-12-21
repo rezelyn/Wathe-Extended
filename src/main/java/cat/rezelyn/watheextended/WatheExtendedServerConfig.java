@@ -95,6 +95,7 @@ public final class WatheExtendedServerConfig {
   public static float adaptiveBonusMultiplier = 0.50f;
   // Haunted
   public static float hauntedVoicesMaxDistanceMultiplier = 0.5f;
+  public static boolean hauntedAllowKillersToHaunt = true;
 
   // ITEMS
 
