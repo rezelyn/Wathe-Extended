@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.index;
 
 import cat.rezelyn.watheextended.WatheExtended;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.ItemGroup;
@@ -89,6 +90,13 @@ public class WatheExtendedGroup {
                     entries.add(WatheExtendedBlocks.KAMTA_PLUSH);
                     entries.add(WatheExtendedBlocks.ZORIVIEK_PLUSH);
                     entries.add(WatheExtendedBlocks.JEANBADA_PLUSH);
-                }).build());
+
+                    // Cocktails
+                    if (isLoaded.WathExtras) {
+                        entries.add(WatheExtendedItems.ACE_COCKTAIL);
+                        entries.add(WatheExtendedItems.INTERSEX_COCKTAIL);
+                    }
+                }).build()
+        );
     }
 }
