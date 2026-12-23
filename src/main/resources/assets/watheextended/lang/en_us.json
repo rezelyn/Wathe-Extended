@@ -70,6 +70,8 @@
   "item.watheextended.copy_position": "Copy Position",
   "item.watheextended.teleport_to_ready_area": "Teleport to Ready Area",
   "item.watheextended.teleport_to_scenery": "Teleport to Scenery",
+  "item.watheextended.ace_cocktail": "\"Ace of Shades\"",
+  "item.watheextended.intersex_cocktail": "\"Passionfruit Ring\"",
 
   "tooltip.watheextended.item.knife": "[Right-Click] (Hold) and prepare the knife to stab a player\n[Left-Click] to push a player",
   "tooltip.watheextended.item.revolver": "[Left-Click] to shoot\nDrops if you shoot an innocent player",
