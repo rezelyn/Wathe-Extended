@@ -29,6 +29,9 @@ import java.util.Set;
  */
 public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
 
+    private static final String COMMON = "cat.rezelyn.watheextended.mixin.";
+    private static final String CLIENT = "cat.rezelyn.watheextended.client.mixin.";
+
     /**
      * Internal paths before Wathe {@code 1.4}
      */
@@ -45,9 +48,6 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             "dev/doctor4t/wathe/network/AnnounceWelcomePayload"
     );
 
-    private static final String COMMON = "cat.rezelyn.watheextended.mixin.";
-    private static final String CLIENT = "cat.rezelyn.watheextended.client.mixin.";
-
     /**
      * Compatibility mixins
      */
@@ -59,6 +59,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      */
     private static final Set<String> VOICE_CHAT_MIXIN = Set.of(
             CLIENT + "compat.svc.GroupChatManagerMixin",
+            //
             COMMON + "compat.SpectatorVoiceGameModeMixin"
     );
 
@@ -85,11 +86,12 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "game.roles.voodoo.VoodooTextSuppressMixin",
             CLIENT + "game.shop.BinglusShopMixin",
             CLIENT + "item.model.MasterKeyVisibilityMixin",
+            //
             COMMON + "compat.SoundSuppressorMixin",
-            COMMON + "game.AbilityCancelMixin",
-            COMMON + "game.AbilityDurationMixin",
+            COMMON + "game.ability.AbilityCancelMixin",
+            COMMON + "game.ability.AbilityDurationMixin",
             COMMON + "game.item.RoleMineSoundMixin",
-            COMMON + "game.modifiers.CivilianGuesserMixin",
+            COMMON + "game.modifiers.guesser.CivilianGuesserMixin",
             COMMON + "game.mood.DepressedAbilityMixin",
             COMMON + "game.roles.awesomebinglus.AwesomeBinglusShopMixin",
             COMMON + "game.roles.jester.JesterGunshotMixin",
@@ -104,8 +106,9 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      * Mixins that require {@code starexpress}
      */
     private static final Set<String> STARRY_EXPRESS_MIXINS = Set.of(
-            CLIENT + "item.TapeTooltipMixin",
+            CLIENT + "compat.starexpress.ItemTooltipsMixin",
             CLIENT + "compat.starexpress.GuidebookButtonMixin",
+            //
             COMMON + "game.item.TapeSoundMixin",
             COMMON + "game.roles.starstruck.StarstruckAbilityMixin",
             COMMON + "game.roles.starstruck.StarstruckAbilityMixin$Component"
@@ -115,18 +118,19 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      * Mixins that require {@code stupid_express}
      */
     private static final Set<String> STUPID_EXPRESS_MIXINS = Set.of(
-            CLIENT + "item.StupidExpressItemDescriptionMixin",
+            CLIENT + "compat.stupidexpress.ItemTooltipsMixin",
             CLIENT + "game.roles.arsonist.ArsonistHudMixin",
             CLIENT + "game.roles.necromancer.NecromancerHudMixin",
             CLIENT + "keybinds.AbilityKeyMixin",
+            //
             COMMON + "fix.InitiateRemoteDeathMixin",
             COMMON + "fix.RevivalItemGivingMixin",
             COMMON + "game.item.ArsonistItemsUseMixin",
             COMMON + "game.item.ThiefItemRulesMixin",
-            COMMON + "game.modifiers.ForbiddenLoversAssignmentMixin",
-            COMMON + "game.modifiers.ForbiddenLoversResultMixin",
-            COMMON + "game.modifiers.ForbiddenLoversWinMixin",
-            COMMON + "game.modifiers.LoversPartnerMixin",
+            COMMON + "game.modifiers.lovers.ForbiddenLoversAssignmentMixin",
+            COMMON + "game.modifiers.lovers.ForbiddenLoversResultMixin",
+            COMMON + "game.modifiers.lovers.ForbiddenLoversWinMixin",
+            COMMON + "game.modifiers.lovers.LoversPartnerMixin",
             COMMON + "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
             COMMON + "game.roles.amnesiac.AmnesiacKeepAliveMixin",
             COMMON + "game.roles.arsonist.DousedPlayerNotificationMixin",
@@ -142,7 +146,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
      * Mixins that require {@code kinswathe}
      */
     private static final Set<String> KINS_WATHE_MIXINS = Set.of(
-            CLIENT + "item.KinsItemDescriptionMixin",
+            CLIENT + "compat.kinswathe.ItemTooltipsMixin",
             CLIENT + "game.roles.bodymaker.BodymakerRolePickerMixin",
             CLIENT + "game.roles.detective.DetectiveUseMixin",
             CLIENT + "game.roles.dreamer.DreamerInstinctMixin",
@@ -150,26 +154,27 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "game.roles.judge.JudgePickerTooltipMixin",
             CLIENT + "game.roles.physician.PhysicianDeathReasonTextMixin",
             CLIENT + "game.roles.physician.PhysicianInfectionHighlightMixin",
-            CLIENT + "item.MedicalKitCooldownTooltipMixin",
+            CLIENT + "item.tooltips.MedicalKitCooldownTooltipMixin",
             CLIENT + "item.MedicalKitInputMixin",
-            CLIENT + "item.MedicalKitVisibilityMixin",
+            CLIENT + "item.model.MedicalKitVisibilityMixin",
             CLIENT + "keybinds.AddonsAbilityKeyMixin",
+            //
             COMMON + "game.item.CaptureDeviceSoundMixin",
-            COMMON + "game.mood.KinsDetectiveAbilityMixin",
-            COMMON + "game.mood.KinsJudgeAbilityMixin",
+            COMMON + "game.modifiers.dreamer.DreamerStealthyModifierMixin",
             COMMON + "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
             COMMON + "game.roles.bellringer.BellringerAbilityMixin",
             COMMON + "game.roles.bodymaker.BodymakerCorpseRoleMixin",
             COMMON + "game.roles.cleaner.CleanerAbilityMixin",
             COMMON + "game.roles.cook.PanShotBlockMixin",
+            COMMON + "game.roles.detective.DetectiveAbilityMixin",
             COMMON + "game.roles.dreamer.DreamImprintNotificationMixin",
             COMMON + "game.roles.dreamer.DreamerImprintRecoveryMixin",
             COMMON + "game.roles.dreamer.DreamerKillerConversionMixin",
-            COMMON + "game.modifiers.dreamer.DreamerStealthyModifierMixin",
-            COMMON + "game.roles.hunter.HunterAbilityMixin",
             COMMON + "game.roles.hacker.HackerCooldownRefreshNotificationMixin",
             COMMON + "game.roles.hacker.HackerPhoneAssignmentMixin",
+            COMMON + "game.roles.hunter.HunterAbilityMixin",
             COMMON + "game.roles.jester.JesterGunshotMixin",
+            COMMON + "game.roles.judge.JudgeAbilityMixin",
             COMMON + "game.roles.physician.MedicalKitSelfHealMixin",
             COMMON + "game.roles.physician.PhysicianInfectionAlertMixin",
             COMMON + "game.roles.robot.RobotAbilityMixin",
@@ -204,7 +209,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(CLIENT + "compat.sodium.VeilFluidNormalMixin")) return VeilFluidCompat.REQUIRED;
 
         // SVC Mixins
-        if (VOICE_CHAT_MIXIN.contains(mixinClassName) && !loader.isModLoaded("noellesroles"))
+        if (VOICE_CHAT_MIXIN.contains(mixinClassName) && !loader.isModLoaded("voicechat"))
             return false;
 
         // Add-ons Mixins
