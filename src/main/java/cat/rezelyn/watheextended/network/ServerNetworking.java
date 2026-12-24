@@ -49,6 +49,7 @@ public final class ServerNetworking {
         public static final boolean NoellesRoles = FabricLoader.getInstance().isModLoaded("noellesroles");
         public static final boolean StarExpress = FabricLoader.getInstance().isModLoaded("starexpress");
         public static final boolean StupidExpress = FabricLoader.getInstance().isModLoaded("stupid_express");
+        public static final boolean WathExtras = FabricLoader.getInstance().isModLoaded("wathextras");
 
         private isLoaded() {
         }
