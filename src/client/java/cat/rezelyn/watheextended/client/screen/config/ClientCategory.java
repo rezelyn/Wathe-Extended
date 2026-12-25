@@ -44,6 +44,14 @@ public final class ClientCategory {
                 .controller(Controllers.string())
                 .validator(ClientCategory::pronouns));
 
+        /// STREAMER MODE
+        builder.option(WatheExtendedClientConfig.STREAMER_MODE.key(), option -> option
+                .name(text("category.client.opt.streamermode"))
+                .description(text("category.client.opt.streamermode.desc"))
+                .binding(WatheExtendedClientConfig.STREAMER_MODE.defaultValue(), WatheExtendedClientConfig.STREAMER_MODE::get, WatheExtendedClientConfig.STREAMER_MODE::set)
+                .controller(Controllers.bool(true))
+                .formatter(ScreenUtils::onOff));
+
         // HUD
         builder.entry(new EntryDefinition.FullWidthLabel(
                 "category.client.label.hud",

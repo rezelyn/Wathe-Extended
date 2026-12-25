@@ -160,6 +160,8 @@
   "gui.watheextended.config.category.client.label.player": "Player",
   "gui.watheextended.config.category.client.opt.pronouns": "Pronouns",
   "gui.watheextended.config.category.client.opt.pronouns.desc": "§8Example: she/her, he/him, they/them§r\n\nSetup your pronouns! These will be shown under your username when other players look at you up close.\nIf the value is empty, pronouns will not be shown.",
+  "gui.watheextended.config.category.client.opt.streamermode": "Streamer Mode",
+  "gui.watheextended.config.category.client.opt.streamermode.desc": "When enabled, adds a prefix before your name to notify to others that you are livestreaming.",
   "gui.watheextended.config.category.client.label.hud": "HUD",
   "gui.watheextended.config.category.client.opt.showchat": "Toggle Chat",
   "gui.watheextended.config.category.client.opt.showchat.desc": "When enabled, restore the chat HUD in read-only mode during an active game.\n\n§7OP players are still able to send messages and commands during a game.",

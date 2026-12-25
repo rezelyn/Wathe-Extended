@@ -17,6 +17,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -125,13 +126,12 @@ public final class UnifiedNameRenderer {
      * @param alphaMask the fade value to apply to the colors
      * @return the y position for the next line
      */
-    private static int drawRoleAndModifiers(
-            TextRenderer renderer,
-            DrawContext context,
-            GameWorldComponent game,
-            PlayerEntity target,
-            int y,
-            int alphaMask) {
+    private static int drawRoleAndModifiers(TextRenderer renderer,
+                                            DrawContext context,
+                                            GameWorldComponent game,
+                                            PlayerEntity target,
+                                            int y,
+                                            int alphaMask) {
         int startY = y;
         loadDisplayCache();
 
@@ -193,25 +193,23 @@ public final class UnifiedNameRenderer {
         }
 
         UUID disguiseUuid = getMorphlingDisguise(target);
+        UUID shownUuid = disguiseUuid == null ? target.getUuid() : disguiseUuid;
         Text username;
-        try {
-            PlayerEntity appearance = disguiseUuid == null
-                    ? null
-                    : target.getWorld().getPlayerByUuid(disguiseUuid);
-            username = appearance == null ? target.getDisplayName() : appearance.getDisplayName();
-        } catch (Throwable ignored) {
-            username = Text.literal(target.getGameProfile().getName());
-        }
-
         if (psycho) {
             username = Text.literal("urscrewed" + "X".repeat(viewer.getRandom().nextInt(8)))
                     .styled(style -> style.withObfuscated(true).withColor(0xAA0000));
+        } else {
+            // The tab list name already has the prefixes. A disguise uses the entry of the player it copies
+            PlayerListEntry entry = viewer.networkHandler.getPlayerListEntry(shownUuid);
+            if (entry != null && entry.getDisplayName() != null) username = entry.getDisplayName();
+            else if (entry != null && disguiseUuid != null) username = Text.literal(entry.getProfile().getName());
+            else username = target.getDisplayName();
         }
 
         y = drawLine(renderer, context, username, y, 0xFFFFFF | alphaMask);
 
         // Compat: Morphling ability shows the pronouns of the player they took the appearance from, if any
-        String pronouns = WatheExtendedServerConfig.PRONOUNS.clientValue(disguiseUuid == null ? target.getUuid() : disguiseUuid);
+        String pronouns = WatheExtendedServerConfig.PRONOUNS.clientValue(shownUuid);
         if (!target.isInvisible()
                 && !seesMorphs
                 && pronouns != null
@@ -233,13 +231,12 @@ public final class UnifiedNameRenderer {
      * @param alphaMask the fade value to apply to the colors
      * @return the y position for the next line
      */
-    private static int drawSpectatorInfo(
-            TextRenderer renderer,
-            DrawContext context,
-            GameWorldComponent game,
-            PlayerEntity target,
-            int y,
-            int alphaMask) {
+    private static int drawSpectatorInfo(TextRenderer renderer,
+                                         DrawContext context,
+                                         GameWorldComponent game,
+                                         PlayerEntity target,
+                                         int y,
+                                         int alphaMask) {
         String executionerTarget = game.isRunning() && isExecutioner(game, target) ? getExecutionerTarget(target) : null;
         if (executionerTarget != null) {
             y = drawLine(renderer, context, Text.literal("Target: " + executionerTarget), (int) (y + renderer.fontHeight / SECTION_GAP),
@@ -266,14 +263,13 @@ public final class UnifiedNameRenderer {
      * @param y         the y position to start at
      * @param alphaMask the fade value to apply to the colors
      */
-    private static void drawCompatibilityStatus(
-            TextRenderer renderer,
-            DrawContext context,
-            GameWorldComponent game,
-            ClientPlayerEntity viewer,
-            PlayerEntity target,
-            int y,
-            int alphaMask) {
+    private static void drawCompatibilityStatus(TextRenderer renderer,
+                                                DrawContext context,
+                                                GameWorldComponent game,
+                                                ClientPlayerEntity viewer,
+                                                PlayerEntity target,
+                                                int y,
+                                                int alphaMask) {
         KinsWatheAccess.HackerStatus hacker = KinsWatheAccess.getHackerStatus(game, viewer, target);
         StupidExpressAccess.DousedStatus doused = StupidExpressAccess.getArsonistDousedStatus(game, viewer, target);
         if (hacker == null && doused == null) return;
@@ -304,13 +300,12 @@ public final class UnifiedNameRenderer {
         return y + renderer.fontHeight + LINE_SPACING;
     }
 
-    private static int drawSegments(
-            TextRenderer renderer,
-            DrawContext context,
-            List<Segment> segments,
-            int gap,
-            int y,
-            int alphaMask) {
+    private static int drawSegments(TextRenderer renderer,
+                                    DrawContext context,
+                                    List<Segment> segments,
+                                    int gap,
+                                    int y,
+                                    int alphaMask) {
         int totalWidth = gap * (segments.size() - 1);
         for (Segment segment : segments) totalWidth += renderer.getWidth(segment.text());
 

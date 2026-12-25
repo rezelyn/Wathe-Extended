@@ -4,6 +4,7 @@ import cat.rezelyn.watheextended.WatheExtended;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.GameStatus;
 import cat.rezelyn.watheextended.api.SoundPlayer;
+import cat.rezelyn.watheextended.api.UsernamePrefixes;
 import cat.rezelyn.watheextended.command.PronounsCommand;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.game.LastStand;
@@ -77,6 +78,7 @@ public final class ServerNetworking {
         PayloadTypeRegistry.playS2C().register(StaminaResetPayload.ID, StaminaResetPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(SoundPlayer.Payload.ID, SoundPlayer.Payload.CODEC);
         PayloadTypeRegistry.playS2C().register(SwapperTeleportPayload.ID, SwapperTeleportPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(UsernamePrefixes.StreamerModePayload.ID, UsernamePrefixes.StreamerModePayload.CODEC);
         PayloadTypeRegistry.playC2S().register(PronounsManager.UpdatePayload.ID, PronounsManager.UpdatePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(PronounsManager.SyncPayload.ID, PronounsManager.SyncPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(LastStand.LastStandPayload.ID, LastStand.LastStandPayload.CODEC);
@@ -88,6 +90,12 @@ public final class ServerNetworking {
 
             SoundPlayer.atEntity(player, cue.sound, SoundCategory.PLAYERS, 0.4f, 1f);
         });
+
+        ServerPlayNetworking.registerGlobalReceiver(UsernamePrefixes.StreamerModePayload.ID, (payload, context) -> context.server().execute(() -> {
+            ServerPlayerEntity player = context.player();
+            UsernamePrefixes.setStreamerMode(player.getUuid(), payload.enabled());
+            UsernamePrefixes.refresh(player);
+        }));
 
         ServerPlayNetworking.registerGlobalReceiver(PronounsManager.UpdatePayload.ID, (payload, context) -> {
             try {
@@ -126,6 +134,8 @@ public final class ServerNetworking {
     }
 
     private static void onPlayerLeave(ServerPlayerEntity player) {
+        UsernamePrefixes.setStreamerMode(player.getUuid(), false);
+
         if (!player.isSpectator()) {
             var world = player.getServerWorld().getServer().getOverworld();
             WatheExtendedWorldComponent.KEY.get(world).clearKilledPlayersUUID(player.getUuid());

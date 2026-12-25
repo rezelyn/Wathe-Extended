@@ -6,6 +6,7 @@ import cat.rezelyn.orelib.api.setting.SettingKey;
 import cat.rezelyn.watheextended.api.config.AddonOption;
 import cat.rezelyn.watheextended.client.api.InstinctClient;
 import cat.rezelyn.watheextended.client.api.ProneClient;
+import cat.rezelyn.watheextended.client.network.ClientNetworking;
 import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 
 import java.util.LinkedHashSet;
@@ -20,6 +21,10 @@ import static cat.rezelyn.watheextended.api.config.AddonSources.*;
 public final class WatheExtendedClientConfig {
 
     private static final StaticFieldConfig CONFIG = ConfigFile.inConfigDir("watheextended/client.json").bindStaticFields(WatheExtendedClientConfig.class);
+
+    private static boolean streamerMode = false;
+    public static final LocalSetting<Boolean> STREAMER_MODE = file(
+            "client.streamermode", Boolean.class, "streamerMode", () -> streamerMode);
 
     private static boolean showChatDuringGame = true;
     public static final LocalSetting<Boolean> SHOW_CHAT_DURING_GAME = file(

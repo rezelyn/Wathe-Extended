@@ -3,6 +3,7 @@ package cat.rezelyn.watheextended.client.network;
 import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.SoundPlayer;
+import cat.rezelyn.watheextended.api.UsernamePrefixes;
 import cat.rezelyn.watheextended.client.render.hud.LastStandRenderer;
 import cat.rezelyn.watheextended.client.screen.GuidebookScreen;
 import cat.rezelyn.watheextended.client.utils.PronounsCache;
@@ -46,6 +47,12 @@ public final class ClientNetworking {
                         ((PlayerSprintTimeAccessor) context.player()).watheextended$setSprintingTicks(payload.sprintTicks()));
 
         RuntimeSetting.onChange(WatheExtendedServerConfig.ID, GuidebookScreen::invalidateIfOpen);
+    }
+
+    public static void syncStreamerMode(boolean enabled) {
+        if (ClientPlayNetworking.canSend(UsernamePrefixes.StreamerModePayload.ID)) {
+            ClientPlayNetworking.send(new UsernamePrefixes.StreamerModePayload(enabled));
+        }
     }
 
     private static void handleSound(SoundPlayer.Payload payload, ClientPlayNetworking.Context context) {

@@ -87,10 +87,12 @@
     "game.shop.ShopEntryAccessor",
     "game.BlockInteractionProtectionMixin",
     "game.GameFunctionsMixin",
-    "game.TrainMapEffectMixin",
+    "game.GameWorldComponentMixin",
+    "game.OperatorPrefixMixin",
+    "game.PlayerListNameMixin",
     "game.ServerChatMixin",
     "game.ShooterPunishmentMixin",
-    "game.GameWorldComponentMixin"
+    "game.TrainMapEffectMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -43,6 +43,9 @@ public final class VoiceGroupLabelsRenderer {
             String username = entry.getProfile().getName();
             if (username == null || username.isBlank()) continue;
 
+            Text displayName = entry.getDisplayName();
+            if (displayName == null) displayName = Text.literal(username);
+
             String pronouns = PronounsCache.get(uuid);
             if (pronouns != null) pronouns = pronouns.strip();
             boolean hasPronouns = pronouns != null && !pronouns.isEmpty();
@@ -57,7 +60,7 @@ public final class VoiceGroupLabelsRenderer {
             context.getMatrices().push();
             context.getMatrices().translate(labelX, labelY, 0.0f);
             context.getMatrices().scale(labelScale, labelScale, 1.0f);
-            context.drawText(client.textRenderer, Text.literal(username), 0, 0, 0xFFFFFFFF, true);
+            context.drawText(client.textRenderer, displayName, 0, 0, 0xFFFFFFFF, true);
 
             if (hasPronouns) {
                 context.getMatrices().push();

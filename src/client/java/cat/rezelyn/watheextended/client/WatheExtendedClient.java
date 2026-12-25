@@ -74,6 +74,7 @@ public class WatheExtendedClient implements ClientModInitializer {
     private static void onJoin() {
         InstinctClient.reset();
         ProneClient.reset();
+        ClientNetworking.syncStreamerMode(WatheExtendedClientConfig.STREAMER_MODE.get());
     }
 
     private static void onDisconnect() {
