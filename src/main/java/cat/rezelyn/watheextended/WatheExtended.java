@@ -1,5 +1,6 @@
 package cat.rezelyn.watheextended;
 
+import cat.rezelyn.watheextended.api.ChatFormatting;
 import cat.rezelyn.watheextended.command.MapVariablesCommand;
 import cat.rezelyn.watheextended.command.PronounsCommand;
 import cat.rezelyn.watheextended.command.TeleportationSlotsCommand;
@@ -90,6 +91,7 @@ public class WatheExtended implements ModInitializer {
         ServerNetworking.register();
         ServerTick.register();
 
+        ChatFormatting.register();
         GameEvents.register();
         LastStand.register();
 
