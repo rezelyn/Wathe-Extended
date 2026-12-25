@@ -23,7 +23,12 @@ public class HauntedVoiceChatPlugin implements VoicechatPlugin
     public String getPluginId() {
         return WatheExtended.MOD_ID;
     }
+private static final Identifier PARANOID_KILLER_ID =
+    Identifier.of("noellesroles", "the_insane_damned_paranoid_killer");
 
+private static boolean isParanoidKiller(Role role) {
+    return role != null && PARANOID_KILLER_ID.equals(role.identifier());
+}
     //Sends spectator voice packets to all (killer) players with the haunted modifier (skipping those that already are the noelles roles "IDPKoDDDaW")
     public void hauntedMicrophoneEvent(MicrophonePacketEvent event)
     {
@@ -37,7 +42,7 @@ public class HauntedVoiceChatPlugin implements VoicechatPlugin
         {
             spectator.getWorld().getPlayers().forEach((p) -> {
                 if (modifier.isModifier(p, WatheExtendedModifiers.HAUNTED)
-                    && !worldComponent.isRole(p, Noellesroles.THE_INSANE_DAMNED_PARANOID_KILLER_OF_DOOM_DEATH_DESTRUCTION_AND_WAFFLES)
+&& !isParanoidKiller(worldComponent.getRole(p))
                     && GameFunctions.isPlayerAliveAndSurvival(p))
                 {
                     double distanceModifier = (double) WatheExtendedServerConfig.hauntedVoicesMaxDistanceMultiplier;
