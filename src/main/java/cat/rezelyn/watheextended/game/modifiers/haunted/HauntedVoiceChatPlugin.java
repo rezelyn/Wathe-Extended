@@ -14,7 +14,8 @@ import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.GameMode;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
-import org.agmas.noellesroles.Noellesroles;
+import dev.doctor4t.wathe.api.Role;
+import net.minecraft.util.Identifier;
 
 public class HauntedVoiceChatPlugin implements VoicechatPlugin
 {
