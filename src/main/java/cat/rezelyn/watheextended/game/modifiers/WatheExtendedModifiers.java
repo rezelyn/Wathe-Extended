@@ -23,6 +23,7 @@ public final class WatheExtendedModifiers {
   public static Modifier INTROVERTED;
   public static Modifier TAXED;
   public static Modifier ADAPTIVE;
+  public static Modifier HAUNTED;
 
   private WatheExtendedModifiers() {}
 
@@ -54,6 +55,15 @@ public final class WatheExtendedModifiers {
                 new ArrayList<>(),
                 true,
                 false));
+
+    HAUNTED = HMLModifiers.registerModifier(
+            new Modifier(
+                    WatheExtended.id("haunted"),
+                    0x6A61A5,
+                    new ArrayList<>(),
+                    new ArrayList<>(),
+                    true,
+                    false));
 
     ServerLifecycleEvents.SERVER_STARTED.register(
         server -> {

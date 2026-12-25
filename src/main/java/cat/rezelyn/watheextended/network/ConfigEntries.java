@@ -3,7 +3,6 @@ package cat.rezelyn.watheextended.network;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.component.WatheExtendedWorldComponent;
 import cat.rezelyn.watheextended.game.*;
-import cat.rezelyn.watheextended.index.*;
 import cat.rezelyn.watheextended.api.RolesId;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import cat.rezelyn.watheextended.api.ModifiersId;
@@ -207,6 +206,18 @@ public final class ConfigEntries {
         0.50f,
         () -> WatheExtendedServerConfig.adaptiveBonusMultiplier,
         "adaptiveBonusMultiplier");
+
+    // Haunted Modifier
+    registerFloat(
+            "watheextended.haunted.voicesMaxDistanceMultiplier",
+            0.5f,
+            () -> WatheExtendedServerConfig.hauntedVoicesMaxDistanceMultiplier,
+            "hauntedVoicesMaxDistanceMultiplier");
+    registerBool(
+            "watheextended.haunted.allowKillersToHaunt",
+            true,
+            () -> WatheExtendedServerConfig.hauntedAllowKillersToHaunt,
+            "hauntedAllowKillersToHaunt");
 
     // Cleaner
     registerInt(
