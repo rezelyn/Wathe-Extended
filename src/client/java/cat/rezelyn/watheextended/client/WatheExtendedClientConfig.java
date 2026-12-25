@@ -114,6 +114,7 @@ public final class WatheExtendedClientConfig {
     private static <T> LocalSetting<T> file(String id, Class<T> type, String field, Supplier<T> read) {
         return new LocalSetting<>(SettingKey.of(id, type), read.get(), read, value -> {
             if (!CONFIG.set(field, value)) throw new IllegalArgumentException("Invalid value for " + field);
+            if ("streamerMode".equals(field)) ClientNetworking.syncStreamerMode((Boolean) value);
             if ("instinctMode".equals(field)) InstinctClient.resetToggle();
             if ("proneMode".equals(field)) ProneClient.resetToggle();
         }, () -> true);
