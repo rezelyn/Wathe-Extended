@@ -224,7 +224,7 @@ java {
 
 def licenseArchiveName = project.archives_base_name.toString()
 jar {
-    from("LICENSE") {
+    from("LICENSE.md") {
         rename { "${it}_${licenseArchiveName}" }
     }
 }
