@@ -105,6 +105,7 @@
   "announcement.modifier.watheextended.introverted": "Introverted",
   "announcement.modifier.watheextended.taxed": "Taxed",
   "announcement.modifier.watheextended.adaptive": "Adaptive",
+  "announcement.modifier.watheextended.haunted": "Haunted",
 
   "command.watheextended.pronouns.set": "Your pronouns have been set to: %s",
   "command.watheextended.pronouns.set_other": "%s's pronouns have been set to: %s",
@@ -571,6 +572,10 @@
   "gui.watheextended.config.category.modifiers.opt.adaptive.penaltyreduction.desc": "Fraction of kill income deducted when a killer repeats the same kill method consecutively\n(e.g. 25% = -25% income awarded).",
   "gui.watheextended.config.category.modifiers.opt.adaptive.bonusmultiplier": "Unique-Method Bonus",
   "gui.watheextended.config.category.modifiers.opt.adaptive.bonusmultiplier.desc": "Fraction of kill income added as a bonus when a killer uses a different kill method from their last kill\n(e.g. 50% = +50% income awarded).",
+  "gui.watheextended.config.category.modifiers.opt.haunted.voicesmaxdistancemultiplier": "Voices Maximum Audible Distance Multiplier",
+  "gui.watheextended.config.category.modifiers.opt.haunted.voicesmaxdistancemultiplier.desc": "Multiplier for how far away you can hear dead players while haunted.\nSetting this to a really low value (close to but not 0) will functionally restrict haunting to players who are possessing the haunted player via spectator.",
+  "gui.watheextended.config.category.modifiers.opt.haunted.allowkillerstohaunt": "Allow Killers To Haunt",
+  "gui.watheextended.config.category.modifiers.opt.haunted.allowkillerstohaunt.desc": "Whether or not haunted players can hear killers (and other non-innocent players).\nThis can help reduce the chance that dead killers try to help their friends.",
   "gui.watheextended.config.category.modifiers.opt.guesser.allowcivillian": "Allow Civilian Guessers",
   "gui.watheextended.config.category.modifiers.opt.guesser.allowcivillian.desc": "Civilians can receive the Guesser modifier.",
   "gui.watheextended.config.category.modifiers.opt.guesser.wrongguessmode": "Wrong Guess Outcome",
@@ -816,5 +821,6 @@
   "gui.watheextended.guidebook.modifier.desc.stupid_express.lovers": "Will assign pair of players as lovers, if one of the lovers dies, the other one dies of heartbreak.\nTheir goal is to be the last two standing, but they can win alongside the §2Civilians§r if they are both §2Civilians§r.",
   "gui.watheextended.guidebook.modifier.desc.watheextended.introverted": "You hate being into large crowds.\nIf more than %s players are around you inside a radius of %s blocks you will start feeling anxious, your {icon:mood} §2mood§r will decrease faster.\nIf you are alone or with only one player, your {icon:mood} §2mood§r will decrease slower.",
   "gui.watheextended.guidebook.modifier.desc.watheextended.taxed": "The IRS is watching.\nKill more than %s player(s) within %s seconds and your kill rewards will be taxed by %s%.\nPassive income is not affected.",
-  "gui.watheextended.guidebook.modifier.desc.watheextended.adaptive": "Variety is the spice of death.\nConsecutive kills with the same method award only %s% of your kill income.\nConsecutive kills using different methods award +%s% of your kill income."
+  "gui.watheextended.guidebook.modifier.desc.watheextended.adaptive": "Variety is the spice of death.\nConsecutive kills with the same method award only %s% of your kill income.\nConsecutive kills using different methods award +%s% of your kill income.",
+  "gui.watheextended.guidebook.modifier.desc.watheextended.haunted": "I hear dead people.\nYou can hear dead people.\nYou cannot not hear dead people."
 }
