@@ -25,13 +25,13 @@ public class DreamerStealthyModifierMixin {
     )
 
     private static void watheextended$excludeStealthyFromDreamer(int count,
-                                                                  List<ServerPlayerEntity> players,
-                                                                  GameWorldComponent game,
-                                                                  int modifierCount,
-                                                                  WorldModifierComponent modifiers,
-                                                                  Modifier modifier,
-                                                                  CallbackInfo ci,
-                                                                  @Local ServerPlayerEntity first) {
+                                                                 List<ServerPlayerEntity> players,
+                                                                 GameWorldComponent game,
+                                                                 int modifierCount,
+                                                                 WorldModifierComponent modifiers,
+                                                                 Modifier modifier,
+                                                                 CallbackInfo ci,
+                                                                 @Local ServerPlayerEntity first) {
         if (STEALTHY_MODIFIER_ID.equals(modifier.identifier().toString()) && game.isRole(first, KinsWatheRoles.DREAMER)) {
             ci.cancel();
         }

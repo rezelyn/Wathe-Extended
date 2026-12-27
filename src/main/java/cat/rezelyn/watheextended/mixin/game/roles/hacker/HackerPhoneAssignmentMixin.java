@@ -19,20 +19,20 @@ public abstract class HackerPhoneAssignmentMixin {
             remap = true)
     )
 
-    private static boolean watheextended$avoidDuplicateHackerPhone(ServerPlayerEntity recipient, ItemStack stack) {
-        if (stack.isOf(KinsWatheItems.PHONE)) {
-            if (AssignedRole.hasRole(recipient, "noellesroles:vulture")) {
-                for (int slot = 0; slot < recipient.getInventory().size(); slot++) {
-                    if (recipient.getInventory().getStack(slot).isOf(KinsWatheItems.PHONE)) return false;
+    private static boolean watheextended$avoidDuplicateHackerPhone(ServerPlayerEntity player, ItemStack item) {
+        if (item.isOf(KinsWatheItems.PHONE)) {
+            if (AssignedRole.hasRole(player, "noellesroles:vulture")) {
+                for (int slot = 0; slot < player.getInventory().size(); slot++) {
+                    if (player.getInventory().getStack(slot).isOf(KinsWatheItems.PHONE)) return false;
                 }
-                return recipient.giveItemStack(stack);
+                return player.giveItemStack(item);
             }
 
-            for (int slot = 0; slot < recipient.getInventory().size(); slot++) {
-                if (recipient.getInventory().getStack(slot).isOf(KinsWatheItems.PHONE)) return false;
+            for (int slot = 0; slot < player.getInventory().size(); slot++) {
+                if (player.getInventory().getStack(slot).isOf(KinsWatheItems.PHONE)) return false;
             }
         }
 
-        return recipient.giveItemStack(stack);
+        return player.giveItemStack(item);
     }
 }
