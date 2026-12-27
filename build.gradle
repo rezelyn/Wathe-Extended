@@ -167,10 +167,10 @@ dependencies {
     modCompileOnly "dev.isxander:yet-another-config-lib:${project.yacl_version}"
     modRuntimeOnly "dev.isxander:yet-another-config-lib:${project.yacl_version}"
     modImplementation "me.fzzyhmstrs:fzzy_config:${project.fzzyConfigVersion}"
-    annotationProcessor modImplementation("io.wispforest:owo-lib:${project.owo_version}")
+    modImplementation "io.wispforest:owo-lib:${project.owo_version}"
 
     // FOR CONTRIBUTORS:
-    // Prefer dropping the libraries you need into the "libs" folder over adding new Maven
+    // Prefer dropping the libraries/mods you need into the "libs" folder over adding new Maven
     // repositories or Gradle dependencies. Only add when necessary.
     modCompileOnly fileTree(dir: 'libs', include: '*.jar')
     modRuntimeOnly fileTree(dir: 'libs', include: '*.jar')
