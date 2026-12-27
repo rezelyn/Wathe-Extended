@@ -78,7 +78,10 @@
     "screens.GameMenuScreenMixin",
     "screens.LimitedInventoryScreenMixin",
     "sound.PositionalCueMixin",
-    "sound.SourceAccessor"
+    "sound.SourceAccessor",
+    "spectator.SpectatorHighlightMixin",
+    "spectator.SpectatorRenderMixin",
+    "spectator.SpectatorTargetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
