@@ -34,6 +34,7 @@
     "game.roles.infected.InfectedInstinctMixin",
     "game.roles.judge.JudgeHudMixin",
     "game.roles.judge.JudgePickerTooltipMixin",
+    "game.roles.judge.JudgePlayerWidgetMixin",
     "game.roles.morphling.MorphlingActiveRowMixin",
     "game.roles.morphling.MorphlingHudMixin",
     "game.roles.necromancer.NecromancerHudMixin",
