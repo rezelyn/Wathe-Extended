@@ -26,6 +26,7 @@ public final class WatheExtendedModifiers {
     public static Modifier INTROVERTED;
     public static Modifier TAXED;
     public static Modifier ADAPTIVE;
+    public static Modifier HAUNTED;
 
     private WatheExtendedModifiers() {
     }
@@ -48,6 +49,13 @@ public final class WatheExtendedModifiers {
         ADAPTIVE = HMLModifiers.registerModifier(new Modifier(
                 WatheExtended.id("adaptive"),
                 0x4FC978,
+                new ArrayList<>(),
+                new ArrayList<>(),
+                true,
+                false));
+        HAUNTED = HMLModifiers.registerModifier(new Modifier(
+                WatheExtended.id("haunted"),
+                0x6A61A5,
                 new ArrayList<>(),
                 new ArrayList<>(),
                 true,

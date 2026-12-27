@@ -108,6 +108,10 @@ public final class ConfigEntries {
         ConfigSchema.global(WatheExtendedServerConfig.ADAPTIVE_PENALTY_REDUCTION);
         ConfigSchema.global(WatheExtendedServerConfig.ADAPTIVE_BONUS_MULTIPLIER);
 
+        // Haunted Modifier
+        ConfigSchema.editorGlobal(WatheExtendedServerConfig.HAUNTED_VOICES_MAX_DISTANCE_MULTIPLIER);
+        ConfigSchema.editorGlobal(WatheExtendedServerConfig.HAUNTED_ALLOW_KILLERS_TO_HAUNT);
+
         // Cleaner
         ConfigSchema.global(WatheExtendedServerConfig.CLEANER_PLAYER_LIMIT);
         ConfigSchema.editorGlobal(WatheExtendedServerConfig.CLEANER_ACID_BARREL_COINS.runtime(),

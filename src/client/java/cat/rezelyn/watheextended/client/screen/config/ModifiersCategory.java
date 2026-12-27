@@ -171,6 +171,27 @@ public final class ModifiersCategory {
                         .validator(value -> range(value, 0.0f, 1.0f)));
             }
 
+            // Haunted
+            case "watheextended:haunted" -> {
+
+                /// VOICES MAX DISTANCE MULTIPLIER
+                builder.option(WatheExtendedServerConfig.HAUNTED_VOICES_MAX_DISTANCE_MULTIPLIER.key(), option -> option
+                        .name(text("category.modifiers.opt.haunted.voicesmaxdistancemultiplier"))
+                        .description(text("category.modifiers.opt.haunted.voicesmaxdistancemultiplier.desc"))
+                        .defaultValue(WatheExtendedServerConfig.HAUNTED_VOICES_MAX_DISTANCE_MULTIPLIER.fileDefault())
+                        .controller(Controllers.numberSlider(Float.class, 0.0f, 2.0f, 0.01f, false))
+                        .formatter(ScreenUtils::percent)
+                        .validator(value -> range(value, 0.0f, 2.0f)));
+
+                /// ALLOW KILLERS TO HAUNT
+                builder.option(WatheExtendedServerConfig.HAUNTED_ALLOW_KILLERS_TO_HAUNT.key(), option -> option
+                        .name(text("category.modifiers.opt.haunted.allowkillerstohaunt"))
+                        .description(text("category.modifiers.opt.haunted.allowkillerstohaunt.desc"))
+                        .defaultValue(WatheExtendedServerConfig.HAUNTED_ALLOW_KILLERS_TO_HAUNT.fileDefault())
+                        .controller(Controllers.bool(true))
+                        .formatter(ScreenUtils::onOff));
+            }
+
             // Guesser
             case "noellesroles:guesser" -> {
                 if (!isLoaded.NoellesRoles) return;

@@ -184,6 +184,14 @@ public final class WatheExtendedServerConfig {
             integer("watheextended.grenade.price", 350), "grenadePrice");
     private static int grenadePrice = GRENADE_PRICE.fileDefault();
 
+    public static final FileSetting<Boolean> HAUNTED_ALLOW_KILLERS_TO_HAUNT = new FileSetting<>(
+            bool("watheextended.haunted.allowKillersToHaunt", true), "hauntedAllowKillersToHaunt");
+    private static boolean hauntedAllowKillersToHaunt = HAUNTED_ALLOW_KILLERS_TO_HAUNT.fileDefault();
+
+    public static final FileSetting<Float> HAUNTED_VOICES_MAX_DISTANCE_MULTIPLIER = new FileSetting<>(
+            decimal("watheextended.haunted.voicesMaxDistanceMultiplier", 0.5f), "hauntedVoicesMaxDistanceMultiplier");
+    private static float hauntedVoicesMaxDistanceMultiplier = HAUNTED_VOICES_MAX_DISTANCE_MULTIPLIER.fileDefault();
+
     public static final FileSetting<Integer> HUNTING_KNIFE_COOLDOWN = new FileSetting<>(
             integer("watheextended.huntingKnife.cooldown", 45), "huntingKnifeCooldown");
     private static int huntingKnifeCooldown = HUNTING_KNIFE_COOLDOWN.fileDefault();
