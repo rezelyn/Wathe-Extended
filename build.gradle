@@ -168,7 +168,6 @@ dependencies {
     modRuntimeOnly "dev.isxander:yet-another-config-lib:${project.yacl_version}"
     modImplementation "me.fzzyhmstrs:fzzy_config:${project.fzzyConfigVersion}"
     annotationProcessor modImplementation("io.wispforest:owo-lib:${project.owo_version}")
-    include "io.wispforest:owo-sentinel:${project.owo_version}"
 
     // FOR CONTRIBUTORS:
     // Prefer dropping the libraries you need into the "libs" folder over adding new Maven
@@ -196,6 +195,7 @@ def resourceProperties = [
         wathe_version: project.wathe_version.toString(),
         harpymodloader_version: project.harpymodloader_version.toString(),
         veil_version: project.veil_version.toString(),
+        ratatouille_version: project.ratatouille_version.toString(),
 ]
 
 processResources {
@@ -279,12 +279,17 @@ modrinth {
         // Harpy Mod Loader
         required.project "harpymodloader"
 
+        // Libraries
+        required.project "veil"
+        required.project "ratatouille"
+
         // Supported add-ons
         optional.project "noelles-roles-tmm"
         optional.project "stupid-express"
         optional.project "starexpress"
         optional.project "kinswathe"
         optional.project "watheextraitems"
+        optional.project "wathextras"
 
         // Unsupported add-ons
         incompatible.project "harpy-express-more-shooter-punishments"

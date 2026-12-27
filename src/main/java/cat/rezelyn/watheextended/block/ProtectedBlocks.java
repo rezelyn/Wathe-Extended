@@ -2,7 +2,6 @@ package cat.rezelyn.watheextended.block;
 
 import dev.doctor4t.wathe.block.*;
 import net.minecraft.block.*;
-import sir.nicholascooke.watheextraitems.block.RadioBlock;
 
 public final class ProtectedBlocks {
 
@@ -22,8 +21,7 @@ public final class ProtectedBlocks {
         DECORATIONS,
         MUSIC,
         FOOD,
-        MISC,
-        RADIO
+        MISC
     }
 
     private ProtectedBlocks() {
@@ -97,15 +95,15 @@ public final class ProtectedBlocks {
 
             case DECORATIONS -> block instanceof OrnamentBlock;
 
-            case MUSIC -> block instanceof NoteBlock || block instanceof JukeboxBlock;
+            case MUSIC -> block instanceof NoteBlock
+                    || block instanceof JukeboxBlock
+                    || optionalCheck(block, "sir.nicholascooke.watheextraitems.block.RadioBlock");
 
             case FOOD -> block instanceof CakeBlock
                     || block instanceof CandleCakeBlock
                     || block instanceof CandleBlock;
 
             case MISC -> block instanceof BeaconBlock;
-
-            case RADIO -> block instanceof RadioBlock;
         };
     }
 

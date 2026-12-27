@@ -64,7 +64,8 @@
     "minecraft": "${minecraft_version}",
     "wathe": ">=${wathe_version}",
     "harpymodloader": ">=${harpymodloader_version}",
-    "veil": ">=${veil_version}"
+    "veil": ">=${veil_version}",
+    "ratatouille": ">=${ratatouille_version}"
   },
   "custom": {
     "cardinal-components": [

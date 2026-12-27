@@ -2,6 +2,10 @@ package cat.rezelyn.watheextended.mixin;
 
 import cat.rezelyn.watheextended.compat.sodium.VeilFluidCompat;
 import cat.rezelyn.watheextended.mixin.compat.LegacyWatheImportsMixin;
+import cat.rezelyn.watheextended.mixin.game.roles.amnesiac.AmnesiacCorpseRoleMixin;
+import cat.rezelyn.watheextended.mixin.game.roles.bodymaker.BodymakerCorpseRoleMixin;
+import cat.rezelyn.watheextended.mixin.game.roles.jester.JesterGunshotMixin;
+import cat.rezelyn.watheextended.mixin.game.roles.physician.PhysicianInfectionAlertMixin;
 import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
@@ -25,7 +29,19 @@ import java.util.Set;
  * <p>Legacy targets are registered through {@link LegacyWatheImportsMixin}
  *
  * <p>Each gate uses the package and entry from its mixin manifest. Mixins listed under
- * multiple add-ons require all of them.
+ * multiple add-ons require all of them:
+ *
+ * <ul>
+ *   <li>{@code PhysicianInfectionHighlightMixin} (client) and {@link PhysicianInfectionAlertMixin}:
+ *       {@code kinswathe} for the Physician, {@code noellesroles} for the infection
+ *   <li>{@link JesterGunshotMixin}: {@code kinswathe} for the Licensed Villain,
+ *       {@code noellesroles} for the Jester
+ *   <li>{@link BodymakerCorpseRoleMixin}: {@code kinswathe} for the Bodymaker,
+ *       {@code stupid_express} for the Amnesiac, see {@link AmnesiacCorpseRoleMixin}
+ * </ul>
+ *
+ * <p>Mixins with targets in several add-ons only require the add-on of each target, see
+ * {@link #SHARED_ADDON_MIXINS}.
  */
 public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
 
@@ -152,6 +168,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "game.roles.dreamer.DreamerInstinctMixin",
             CLIENT + "game.roles.judge.JudgeHudMixin",
             CLIENT + "game.roles.judge.JudgePickerTooltipMixin",
+            CLIENT + "game.roles.judge.JudgePlayerWidgetMixin",
             CLIENT + "game.roles.physician.PhysicianDeathReasonTextMixin",
             CLIENT + "game.roles.physician.PhysicianInfectionHighlightMixin",
             CLIENT + "item.tooltips.MedicalKitCooldownTooltipMixin",
@@ -161,7 +178,6 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             //
             COMMON + "game.item.CaptureDeviceSoundMixin",
             COMMON + "game.modifiers.dreamer.DreamerStealthyModifierMixin",
-            COMMON + "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
             COMMON + "game.roles.bellringer.BellringerAbilityMixin",
             COMMON + "game.roles.bodymaker.BodymakerCorpseRoleMixin",
             COMMON + "game.roles.cleaner.CleanerAbilityMixin",
@@ -189,6 +205,35 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
     );
 
     /**
+     * Mixins that target several add-ons at once, each target only needs its own add-on
+     *
+     * <ul>
+     *   <li>{@code AbilityRowsSlotsMixin}
+     *     <ul>
+     *       <li>{@code noellesroles}:
+     *           {@link org.agmas.noellesroles.client.ui.MorphlingPlayerWidget MorphlingPlayerWidget},
+     *           {@link org.agmas.noellesroles.client.ui.SwapperPlayerWidget SwapperPlayerWidget},
+     *           {@link org.agmas.noellesroles.client.ui.VoodooPlayerWidget VoodooPlayerWidget}
+     *       <li>{@code kinswathe}:
+     *           {@link org.BsXinQin.kinswathe.client.roles.judge.JudgePlayerWidget JudgePlayerWidget},
+     *           {@link org.BsXinQin.kinswathe.client.roles.bodymaker.BodymakerPlayerWidget BodymakerPlayerWidget},
+     *           {@link org.BsXinQin.kinswathe.client.roles.bodymaker.BodymakerDeathReasonWidget BodymakerDeathReasonWidget}
+     *     </ul>
+     *   <li>{@code TrapRendererMixin}
+     *     <ul>
+     *       <li>{@code noellesroles}:
+     *           {@link org.agmas.noellesroles.client.renderer.RoleMineEntityRenderer RoleMineEntityRenderer}
+     *       <li>{@code kinswathe}:
+     *           {@link org.BsXinQin.kinswathe.client.roles.technician.CaptureDeviceEntityRenderer CaptureDeviceEntityRenderer}
+     *     </ul>
+     * </ul>
+     */
+    private static final Set<String> SHARED_ADDON_MIXINS = Set.of(
+            CLIENT + "hud.ability.AbilityRowsSlotsMixin",
+            CLIENT + "item.model.TrapRendererMixin"
+    );
+
+    /**
      * Decides whether a mixin should be applied, based on which add-ons are installed
      *
      * <p>A mixin belonging to one of the add-on sets above is skipped if that add-on is missing,
@@ -212,10 +257,17 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
         if (VOICE_CHAT_MIXIN.contains(mixinClassName) && !loader.isModLoaded("voicechat"))
             return false;
 
-        // Add-ons Mixins
+        // Port Mixins
         if (mixinClassName.equals(LEGACY_IMPORTS_MIXIN) && !loader.isModLoaded("kinswathe"))
             return false;
 
+        // Shared Add-ons Mixins
+        if (SHARED_ADDON_MIXINS.contains(mixinClassName)) {
+            if (targetClassName.startsWith("org.agmas.noellesroles.")) return loader.isModLoaded("noellesroles");
+            if (targetClassName.startsWith("org.BsXinQin.kinswathe.")) return loader.isModLoaded("kinswathe");
+        }
+
+        // Add-ons Mixins
         if (NOELLES_ROLES_MIXINS.contains(mixinClassName) && !loader.isModLoaded("noellesroles"))
             return false;
         if (STARRY_EXPRESS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("starexpress"))
