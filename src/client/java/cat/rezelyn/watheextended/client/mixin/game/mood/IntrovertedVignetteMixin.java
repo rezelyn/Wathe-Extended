@@ -10,7 +10,6 @@ import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
@@ -52,7 +51,7 @@ public abstract class IntrovertedVignetteMixin {
     @Unique
     private static boolean watheextended$isInsideCrowd(PlayerEntity player) {
         try {
-            if (player == null || !FabricLoader.getInstance().isModLoaded("harpymodloader")) return false;
+            if (player == null) return false;
             if (WatheExtendedModifiers.INTROVERTED == null) return false;
             if (PlayerPsychoComponent.KEY.get(player).getPsychoTicks() > 0) return false;
 

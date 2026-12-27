@@ -1,9 +1,9 @@
 package cat.rezelyn.watheextended.client.compat;
 
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -25,7 +25,7 @@ public final class KinsWatheAccess {
 
     public static HackerStatus getHackerStatus(
             GameWorldComponent game, PlayerEntity viewer, PlayerEntity target) {
-        if (!isLoaded() || game == null || viewer == null || target == null) return null;
+        if (!isLoaded.KinsWathe || game == null || viewer == null || target == null) return null;
         try {
             Role hackerRole = game.getRole(viewer);
             if (hackerRole == null
@@ -69,7 +69,7 @@ public final class KinsWatheAccess {
     }
 
     public static boolean isHackerCohortTarget(GameWorldComponent game, PlayerEntity viewer, PlayerEntity target) {
-        if (!isLoaded() || game == null || viewer == null || target == null) return false;
+        if (!isLoaded.KinsWathe || game == null || viewer == null || target == null) return false;
         try {
             Role viewerRole = game.getRole(viewer);
             Role targetRole = game.getRole(target);
@@ -86,10 +86,6 @@ public final class KinsWatheAccess {
         } catch (Throwable ignored) {
             return false;
         }
-    }
-
-    private static boolean isLoaded() {
-        return FabricLoader.getInstance().isModLoaded("kinswathe");
     }
 
     private static boolean isKillerNeutral(Role role) throws ReflectiveOperationException {

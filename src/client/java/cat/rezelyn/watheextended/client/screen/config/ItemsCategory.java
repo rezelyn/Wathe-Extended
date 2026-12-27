@@ -7,7 +7,6 @@ import cat.rezelyn.orelib.api.controller.Controllers;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.client.render.icon.IconRenderer;
 import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.text.Text;
 
 import static cat.rezelyn.watheextended.client.screen.ScreenUtils.range;
@@ -22,7 +21,7 @@ public class ItemsCategory {
         builder.name(text("category.items")).description(text("category.items.tooltip"));
 
         // Roleplay Items
-        if (FabricLoader.getInstance().isModLoaded("watheextraitems")) {
+        if (isLoaded.WatheExtraItems) {
             builder.group("items.roleplayItems", roleplayItems -> {
                 roleplayItems
                         .name(text("category.items.group.roleplay_items"))

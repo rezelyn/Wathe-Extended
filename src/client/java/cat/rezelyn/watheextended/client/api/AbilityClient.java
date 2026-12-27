@@ -3,12 +3,12 @@ package cat.rezelyn.watheextended.client.api;
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityConditions;
 import cat.rezelyn.watheextended.client.render.hud.ability.AbilityTip;
 import cat.rezelyn.watheextended.game.roles.avaricious.PickpocketAbility;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
@@ -26,9 +26,8 @@ public final class AbilityClient {
     }
 
     public static void register() {
-        var loader = FabricLoader.getInstance();
-        if (loader.isModLoaded("noellesroles") || loader.isModLoaded("kinswathe")) {
-            String name = loader.isModLoaded("noellesroles") ? "key.noellesroles.ability" : "key.kinswathe.ability";
+        if (isLoaded.NoellesRoles || isLoaded.KinsWathe) {
+            String name = isLoaded.NoellesRoles ? "key.noellesroles.ability" : "key.kinswathe.ability";
             ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
                 for (KeyBinding key : client.options.allKeys) {
                     if (name.equals(key.getTranslationKey())) binding = key;

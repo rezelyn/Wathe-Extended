@@ -17,7 +17,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
@@ -102,7 +101,7 @@ public class WatheExtendedClient implements ClientModInitializer {
     }
 
     private static void registerIntegrations() {
-        if (FabricLoader.getInstance().isModLoaded("starexpress")) {
+        if (isLoaded.StarExpress && isLoaded.NoellesRoles) {
             ClientLifecycleEvents.CLIENT_STARTED.register(client -> fixStarExpressAbilityBind());
         }
     }

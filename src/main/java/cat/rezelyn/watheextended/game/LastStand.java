@@ -4,6 +4,7 @@ import cat.rezelyn.watheextended.WatheExtended;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.AssignedModifier;
 import cat.rezelyn.watheextended.api.GameStatus;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.api.event.AllowPlayerDeath;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -92,6 +93,7 @@ public final class LastStand {
             victim.sendMessage(Text.literal(death.message), true);
         }
     }
+
     public static boolean isPending(UUID uuid) {
         return pending.containsKey(uuid);
     }
@@ -132,7 +134,7 @@ public final class LastStand {
 
     private static boolean isGuesser(PlayerEntity player) {
         try {
-            return AssignedModifier.hasModifier(player, Noellesroles.GUESSER);
+            return isLoaded.NoellesRoles && AssignedModifier.hasModifier(player, Noellesroles.GUESSER);
         } catch (Throwable ignored) {
         }
         return false;

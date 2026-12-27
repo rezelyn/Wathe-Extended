@@ -3,13 +3,13 @@ package cat.rezelyn.watheextended.client.mixin.game.roles.bodymaker;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.RolesDisplay;
 import cat.rezelyn.watheextended.client.widget.RolePickerWidget;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.Element;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -71,7 +71,7 @@ public abstract class BodymakerRolePickerMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void watheextended$bodymakerPickerInit(CallbackInfo ci) {
-        if (!FabricLoader.getInstance().isModLoaded("kinswathe")) return;
+        if (!isLoaded.KinsWathe) return;
 
         try {
             Class<?> bodymakerRole = Class.forName("org.BsXinQin.kinswathe.client.roles.bodymaker.BodymakerRoleWidget");
@@ -92,7 +92,7 @@ public abstract class BodymakerRolePickerMixin extends Screen {
 
             if (!isBodymakerUI) return;
 
-            if (roleWidget != null && FabricLoader.getInstance().isModLoaded("noellesroles")) {
+            if (roleWidget != null && isLoaded.NoellesRoles) {
                 try {
                     Class<?> guesserRole = Class.forName("org.agmas.noellesroles.client.ui.guesser.GuesserPlayerWidget");
                     Class<?> guesserPicker = Class.forName("org.agmas.noellesroles.client.ui.guesser.GuesserRoleWidget");

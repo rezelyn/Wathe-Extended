@@ -6,6 +6,7 @@ import cat.rezelyn.watheextended.mixin.game.roles.amnesiac.AmnesiacCorpseRoleMix
 import cat.rezelyn.watheextended.mixin.game.roles.bodymaker.BodymakerCorpseRoleMixin;
 import cat.rezelyn.watheextended.mixin.game.roles.jester.JesterGunshotMixin;
 import cat.rezelyn.watheextended.mixin.game.roles.physician.PhysicianInfectionAlertMixin;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
@@ -254,29 +255,29 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(CLIENT + "compat.sodium.VeilFluidNormalMixin")) return VeilFluidCompat.REQUIRED;
 
         // SVC Mixins
-        if (VOICE_CHAT_MIXIN.contains(mixinClassName) && !loader.isModLoaded("voicechat"))
+        if (VOICE_CHAT_MIXIN.contains(mixinClassName) && !isLoaded.VoiceChat)
             return false;
 
         // Port Mixins
-        if (mixinClassName.equals(LEGACY_IMPORTS_MIXIN) && !loader.isModLoaded("kinswathe"))
+        if (mixinClassName.equals(LEGACY_IMPORTS_MIXIN) && !isLoaded.KinsWathe)
             return false;
 
         // Shared Add-ons Mixins
         if (SHARED_ADDON_MIXINS.contains(mixinClassName)) {
-            if (targetClassName.startsWith("org.agmas.noellesroles.")) return loader.isModLoaded("noellesroles");
-            if (targetClassName.startsWith("org.BsXinQin.kinswathe.")) return loader.isModLoaded("kinswathe");
+            if (targetClassName.startsWith("org.agmas.noellesroles.")) return isLoaded.NoellesRoles;
+            if (targetClassName.startsWith("org.BsXinQin.kinswathe.")) return isLoaded.KinsWathe;
         }
 
         // Add-ons Mixins
-        if (NOELLES_ROLES_MIXINS.contains(mixinClassName) && !loader.isModLoaded("noellesroles"))
+        if (NOELLES_ROLES_MIXINS.contains(mixinClassName) && !isLoaded.NoellesRoles)
             return false;
-        if (STARRY_EXPRESS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("starexpress"))
+        if (STARRY_EXPRESS_MIXINS.contains(mixinClassName) && !isLoaded.StarExpress)
             return false;
-        if (STUPID_EXPRESS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("stupid_express"))
+        if (STUPID_EXPRESS_MIXINS.contains(mixinClassName) && !isLoaded.StupidExpress)
             return false;
-        if (KINS_WATHE_MIXINS.contains(mixinClassName) && !loader.isModLoaded("kinswathe"))
+        if (KINS_WATHE_MIXINS.contains(mixinClassName) && !isLoaded.KinsWathe)
             return false;
-        if (WATHE_EXTRA_ITEMS_MIXINS.contains(mixinClassName) && !loader.isModLoaded("watheextraitems"))
+        if (WATHE_EXTRA_ITEMS_MIXINS.contains(mixinClassName) && !isLoaded.WatheExtraItems)
             return false;
 
         return true;

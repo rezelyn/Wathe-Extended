@@ -3,6 +3,7 @@ package cat.rezelyn.watheextended.client.render.hud.ability;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
 import cat.rezelyn.watheextended.api.AssignedRole;
 import cat.rezelyn.watheextended.game.mood.DepressedMoodState;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -31,18 +32,6 @@ public final class AbilityConditions {
         return byMood(key) || byPlayerLimit(key);
     }
 
-    private static boolean byMood(AbilityKey key) {
-        return safely(() -> {
-            MinecraftClient client = MinecraftClient.getInstance();
-            PlayerEntity player = client.player;
-            if (player == null || client.world == null) return false;
-            return AssignedRole.findRole(player)
-                    .filter(role -> key.appliesTo(role.identifier().toString()))
-                    .map(role -> isDisabledByMood(player, role))
-                    .orElse(false);
-        });
-    }
-
     public static boolean isDisabledByMood(PlayerEntity player, Role role) {
         if (role.getMoodType()
                 != Role.MoodType.REAL
@@ -54,10 +43,23 @@ public final class AbilityConditions {
         return DepressedMoodState.ticks(player) >= delaySeconds * 20;
     }
 
+    private static boolean byMood(AbilityKey key) {
+        return check(() -> {
+            MinecraftClient client = MinecraftClient.getInstance();
+            PlayerEntity player = client.player;
+            if (player == null || client.world == null) return false;
+
+            return AssignedRole.findRole(player)
+                    .filter(role -> key.appliesTo(role.identifier().toString()))
+                    .map(role -> isDisabledByMood(player, role))
+                    .orElse(false);
+        });
+    }
+
     private static boolean byPlayerLimit(AbilityKey key) {
         if (!key.appliesTo(AbilityRoles.CLEANER)) return false;
 
-        return safely(() -> {
+        return check(() -> {
             MinecraftClient client = MinecraftClient.getInstance();
             int limit = WatheExtendedServerConfig.abilityCleanerPlayerLimit();
             if (limit <= 0 || client.world == null) return false;
@@ -74,27 +76,36 @@ public final class AbilityConditions {
         });
     }
 
-
     static boolean isPhantomInvisible() {
-        return safely(() -> {
+        if (!isLoaded.NoellesRoles) return false;
+
+        return check(() -> {
             MinecraftClient client = MinecraftClient.getInstance();
-            return AssignedRole.hasRole(client.player, AbilityRoles.PHANTOM)
-                    && client.player.hasStatusEffect(StatusEffects.INVISIBILITY);
+            return AssignedRole.hasRole(client.player, AbilityRoles.PHANTOM) && client.player.hasStatusEffect(StatusEffects.INVISIBILITY);
         });
     }
 
     static boolean canThiefSteal() {
-        return safely(() -> {
+        if (!isLoaded.StupidExpress) return false;
+
+        return check(() -> {
             MinecraftClient client = MinecraftClient.getInstance();
             PlayerEntity thief = client.player;
             if (thief == null || !thief.getMainHandStack().isEmpty()) return false;
 
             return AbilityTargets.underCrosshair(client, PlayerEntity.class)
-                    .filter(target -> ThiefTakeItemC2SPacket.validateStealAttempt(
-                            thief, target, AbilityCooldownComponent.KEY.get(thief))
-                    )
+                    .filter(target -> ThiefTakeItemC2SPacket.validateStealAttempt(thief, target, AbilityCooldownComponent.KEY.get(thief)))
                     .isPresent();
         });
+    }
+
+    public static boolean canDetectiveInvestigate(MinecraftClient client) {
+        return isLoaded.KinsWathe
+                && isDetective(client)
+                && hasInvestigationTarget(client)
+                && AbilityPlayerComponent.KEY.get(client.player).cooldown <= 0
+                && PlayerShopComponent.KEY.get(client.player).balance
+                >= ConfigWorldComponent.KEY.get(client.world).DetectiveAbilityPrice;
     }
 
     public static boolean isDetective(MinecraftClient client) {
@@ -107,16 +118,7 @@ public final class AbilityConditions {
                 .isPresent();
     }
 
-    public static boolean canInvestigate(MinecraftClient client) {
-        return isDetective(client)
-                && hasInvestigationTarget(client)
-                && AbilityPlayerComponent.KEY.get(client.player).cooldown <= 0
-                && PlayerShopComponent.KEY.get(client.player).balance
-                >= ConfigWorldComponent.KEY.get(client.world).DetectiveAbilityPrice;
-    }
-
-
-    private static boolean safely(BooleanSupplier check) {
+    private static boolean check(BooleanSupplier check) {
         try {
             return check.getAsBoolean();
         } catch (RuntimeException exception) {

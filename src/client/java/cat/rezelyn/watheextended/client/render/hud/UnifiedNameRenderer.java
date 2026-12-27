@@ -7,12 +7,12 @@ import cat.rezelyn.watheextended.api.RolesDisplay;
 import cat.rezelyn.watheextended.client.compat.KinsWatheAccess;
 import cat.rezelyn.watheextended.client.compat.StupidExpressAccess;
 import cat.rezelyn.watheextended.game.compat.KillerCohortAccess;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheGameModes;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerPsychoComponent;
 import dev.doctor4t.wathe.client.WatheClient;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
@@ -370,7 +370,7 @@ public final class UnifiedNameRenderer {
 
     private static boolean seesPsychosisMorphs(PlayerEntity viewer) {
         try {
-            return FabricLoader.getInstance().isModLoaded("noellesroles")
+            return isLoaded.NoellesRoles
                     && ConfigWorldComponent.KEY.get(viewer.getWorld()).insaneSeesMorphs
                     && WatheClient.moodComponent != null
                     && WatheClient.moodComponent.isLowerThanDepressed();
@@ -429,7 +429,7 @@ public final class UnifiedNameRenderer {
      */
     public static boolean shouldSuppressStupidExpress(Text text) {
         if (drawingCompatibilityStatus
-                || !FabricLoader.getInstance().isModLoaded("stupid_express")
+                || !isLoaded.StupidExpress
                 || !(text.getContent() instanceof TranslatableTextContent translatable)) return false;
 
         ClientPlayerEntity viewer = MinecraftClient.getInstance().player;
@@ -486,7 +486,7 @@ public final class UnifiedNameRenderer {
     }
 
     private static UUID getMorphlingDisguise(PlayerEntity target) {
-        if (!FabricLoader.getInstance().isModLoaded("noellesroles")) return null;
+        if (!isLoaded.NoellesRoles) return null;
 
         try {
             Object component = getNoellesComponent("org.agmas.noellesroles.morphling.MorphlingPlayerComponent", target);
@@ -498,7 +498,7 @@ public final class UnifiedNameRenderer {
     }
 
     private static String getExecutionerTarget(PlayerEntity executioner) {
-        if (!FabricLoader.getInstance().isModLoaded("noellesroles")) return null;
+        if (!isLoaded.NoellesRoles) return null;
         try {
             Object component = getNoellesComponent("org.agmas.noellesroles.executioner.ExecutionerPlayerComponent", executioner);
             UUID targetUuid = (UUID) readField(component, "target");

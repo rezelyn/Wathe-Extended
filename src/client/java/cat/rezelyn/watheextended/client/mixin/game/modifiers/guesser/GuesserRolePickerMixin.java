@@ -6,6 +6,7 @@ import cat.rezelyn.watheextended.client.widget.PlayerRowPagination;
 import cat.rezelyn.watheextended.client.widget.RolePickerWidget;
 import cat.rezelyn.watheextended.compat.AddonModCompat;
 import cat.rezelyn.watheextended.game.modifiers.guesser.GuesserRoles;
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.doctor4t.wathe.api.Role;
@@ -15,7 +16,6 @@ import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.Element;
@@ -112,7 +112,7 @@ public abstract class GuesserRolePickerMixin extends Screen {
         watheextended$voodooWidgets = new ArrayList<>();
         watheextended$judgeWidgets = new ArrayList<>();
 
-        if (!FabricLoader.getInstance().isModLoaded("noellesroles")) {
+        if (!isLoaded.NoellesRoles) {
             return;
         }
 
@@ -138,7 +138,7 @@ public abstract class GuesserRolePickerMixin extends Screen {
 
             GuesserPlayerWidget.selectedPlayer = null;
 
-            if (FabricLoader.getInstance().isModLoaded("kinswathe")) {
+            if (isLoaded.KinsWathe) {
                 try {
                     Class<?> bodymakerPicker = Class.forName("org.BsXinQin.kinswathe.client.roles.bodymaker.BodymakerPlayerWidget");
                     Class<?> bodymakerReason = Class.forName("org.BsXinQin.kinswathe.client.roles.bodymaker.BodymakerDeathReasonWidget");

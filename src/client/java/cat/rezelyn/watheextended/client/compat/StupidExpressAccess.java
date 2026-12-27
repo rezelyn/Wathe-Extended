@@ -1,8 +1,8 @@
 package cat.rezelyn.watheextended.client.compat;
 
+import cat.rezelyn.watheextended.network.ServerNetworking.isLoaded;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -22,7 +22,7 @@ public final class StupidExpressAccess {
     }
 
     public static DousedStatus getArsonistDousedStatus(GameWorldComponent game, PlayerEntity viewer, PlayerEntity target) {
-        if (!FabricLoader.getInstance().isModLoaded("stupid_express")
+        if (!isLoaded.StupidExpress
                 || game == null
                 || viewer == null
                 || target == null
