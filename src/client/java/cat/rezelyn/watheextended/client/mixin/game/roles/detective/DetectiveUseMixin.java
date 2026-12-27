@@ -28,7 +28,7 @@ public class DetectiveUseMixin {
     )
 
     private boolean watheextended$investigateOnUse(MinecraftClient client) {
-        if (client.currentScreen != null || !AbilityConditions.canInvestigate(client)) return true;
+        if (client.currentScreen != null || !AbilityConditions.canDetectiveInvestigate(client)) return true;
 
         if (isLoaded.StarExpress
                 && WatheExtendedServerConfig.STAREXPRESS_TAPE_TEAR_CHECK_COUNT.get() > 0
