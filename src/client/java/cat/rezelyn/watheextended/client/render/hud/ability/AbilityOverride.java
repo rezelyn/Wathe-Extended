@@ -47,6 +47,10 @@ public final class AbilityOverride {
             case Outcome.Ignore ignore -> OptionalInt.empty();
             case Outcome.Hide hide -> OptionalInt.of(HIDDEN_RESULT);
             case Outcome.Show show -> OptionalInt.of(AbilityTip.draw(context, renderer, show.tip(), show.color()));
+            case Outcome.ProgressReady ready -> {
+                AbilityTip.draw(context, renderer, ready.progress(), ready.color(), 1);
+                yield OptionalInt.of(AbilityTip.draw(context, renderer, ready.status(), 0xFFFFFF));
+            }
             case Outcome.NotReady blocked -> OptionalInt.of(AbilityTip.drawNotReady(context, renderer, blocked.detail(), blocked.keybind(), color));
         }).orElseGet(OptionalInt::empty);
     }
@@ -110,13 +114,22 @@ public final class AbilityOverride {
             default -> throw new IllegalArgumentException("No cooldown or price binding for " + key);
         };
 
-        return new Outcome.NotReady(detail, binding == null ? "?" : binding.getBoundKeyLocalizedText().getString());
+        return new Outcome.NotReady(detail, keyLabel(binding));
+    }
+
+    private static String keyLabel(KeyBinding binding) {
+        return binding == null ? "?" : binding.getBoundKeyLocalizedText().getString();
     }
 
     private static Outcome progress(AbilityKey key, Object[] args) {
         if (args.length < 2) return Outcome.IGNORE;
         ProgressStyle style = key.progressStyle();
         Text tip = AbilityTip.progress(style.symbol(), argText(args[0]), argText(args[1]), Text.translatable(style.labelKey()));
+
+        if (key == AbilityKey.VULTURE_PROGRESS) {
+            Text status = AbilityTip.ready(keyLabel(NoellesrolesClient.abilityBind), AbilityConditions.canVultureEat());
+            return new Outcome.ProgressReady(tip, style.color(), status);
+        }
 
         return Outcome.show(tip, style.color());
     }
@@ -148,6 +161,10 @@ public final class AbilityOverride {
 
         // suppress original text and draw tip
         record Show(Text tip, int color) implements Outcome {
+        }
+
+        // suppress original text and draw progress above the ready status
+        record ProgressReady(Text progress, int color, Text status) implements Outcome {
         }
 
         record NotReady(Text detail, String keybind) implements Outcome {

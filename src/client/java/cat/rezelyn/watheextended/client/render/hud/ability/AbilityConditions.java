@@ -12,6 +12,8 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
 import org.BsXinQin.kinswathe.component.ConfigWorldComponent;
+import org.agmas.noellesroles.client.NoellesrolesClient;
+import org.agmas.noellesroles.coroner.BodyDeathReasonComponent;
 import pro.fazeclan.river.stupid_express.cca.AbilityCooldownComponent;
 import pro.fazeclan.river.stupid_express.role.thief.packet.ThiefTakeItemC2SPacket;
 
@@ -97,6 +99,12 @@ public final class AbilityConditions {
                     .filter(target -> ThiefTakeItemC2SPacket.validateStealAttempt(thief, target, AbilityCooldownComponent.KEY.get(thief)))
                     .isPresent();
         });
+    }
+
+    static boolean canVultureEat() {
+        if (!isLoaded.NoellesRoles) return false;
+
+        return check(() -> NoellesrolesClient.targetBody != null && !BodyDeathReasonComponent.KEY.get(NoellesrolesClient.targetBody).vultured);
     }
 
     public static boolean canDetectiveInvestigate(MinecraftClient client) {
