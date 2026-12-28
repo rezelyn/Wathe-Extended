@@ -701,6 +701,25 @@ public final class RolesCategory {
                         .controller(Controllers.numberField(Integer.class, 0, Integer.MAX_VALUE / 20)));
             }
 
+            // Thief
+            case "stupid_express:thief" -> {
+                if (!isLoaded.StupidExpress) return;
+
+                // Ability
+                builder.entry(new EntryDefinition.FullWidthLabel(
+                        "roles.stupid_express:thief.text.ability",
+                        text("text.ability").styled(style -> style.withColor(0xAAAAAA)),
+                        Text.empty(),
+                        ctx -> true));
+
+                /// COOLDOWN
+                builder.option(WatheExtendedServerConfig.THIEF_ABILITY_COOLDOWN.key(), option -> option
+                        .name(text("text.cooldown"))
+                        .description(text("category.roles.opt.thief.cooldown.desc"))
+                        .defaultValue(WatheExtendedServerConfig.THIEF_ABILITY_COOLDOWN.fileDefault())
+                        .controller(Controllers.numberField(Integer.class, 0, Integer.MAX_VALUE / 20)));
+            }
+
             // Arsonist
             case "stupid_express:arsonist" -> {
                 if (!isLoaded.StupidExpress) return;

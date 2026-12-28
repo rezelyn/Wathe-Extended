@@ -428,6 +428,10 @@ public final class WatheExtendedServerConfig {
             integer("watheextended.taxed.killWindowSeconds", 60), "taxedKillWindowSeconds");
     private static int taxedKillWindowSeconds = TAXED_KILL_WINDOW_SECONDS.fileDefault();
 
+    public static final FileSetting<Integer> THIEF_ABILITY_COOLDOWN = new FileSetting<>(
+            integer("watheextended.thief.abilityCooldown", 90), "thiefAbilityCooldown");
+    private static int thiefAbilityCooldown = THIEF_ABILITY_COOLDOWN.fileDefault();
+
     public static final FileSetting<Integer> WRENCH_COOLDOWN = new FileSetting<>(
             integer("watheextended.wrench.cooldown", 120), "wrenchCooldown");
     private static int wrenchCooldown = WRENCH_COOLDOWN.fileDefault();

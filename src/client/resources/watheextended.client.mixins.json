@@ -44,6 +44,7 @@
     "game.roles.swapper.SwapperHudMixin",
     "game.roles.swapper.SwapperPlayerWidgetMixin",
     "game.roles.swapper.SwapperTextSuppressMixin",
+    "game.roles.thief.ThiefCrosshairMixin",
     "game.roles.voodoo.VoodooHudMixin",
     "game.roles.voodoo.VoodooPlayerWidgetMixin",
     "game.roles.voodoo.VoodooTextSuppressMixin",

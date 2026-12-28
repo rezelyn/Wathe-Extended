@@ -75,6 +75,7 @@
     "game.roles.starstruck.StarstruckAbilityMixin",
     "game.roles.starstruck.StarstruckAbilityMixin$Component",
     "game.roles.swapper.SwapperTeleportMixin",
+    "game.roles.thief.ThiefCooldownMixin",
     "game.roles.voodoo.VoodooTargetDeathMixin",
     "game.roles.RoleChancesMixin",
     "game.round.SecretMurderRoundMixin",

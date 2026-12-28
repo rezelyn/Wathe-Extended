@@ -140,6 +140,9 @@ public final class ConfigEntries {
         // Necromancer
         ConfigSchema.editorGlobal(WatheExtendedServerConfig.NECROMANCER_ABILITY_COOLDOWN);
 
+        // Thief
+        ConfigSchema.global(WatheExtendedServerConfig.THIEF_ABILITY_COOLDOWN);
+
         // Phantom
         ConfigSchema.global(WatheExtendedServerConfig.PHANTOM_CAN_CANCEL_ABILITY);
         ConfigSchema.editorGlobal(WatheExtendedServerConfig.PHANTOM_ABILITY_DURATION);

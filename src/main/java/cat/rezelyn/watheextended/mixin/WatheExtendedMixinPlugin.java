@@ -138,6 +138,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "compat.stupidexpress.ItemTooltipsMixin",
             CLIENT + "game.roles.arsonist.ArsonistHudMixin",
             CLIENT + "game.roles.necromancer.NecromancerHudMixin",
+            CLIENT + "game.roles.thief.ThiefCrosshairMixin",
             CLIENT + "keybinds.AbilityKeyMixin",
             //
             COMMON + "fix.InitiateRemoteDeathMixin",
@@ -156,7 +157,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             COMMON + "game.roles.necromancer.RevivalCooldownMixin",
             COMMON + "game.roles.necromancer.RevivalEntityTrackerAccessor",
             COMMON + "game.roles.necromancer.RevivalTrackedPositionAccessor",
-            COMMON + "game.roles.necromancer.RevivalVisibilityMixin"
+            COMMON + "game.roles.necromancer.RevivalVisibilityMixin",
+            COMMON + "game.roles.thief.ThiefCooldownMixin"
     );
 
     /**
