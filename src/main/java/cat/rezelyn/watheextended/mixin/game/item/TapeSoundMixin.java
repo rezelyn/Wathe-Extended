@@ -24,6 +24,6 @@ public abstract class TapeSoundMixin {
                                             float volume,
                                             float pitch,
                                             @Local(argsOnly = true) LivingEntity target) {
-        SoundPlayer.atEntity(target, sound, 0.25f, 1.0f);
+        SoundPlayer.atEntity(target, sound, SoundPlayer.TAPE_VOLUME, 1.0f);
     }
 }

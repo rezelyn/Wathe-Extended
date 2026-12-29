@@ -213,7 +213,7 @@
   "gui.watheextended.config.category.game.group.gamerules.opt.collisions": "Player Collisions",
   "gui.watheextended.config.category.game.group.gamerules.opt.collisions.desc": "When disabled, players will no longer collide on to each others.",
   "gui.watheextended.config.category.game.group.gamerules.opt.suppressabilityvfxsfx": "Suppress Ability Effects",
-  "gui.watheextended.config.category.game.group.gamerules.opt.suppressabilityvfxsfx.desc": "When enabled, suppresses the visual and sound effects triggered by ability use.\n\n§7Affects:\n• Starstruck\n• Robot\n• Bellringer\n• Cleaner\n• Hunter\n• Avaricious",
+  "gui.watheextended.config.category.game.group.gamerules.opt.suppressabilityvfxsfx.desc": "When enabled, suppresses the visual and sound effects triggered by ability use.\n\n§7Affects:\n• Arsonist\n• Avaricious\n• Bellringer\n• Cleaner\n• Hunter\n• Robot\n• Starstruck\n• Thief\n• Vulture",
   "gui.watheextended.config.category.game.group.gamerules.opt.trapvisibility": "Trap Visibility",
   "gui.watheextended.config.category.game.group.gamerules.opt.trapvisibility.desc": "When enabled, placed traps will be visible to everyone.\nDisable to hide them from everyone, including their owners.",
   "gui.watheextended.config.category.game.group.gamerules.opt.killincreasetime": "Kill Increase Time",

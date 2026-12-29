@@ -8,13 +8,16 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 
 public enum AbilityCue {
+    ARSONIST("stupid_express", "arsonist"),
     AVARICIOUS("stupid_express", "avaricious"),
     BELLRINGER("kinswathe", "bellringer"),
     CLEANER("kinswathe", "cleaner"),
     DREAMER("kinswathe", "dreamer"),
     HUNTER("kinswathe", "hunter"),
     ROBOT("kinswathe", "robot"),
-    STARSTRUCK("starexpress", "starstruck");
+    STARSTRUCK("starexpress", "starstruck"),
+    THIEF("stupid_express", "thief"),
+    VULTURE("noellesroles", "vulture");
 
     public final Identifier role;
 

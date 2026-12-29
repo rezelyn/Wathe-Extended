@@ -50,6 +50,6 @@ public class KillShieldConditionMixin {
     )
 
     private static void watheextended$shieldBreakSound(PlayerEntity victim, SoundEvent sound, SoundCategory category, float volume, float pitch) {
-        SoundPlayer.atEntity(victim, sound, category, volume, pitch);
+        SoundPlayer.atEntity(victim, sound, category, SoundPlayer.SHIELD_VOLUME, pitch);
     }
 }

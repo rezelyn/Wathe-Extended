@@ -1,16 +1,19 @@
 package cat.rezelyn.watheextended.block;
 
+import cat.rezelyn.watheextended.api.SoundPlayer;
 import dev.doctor4t.ratatouille.index.RatatouilleSounds;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 import java.util.function.Supplier;
@@ -32,30 +35,15 @@ public class WathePlushBlock extends dev.doctor4t.ratatouille.block.PlushBlock {
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        world.playSound(
-                player,
-                pos.getX() + 0.5,
-                pos.getY() + 0.5,
-                pos.getZ() + 0.5,
-                RatatouilleSounds.BLOCK_RAT_MAID_PLUSH_HONK,
-                SoundCategory.BLOCKS,
-                0.5f,
-                1.0f);
+        if (world instanceof ServerWorld serverWorld) {
+            Vec3d center = Vec3d.ofCenter(pos);
+            SoundPlayer.inWorld(serverWorld, center, RatatouilleSounds.BLOCK_RAT_MAID_PLUSH_HONK, SoundCategory.BLOCKS, 0.5f, 1.0f);
 
-        if (plushSound != null) {
-            float pitch = (float) (Math.random() * 0.6f + 0.9f);
-            world.playSound(
-                    player,
-                    pos.getX() + 0.5,
-                    pos.getY() + 0.5,
-                    pos.getZ() + 0.5,
-                    plushSound,
-                    SoundCategory.BLOCKS,
-                    2.0f,
-                    pitch);
-        }
+            if (plushSound != null) {
+                float pitch = (float) (Math.random() * 0.6f + 0.9f);
+                SoundPlayer.inWorld(serverWorld, center, plushSound, SoundCategory.BLOCKS, 2.0f, pitch);
+            }
 
-        if (!world.isClient()) {
             BlockEntity blockEntity = world.getBlockEntity(pos);
             if (blockEntity instanceof PlushBlockEntity plushBlockEntity) {
                 plushBlockEntity.squish(1);

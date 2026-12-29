@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.api;
 
 import cat.rezelyn.watheextended.WatheExtended;
+import dev.doctor4t.wathe.index.WatheSounds;
 import dev.doctor4t.wathe.util.Scheduler;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
@@ -22,8 +23,21 @@ import java.util.UUID;
 public final class SoundPlayer {
     public static final float ABILITY_VOLUME = 0.25f;
     public static final float TRAP_VOLUME = 0.15f;
+    public static final float SHIELD_VOLUME = 1f;
+    public static final float TAPE_VOLUME = 0.25f;
+    public static final float NOTICE_VOLUME = 0.5f;
+
+    public static final float GUNFIRE_RANGE = 40f;
+    public static final float GRENADE_RANGE = 40f;
 
     private SoundPlayer() {
+    }
+
+    public static float maxRange(Identifier sound) {
+        if (WatheSounds.ITEM_REVOLVER_SHOOT.getId().equals(sound)) return GUNFIRE_RANGE;
+        if (WatheSounds.ITEM_GRENADE_EXPLODE.getId().equals(sound)) return GRENADE_RANGE;
+
+        return Float.MAX_VALUE;
     }
 
     public static void toPlayer(ServerPlayerEntity player, SoundEvent sound, float volume, float pitch) {
@@ -71,14 +85,14 @@ public final class SoundPlayer {
 
     public static void atEntity(Entity source, SoundEvent sound, SoundCategory category, float volume, float pitch) {
         if (source.getWorld() instanceof ServerWorld world) {
-            inWorld(world, source.getPos(), sound, category, volume, pitch);
+            inWorld(world, source.getEyePos(), sound, category, volume, pitch);
         }
     }
 
     public static void atEntitySchedule(Entity source, SoundEvent sound, float volume, float pitch, int delayTicks) {
         if (!(source.getWorld() instanceof ServerWorld world)) return;
 
-        Vec3d pos = source.getPos();
+        Vec3d pos = source.getEyePos();
         SoundCategory category = source.getSoundCategory();
         Scheduler.schedule(() -> inWorld(world, pos, sound, category, volume, pitch), delayTicks);
     }

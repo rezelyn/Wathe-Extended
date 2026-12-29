@@ -21,6 +21,9 @@ public abstract class PositionalCueMixin {
 
     @Unique
     private static final Set<Identifier> watheextended$audioCues = Set.of(
+            Identifier.of("wathe", "item.revolver.shoot"),
+            Identifier.of("wathe", "item.grenade.explode"),
+            Identifier.of("wathe", "item.psycho.armour"),
             Identifier.of("watheextended", "guidebook.open"),
             Identifier.of("watheextended", "guidebook.close"),
             Identifier.of("watheextended", "guidebook.page"),

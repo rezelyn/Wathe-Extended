@@ -53,6 +53,7 @@ public final class ServerNetworking {
         public static final boolean WathExtras = FabricLoader.getInstance().isModLoaded("wathextras");
         public static final boolean WatheExtraItems = FabricLoader.getInstance().isModLoaded("watheextraitems");
         public static final boolean VoiceChat = FabricLoader.getInstance().isModLoaded("voicechat");
+        public static final boolean SoundPhysicsRemastered = FabricLoader.getInstance().isModLoaded("sound_physics_remastered");
 
         private isLoaded() {
         }

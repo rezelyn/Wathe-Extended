@@ -1,9 +1,12 @@
 package cat.rezelyn.watheextended.game.roles.arsonist;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
+import cat.rezelyn.watheextended.api.SoundPlayer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import pro.fazeclan.river.stupid_express.constants.SERoles;
 import pro.fazeclan.river.stupid_express.role.arsonist.cca.DousedPlayerComponent;
@@ -40,8 +43,8 @@ public final class ArsonistDousedNotification {
                     && player != null
                     && DousedPlayerComponent.KEY.get(player).isDoused()) {
 
-                player.sendMessage(Text.translatable("message.watheextended.arsonist.doused")
-                                .withColor(SERoles.ARSONIST.color()), true);
+                player.sendMessage(Text.translatable("message.watheextended.arsonist.doused").withColor(SERoles.ARSONIST.color()), true);
+                SoundPlayer.toPlayer(player, SoundEvents.BLOCK_HONEY_BLOCK_SLIDE, SoundCategory.PLAYERS, SoundPlayer.NOTICE_VOLUME, 1f);
             }
             return true;
         });

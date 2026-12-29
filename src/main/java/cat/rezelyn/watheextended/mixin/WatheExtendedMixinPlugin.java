@@ -111,12 +111,14 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             COMMON + "game.modifiers.guesser.CivilianGuesserMixin",
             COMMON + "game.mood.DepressedAbilityMixin",
             COMMON + "game.roles.awesomebinglus.AwesomeBinglusShopMixin",
+            COMMON + "game.roles.bartender.DefenseShieldSoundMixin",
             COMMON + "game.roles.jester.JesterGunshotMixin",
             COMMON + "game.roles.morphling.MorphlingCooldownMixin",
             COMMON + "game.roles.physician.PhysicianInfectionAlertMixin",
             COMMON + "game.roles.recaller.RecallerTeleportMixin",
             COMMON + "game.roles.swapper.SwapperTeleportMixin",
-            COMMON + "game.roles.voodoo.VoodooTargetDeathMixin"
+            COMMON + "game.roles.voodoo.VoodooTargetDeathMixin",
+            COMMON + "game.roles.vulture.VultureAbilityMixin"
     );
 
     /**
@@ -127,6 +129,8 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "compat.starexpress.GuidebookButtonMixin",
             //
             COMMON + "game.item.TapeSoundMixin",
+            COMMON + "game.item.TapeTearSoundMixin",
+            COMMON + "game.modifiers.allergic.AllergicShieldSoundMixin",
             COMMON + "game.roles.starstruck.StarstruckAbilityMixin",
             COMMON + "game.roles.starstruck.StarstruckAbilityMixin$Component"
     );
@@ -151,6 +155,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             COMMON + "game.modifiers.lovers.LoversPartnerMixin",
             COMMON + "game.roles.amnesiac.AmnesiacCorpseRoleMixin",
             COMMON + "game.roles.amnesiac.AmnesiacKeepAliveMixin",
+            COMMON + "game.roles.arsonist.ArsonistAbilityMixin",
             COMMON + "game.roles.arsonist.DousedPlayerNotificationMixin",
             COMMON + "game.roles.bodymaker.BodymakerCorpseRoleMixin",
             COMMON + "game.roles.necromancer.RevivalChunkTrackingAccessor",
@@ -158,6 +163,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             COMMON + "game.roles.necromancer.RevivalEntityTrackerAccessor",
             COMMON + "game.roles.necromancer.RevivalTrackedPositionAccessor",
             COMMON + "game.roles.necromancer.RevivalVisibilityMixin",
+            COMMON + "game.roles.thief.ThiefAbilityMixin",
             COMMON + "game.roles.thief.ThiefCooldownMixin"
     );
 
@@ -180,22 +186,29 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "keybinds.AddonsAbilityKeyMixin",
             //
             COMMON + "game.item.CaptureDeviceSoundMixin",
+            COMMON + "game.item.HuntingKnifeStabSoundMixin",
+            COMMON + "game.item.PanHitSoundMixin",
             COMMON + "game.modifiers.dreamer.DreamerStealthyModifierMixin",
             COMMON + "game.roles.bellringer.BellringerAbilityMixin",
             COMMON + "game.roles.bodymaker.BodymakerCorpseRoleMixin",
+            COMMON + "game.roles.bodymaker.BodymakerKillSoundMixin",
             COMMON + "game.roles.cleaner.CleanerAbilityMixin",
             COMMON + "game.roles.cook.PanShotBlockMixin",
             COMMON + "game.roles.detective.DetectiveAbilityMixin",
+            COMMON + "game.roles.dreamer.DreamerArrivalSoundMixin",
             COMMON + "game.roles.dreamer.DreamImprintNotificationMixin",
             COMMON + "game.roles.dreamer.DreamerImprintRecoveryMixin",
             COMMON + "game.roles.dreamer.DreamerKillerConversionMixin",
             COMMON + "game.roles.hacker.HackerCooldownRefreshNotificationMixin",
             COMMON + "game.roles.hacker.HackerPhoneAssignmentMixin",
+            COMMON + "game.roles.hacker.HackerRefreshSoundMixin",
             COMMON + "game.roles.hunter.HunterAbilityMixin",
             COMMON + "game.roles.jester.JesterGunshotMixin",
             COMMON + "game.roles.judge.JudgeAbilityMixin",
             COMMON + "game.roles.physician.MedicalKitSelfHealMixin",
             COMMON + "game.roles.physician.PhysicianInfectionAlertMixin",
+            COMMON + "game.roles.physician.PhysicianPoisonAlertSoundMixin",
+            COMMON + "game.roles.physician.PillShieldSoundMixin",
             COMMON + "game.roles.robot.RobotAbilityMixin",
             COMMON + "game.shop.AddonsPlayerShopComponentMixin"
     );
@@ -258,6 +271,10 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
 
         // SVC Mixins
         if (VOICE_CHAT_MIXIN.contains(mixinClassName) && !isLoaded.VoiceChat)
+            return false;
+
+        // Sound Physics Remastered Mixins
+        if (mixinClassName.equals(CLIENT + "compat.soundphysics.EchoRangeMixin") && !isLoaded.SoundPhysicsRemastered)
             return false;
 
         // Port Mixins
