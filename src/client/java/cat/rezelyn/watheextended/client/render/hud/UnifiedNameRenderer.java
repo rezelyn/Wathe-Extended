@@ -186,8 +186,10 @@ public final class UnifiedNameRenderer {
             PlayerEntity target,
             int y,
             int alphaMask) {
+
         boolean seesMorphs = seesPsychosisMorphs(viewer);
         boolean psycho = isPsycho(target);
+
         if (!psycho && seesMorphs && NoellesrolesClient.SHUFFLED_PLAYER_ENTRIES_CACHE.get(target.getUuid()) != null) {
             return drawLine(renderer, context, Text.literal("OBFUSCATED").formatted(Formatting.OBFUSCATED), y, 0xFFFFFF | alphaMask);
         }
@@ -195,11 +197,13 @@ public final class UnifiedNameRenderer {
         UUID disguiseUuid = getMorphlingDisguise(target);
         UUID shownUuid = disguiseUuid == null ? target.getUuid() : disguiseUuid;
         Text username;
-        if (psycho) {
+
+        boolean scrambled = psycho && !viewer.isSpectator();
+
+        if (scrambled) {
             username = Text.literal("urscrewed" + "X".repeat(viewer.getRandom().nextInt(8)))
                     .styled(style -> style.withObfuscated(true).withColor(0xAA0000));
         } else {
-            // The tab list name already has the prefixes. A disguise uses the entry of the player it copies
             PlayerListEntry entry = viewer.networkHandler.getPlayerListEntry(shownUuid);
             if (entry != null && entry.getDisplayName() != null) username = entry.getDisplayName();
             else if (entry != null && disguiseUuid != null) username = Text.literal(entry.getProfile().getName());
@@ -210,7 +214,8 @@ public final class UnifiedNameRenderer {
 
         // Compat: Morphling ability shows the pronouns of the player they took the appearance from, if any
         String pronouns = WatheExtendedServerConfig.PRONOUNS.clientValue(shownUuid);
-        if (!target.isInvisible()
+        if (!scrambled
+                && !target.isInvisible()
                 && !seesMorphs
                 && pronouns != null
                 && !pronouns.isBlank()) {
