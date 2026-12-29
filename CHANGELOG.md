@@ -32,6 +32,9 @@
     - **Physician**
         - **Self Heal** (Default: Enabled)
           - *Choose whether the Physician can cure themselves from poison. Self-healing doubles the configured Medical Kit cooldown.*
+    - **Thief**
+        - **Ability cooldown** (Default: 90s)
+          - *How long the Thief must wait after stealing an item. Failed attempts apply half of this cooldown.*
 - New ability tips HUD:
     - **Necromancer**
         - Shows available revives count
@@ -67,6 +70,8 @@
 - New spatialized audio cues:
     - Abilities that play a sound on activation can now be heard by anyone near the player using them. This can be configured per role that has audio cues, and is subject to the "Suppress Ability Effects" option
     - Guidebook interaction sounds can now be heard by nearby players
+    - New audio cues for the **Physician**'s poison alert and the **Arsonist**'s doused notification, only heard by the notified player
+    - The **Vulture**, **Thief** and **Arsonist** abilities are now part of these audio cues
     - Trap activation beeps are now played spatially, at the position where the trap is placed
 - Username and pronouns labels next to Simple Voice Chat's group icons
 - "Killer Exclusive" notice on killer-only modifier entries in the Guidebook
@@ -83,6 +88,12 @@
     - Abilities that require specific conditions to be triggered stay gray until their conditions are met, then turn green
     - The **Detective** ability now uses <kbd>RMB</kbd> instead of the default ability key, making it similar to the **Thief**, **Necromancer** and **Vulture** abilities
 - *Revolvers* no longer drop after shooting at players having a ***Defense Shield*** or at the **Cook**'s *Pan*
+- Sounds improvements:
+    - Gunshots, *Firecrackers* and *Grenades* are now directional, and can be heard from up to 40 blocks
+    - Shield breaks are now corectly directional and played at the victim's position, for the victim and anyone within 16 blocks
+    - Players near the **Dreamer** can now hear an imprinted player being teleported to them
+    - The **Bodymaker**'s fake *Knife* and *Bat* kills now play their matching sounds and can be heard by nearby players
+    - Plushies sounds now play at the same pitch and volume for everyone
 - Reworked **Avaricious** role:
     - Use the ability key to activate ***Pickpocket*** and earn coins for each nearby living innocent
     - The income increases as fewer innocents remain alive. At the default settings, each nearby innocent pays **30 coins** while more than 2/3 of the starting innocents are alive, **45 coins** at or below 2/3, and **60 coins** at or below 1/3
@@ -145,7 +156,9 @@
 - Role announcement showing the wrong role after a conversion, or being shown to players who just died
 - Custom item prices and cooldowns not applying to newly converted killers
 - **Amnesiac** & **Vulture** not receiving a *Phone* upon turning into a killer while a **Hacker** is in play
-- Dead players receiving the **Hacker**'s cooldown refresh notifications
+- Dead players receiving the **Hacker**'s cooldown refresh notifications and sounds
+- Players not hearing the *Knife*, *Hunting Knife* and *Pan* hits they receive
+- Sound Physics Remastered echoes being cut off on servers that do not have it installed
 - Configured time bonus being applied on blocked hits, repeated hits on spectators and killer deaths. It is now applied once, when a civilian dies
 - **Taxed** counting absorbed or otherwise unsuccessful kill attempts towards the tax threshold
 - Players leaving the ready area after the horn rang or auto-start triggered still being randomly teleported into the game. Their teleportation is now canceled and they are counted as spectators
@@ -255,6 +268,8 @@
 - New spatialized audio cues:
     - Abilities that play a sound on activation can now be heard by anyone near the player using them. This can be configured per role that has audio cues, and is subject to the "Suppress Ability Effects" option
     - Guidebook interaction sounds can now be heard by nearby players
+    - New audio cues for the **Physician**'s poison alert and the **Arsonist**'s doused notification, only heard by the notified player
+    - The **Vulture**, **Thief** and **Arsonist** abilities are now part of these audio cues
     - Trap activation beeps are now played spatially, at the position where the trap is placed
 - Username and pronouns labels next to Simple Voice Chat's group icons
 - "Killer Exclusive" notice on killer-only modifier entries in the Guidebook
@@ -299,6 +314,12 @@
 - Spectators no longer see the transparent heads and nametags of other spectators, so they can't block the view anymore
 - Out of bounds items now only return to the nearest eligible player or body inside the play area. When no destination is available, the item stays in place for a later check
 - *Revolvers* no longer drop after shooting at players having a ***Defense Shield*** or at the **Cook**'s *Pan*
+- Sounds improvements:
+    - Gunshots, *Firecrackers* and *Grenades* are now directional, and can be heard from up to 40 blocks
+    - Shield breaks are now corectly directional and played at the victim's position, for the victim and anyone within 16 blocks
+    - Tearing off *Tape* is now as loud as applying it
+    - Players near the **Dreamer** can now hear an imprinted player being teleported to them
+    - The **Bodymaker**'s fake *Knife* and *Bat* kills now play their matching sounds, heard by nearby players
 - Presets now save map variables, allowing for multiple map presets within the same world (#78)
 - Role and modifier group headers in the configuration screen now show an enabled or disabled icon that updates as soon as the toggle changes (@Albarnie)
 - Guidebook entries now update while the screen is open
@@ -363,7 +384,9 @@
 - **Voodoo** being able to see dead players in its player picker
 - Previously selected Voodoo Doll not being unselected after its death
 - **Judge** being able to use its ability on dead players
-- Dead players receiving the **Hacker**'s cooldown refresh notifications
+- Dead players receiving the **Hacker**'s cooldown refresh notifications and sounds
+- Players not hearing the *Knife*, *Hunting Knife* and *Pan* hits they receive
+- Sound Physics Remastered echoes being cut off on servers that do not have it installed
 - **Starstruck** ability particles showing for dead players
 - *Pan* held in the main hand & active ***Defense Shield*** not blocking incoming shots
 - **Allergic**'s shield not protecting them from their own allergic poisoning
