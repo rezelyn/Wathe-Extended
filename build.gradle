@@ -14,9 +14,6 @@ base {
 loom {
     splitEnvironmentSourceSets()
 
-    // Dev-only logging config: only Wathe Extended's own log output is shown.
-    // log4jConfigs.setFrom(file("log4j-dev.xml"))
-
     mods {
         "watheextended" {
             sourceSet sourceSets.main
@@ -29,13 +26,6 @@ loom {
             getJvmArguments().add('--enable-native-access=ALL-UNNAMED')
         }
     }
-
-    // Debug-only: verbose injector reporting, and dump every transformed class to
-    // run/.mixin.out so applied handlers can be inspected directly.
-    // runs.configureEach {
-    //     getJvmArguments().add("-Dmixin.debug.verbose=true")
-    //     getJvmArguments().add("-Dmixin.debug.export=true")
-    // }
 }
 
 repositories {
