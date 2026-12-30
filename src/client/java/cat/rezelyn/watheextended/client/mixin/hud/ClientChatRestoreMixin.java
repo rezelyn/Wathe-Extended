@@ -11,21 +11,20 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(value = ChatHud.class, priority = 2000)
 public class ClientChatRestoreMixin {
 
-  @WrapMethod(method = "render")
-  private void watheextended$restoreChatHud(
-      DrawContext context,
-      int currentTick,
-      int mouseX,
-      int mouseY,
-      boolean focused,
-      Operation<Void> original) {
-    if (WatheExtendedClientConfig.showChatDuringGame) {
-      ChatHudRenderHelper.setForcingRender(true);
+    @WrapMethod(method = "render")
+    private void watheextended$restoreChatHud(DrawContext context,
+                                              int currentTick,
+                                              int mouseX,
+                                              int mouseY,
+                                              boolean focused,
+                                              Operation<Void> original) {
+        if (WatheExtendedClientConfig.SHOW_CHAT_DURING_GAME.get()) {
+            ChatHudRenderHelper.setForcingRender(true);
+        }
+        try {
+            original.call(context, currentTick, mouseX, mouseY, focused);
+        } finally {
+            ChatHudRenderHelper.setForcingRender(false);
+        }
     }
-    try {
-      original.call(context, currentTick, mouseX, mouseY, focused);
-    } finally {
-      ChatHudRenderHelper.setForcingRender(false);
-    }
-  }
 }

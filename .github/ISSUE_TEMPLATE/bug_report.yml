@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: >-
-        Read CONTRIBUTORS.md before submitting. Issues from users running the mod outside The Harpy Express: Extended modpack are closed without investigation. Bugs that originate in another add-on must use the “Add-on compatibility bug” template.
+        Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before submitting. Issues from users running the mod outside The Harpy Express: Extended modpack are closed without investigation. Bugs that originate in another add-on must use the “Add-on compatibility bug” template.
   - type: checkboxes
     id: checklist
     attributes:

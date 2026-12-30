@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(PlayerEntity.class)
 public abstract class DepressedPlayerMixin {
 
-  @Inject(method = "tick", at = @At("TAIL"))
-  private void watheextended$trackDepressedDuration(CallbackInfo ci) {
-    DepressedMoodState.tick((PlayerEntity) (Object) this);
-  }
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void watheextended$trackDepressedDuration(CallbackInfo ci) {
+        DepressedMoodState.tick((PlayerEntity) (Object) this);
+    }
 }

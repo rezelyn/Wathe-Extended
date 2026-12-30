@@ -1,79 +1,39 @@
 package cat.rezelyn.watheextended.mixin.game.balance;
 
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
-import dev.doctor4t.wathe.cca.PlayerShopComponent;
+import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.game.gamemode.MurderGameMode;
-import java.util.List;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(MurderGameMode.class)
 public abstract class AdjustPassiveIncomeMixin {
 
-  private double getDistanceToClosestInnocentPlayer(ServerPlayerEntity target) {
-    World world = target.getWorld();
-    List<? extends PlayerEntity> players = world.getPlayers();
-    GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(world);
+    @ModifyArg(method = "tickServerGameLoop", at = @At(value = "INVOKE",
+            target = "Ldev/doctor4t/wathe/cca/PlayerShopComponent;addToBalance(I)V"), index = 0)
+    private int watheextended$passiveIncome(int vanillaAmount, @Local ServerPlayerEntity player,
+                                           @Local(argsOnly = true) GameWorldComponent game) {
+        int base = WatheExtendedServerConfig.BALANCE_BASE_PASSIVE_INCOME.serverValue();
+        if (!WatheExtendedServerConfig.BALANCE_ADJUST_PASSIVE_INCOME.serverValue()
+                || game.isInnocent(player)) return base;
 
-    double closest = 999;
-    for (PlayerEntity candidate : players) {
-      if (candidate == target) continue;
+        int minimum = WatheExtendedServerConfig.BALANCE_MIN_PASSIVE_INCOME.serverValue();
+        double range = WatheExtendedServerConfig.BALANCE_MAX_PASSIVE_INCOME_DISTANCE.serverValue();
+        if (range <= 0) return minimum;
 
-      Role role = gameWorldComponent.getRole(candidate);
-      if (role != null && role.isInnocent()) continue;
-      double distance = target.distanceTo(candidate);
-      if (distance < closest) closest = distance;
+        double closestSquared = Double.POSITIVE_INFINITY;
+        for (ServerPlayerEntity other : player.getServerWorld().getPlayers()) {
+            if (other == player || GameFunctions.isPlayerEliminated(other) || game.getRole(other) == null) continue;
+            closestSquared = Math.min(closestSquared, player.squaredDistanceTo(other));
+        }
+        if (closestSquared >= range * range) return minimum;
+
+        double proximity = 1 - Math.sqrt(closestSquared) / range;
+        long scaled = Math.round(2.0 * base * proximity);
+        return (int) Math.clamp(scaled, minimum, Integer.MAX_VALUE);
     }
-    return closest;
-  }
-
-  private boolean playerIsInnocent(ServerPlayerEntity player) {
-    GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
-    Role role = gameWorldComponent.getRole(player);
-    return role.isInnocent();
-  }
-
-  @WrapOperation(
-      method = "tickServerGameLoop",
-      at =
-          @At(
-              value = "INVOKE",
-              target = "Ldev/doctor4t/wathe/cca/PlayerShopComponent;addToBalance(I)V"))
-  private void useDynamicIncome(
-      PlayerShopComponent shop,
-      int baseIncome,
-      Operation<Void> mark,
-      @Local ServerPlayerEntity player) {
-    baseIncome = WatheExtendedServerConfig.basePassiveIncome;
-
-    // Granting a way to boost player income if you're innocent is broken
-    // thus not allowed
-    if (!WatheExtendedServerConfig.adjustPassiveIncome || playerIsInnocent(player)) {
-      mark.call(shop, baseIncome);
-      return;
-    }
-
-    double MAX_DISTANCE = WatheExtendedServerConfig.maxPassiveIncomeDistance;
-    // linear scale where being on top of another player yields double income
-    // and being at a distance greater than MAX_DISTANCE is 0 income
-    int newAmount =
-        (int)
-            Math.round(
-                (double) baseIncome
-                    * (1 - getDistanceToClosestInnocentPlayer(player) / MAX_DISTANCE)
-                    * 2);
-
-    int MINIMUM_INCOME = WatheExtendedServerConfig.basePassiveIncome;
-    if (newAmount < MINIMUM_INCOME) newAmount = MINIMUM_INCOME;
-
-    mark.call(shop, newAmount);
-  }
 }

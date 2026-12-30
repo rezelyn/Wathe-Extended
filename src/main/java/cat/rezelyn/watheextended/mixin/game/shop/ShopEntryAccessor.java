@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ShopEntry.class)
 public interface ShopEntryAccessor {
 
-  @Mutable
-  @Accessor("price")
-  void watheextended$setPrice(int price);
+    @Mutable
+    @Accessor("price")
+    void watheextended$setPrice(int price);
 }

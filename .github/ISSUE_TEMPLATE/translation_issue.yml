@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: >-
-        Read CONTRIBUTORS.md before submitting. Pull requests for translation fixes and new languages are also accepted if you wish to fix it directly yourself.
+        Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before submitting. Pull requests for translation fixes and new languages are also accepted if you wish to fix it directly yourself.
   - type: checkboxes
     id: checklist
     attributes:

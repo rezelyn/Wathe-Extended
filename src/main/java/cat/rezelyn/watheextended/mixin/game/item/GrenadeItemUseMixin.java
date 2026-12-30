@@ -16,16 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GrenadeItem.class)
 public class GrenadeItemUseMixin {
 
-  @Inject(method = "use", at = @At("TAIL"))
-  private void watheextended$applyGrenadeCooldown(
-      World world,
-      PlayerEntity player,
-      Hand hand,
-      CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
-    if (!player.isCreative()) {
-      player
-          .getItemCooldownManager()
-          .set((Item) (Object) this, WatheExtendedServerConfig.grenadeCooldown * 20);
+    @Inject(method = "use", at = @At("TAIL"))
+    private void watheextended$applyGrenadeCooldown(World world,
+                                                    PlayerEntity player,
+                                                    Hand hand,
+                                                    CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
+        if (!player.isCreative()) {
+            player.getItemCooldownManager().set((Item) (Object) this, WatheExtendedServerConfig.GRENADE_COOLDOWN.serverValue() * 20);
+        }
     }
-  }
 }

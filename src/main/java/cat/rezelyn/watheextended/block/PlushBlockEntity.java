@@ -12,49 +12,50 @@ import net.minecraft.world.World;
 
 public class PlushBlockEntity extends BlockEntity {
 
-  public double squash = 0.0;
+    public double squash = 0.0;
 
-  public PlushBlockEntity(BlockPos pos, BlockState state) {
-    super(((WathePlushBlock) state.getBlock()).getBlockEntityType(), pos, state);
-  }
+    public PlushBlockEntity(BlockPos pos, BlockState state) {
+        super(((WathePlushBlock) state.getBlock()).getBlockEntityType(), pos, state);
+    }
 
-  public static void tick(World world, BlockPos pos, BlockState state, PlushBlockEntity block) {
-    if (block.squash > 0.0) {
-      block.squash /= 3.0;
-      if (block.squash < 0.01) {
-        block.squash = 0.0;
-        if (world != null) {
-          world.updateListeners(pos, state, state, 2);
+    public static void tick(World world, BlockPos pos, BlockState state, PlushBlockEntity block) {
+        if (block.squash > 0.0) {
+            block.squash /= 3.0;
+            if (block.squash < 0.01) {
+                block.squash = 0.0;
+                if (world != null) {
+                    world.updateListeners(pos, state, state, 2);
+                }
+            }
         }
-      }
     }
-  }
 
-  public void squish(int amount) {
-    this.squash += amount;
-    if (this.world != null) {
-      this.world.updateListeners(this.pos, this.getCachedState(), this.getCachedState(), 2);
+    public void squish(int amount) {
+        this.squash += amount;
+        if (this.world != null) {
+            this.world.updateListeners(this.pos, this.getCachedState(), this.getCachedState(), 2);
+        }
+
+        this.markDirty();
     }
-    this.markDirty();
-  }
 
-  @Override
-  protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-    nbt.putDouble("squash", this.squash);
-  }
+    @Override
+    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        nbt.putDouble("squash", this.squash);
+    }
 
-  @Override
-  protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-    this.squash = nbt.getDouble("squash");
-  }
+    @Override
+    protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        this.squash = nbt.getDouble("squash");
+    }
 
-  @Override
-  public Packet<ClientPlayPacketListener> toUpdatePacket() {
-    return BlockEntityUpdateS2CPacket.create(this);
-  }
+    @Override
+    public Packet<ClientPlayPacketListener> toUpdatePacket() {
+        return BlockEntityUpdateS2CPacket.create(this);
+    }
 
-  @Override
-  public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registries) {
-    return createNbt(registries);
-  }
+    @Override
+    public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registries) {
+        return createNbt(registries);
+    }
 }
