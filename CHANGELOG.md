@@ -88,6 +88,7 @@
     - Abilities that require specific conditions to be triggered stay gray until their conditions are met, then turn green
     - The **Detective** ability now uses <kbd>RMB</kbd> instead of the default ability key, making it similar to the **Thief**, **Necromancer** and **Vulture** abilities
 - *Revolvers* no longer drop after shooting at players having a ***Defense Shield*** or at the **Cook**'s *Pan*
+- Players in *Psycho Mode* can no longer buy anything in the shop until it ends
 - Sounds improvements:
     - Gunshots, *Firecrackers* and *Grenades* are now directional, and can be heard from up to 40 blocks
     - Shield breaks are now corectly directional and played at the victim's position, for the victim and anyone within 16 blocks
@@ -147,6 +148,7 @@
 - Spectators seeing different highlight colors depending on the role they had, such as **Jester** seeing every player in pink
 - *Dream Imprint* not teleporting imprinted players to the **Dreamer** while they are in *Psycho Mode*
 - Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the purchase failed
+- *Psycho Mode* staying active on clients after the player was killed
 - Incorrect item entries in the Guidebook for some specific roles
 - Guidebook screen size on narrow screens
 - Players being able to pick up multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases
@@ -158,6 +160,12 @@
 - **Amnesiac** & **Vulture** not receiving a *Phone* upon turning into a killer while a **Hacker** is in play
 - Dead players receiving the **Hacker**'s cooldown refresh notifications and sounds
 - Players not hearing the *Knife*, *Hunting Knife* and *Pan* hits they receive
+- *Bat* hits not registering when fully charged, because of lag, after swinging at a block or with a dead body in the way
+- Knives stabs not registering at the edge of their range, on stairs or against moving players
+- Knives stabs still killing after the attacker died, or being used up on players who just died
+- Dead players being able to shoot their *Derringer*
+- Shooters being punished for shooting an innocent who just died
+- *Revolver* being duplicated or losing its supporter skin when dropped after shooting an innocent, and the *Derringer* disappearing from the shooter's inventory
 - Sound Physics Remastered echoes being cut off on servers that do not have it installed
 - Configured time bonus being applied on blocked hits, repeated hits on spectators and killer deaths. It is now applied once, when a civilian dies
 - **Taxed** counting absorbed or otherwise unsuccessful kill attempts towards the tax threshold
@@ -314,6 +322,7 @@
 - Spectators no longer see the transparent heads and nametags of other spectators, so they can't block the view anymore
 - Out of bounds items now only return to the nearest eligible player or body inside the play area. When no destination is available, the item stays in place for a later check
 - *Revolvers* no longer drop after shooting at players having a ***Defense Shield*** or at the **Cook**'s *Pan*
+- Players in *Psycho Mode* can no longer buy anything in the shop until it ends
 - Sounds improvements:
     - Gunshots, *Firecrackers* and *Grenades* are now directional, and can be heard from up to 40 blocks
     - Shield breaks are now corectly directional and played at the victim's position, for the victim and anyone within 16 blocks
@@ -386,6 +395,12 @@
 - **Judge** being able to use its ability on dead players
 - Dead players receiving the **Hacker**'s cooldown refresh notifications and sounds
 - Players not hearing the *Knife*, *Hunting Knife* and *Pan* hits they receive
+- *Bat* hits not registering when fully charged, because of lag, after swinging at a block or with a dead body in the way
+- Knives stabs not registering at the edge of their range, on stairs or against moving players
+- Knives stabs still killing after the attacker died, or being used up on players who just died
+- Dead players being able to shoot their *Derringer*
+- Shooters being punished for shooting an innocent who just died
+- *Revolver* being duplicated or losing its supporter skin when dropped after shooting an innocent, and the *Derringer* disappearing from the shooter's inventory
 - Sound Physics Remastered echoes being cut off on servers that do not have it installed
 - **Starstruck** ability particles showing for dead players
 - *Pan* held in the main hand & active ***Defense Shield*** not blocking incoming shots
@@ -395,6 +410,7 @@
 - **Forbidden Lovers** being able to win without being the last two players alive, regardless of the regular **Lovers** win condition settings
 - Potion effect particles being visible, they are now completely hidden
 - Purchasing *Psycho Mode* with a full hotbar putting it on cooldown and deducting coins, even though the purchase failed
+- *Psycho Mode* staying active on clients after the player was killed, keeping their name scrambled
 - Players being able to pick up multiple food and drink items from platters/trays at once, including items from starting loadouts or shop purchases
 - **Amnesiac** inheriting the real role of a fake body instead of the fake role set by the **Bodymaker**
 - **Initiate**'s *Knife* not being removed after converting to **Amnesiac**
