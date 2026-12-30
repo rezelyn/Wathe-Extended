@@ -4,6 +4,7 @@ import cat.rezelyn.orelib.api.network.RuntimeSetting;
 import cat.rezelyn.orelib.api.network.ServerConfigSchema;
 import cat.rezelyn.orelib.api.network.ServerConfigs;
 import cat.rezelyn.orelib.api.network.ServerPresetProvider;
+import cat.rezelyn.orelib.api.preset.DirectoryPresetStorage;
 import cat.rezelyn.orelib.api.setting.SettingKey;
 import cat.rezelyn.orelib.api.setting.Validation;
 import cat.rezelyn.watheextended.WatheExtendedServerConfig;
@@ -14,7 +15,7 @@ import cat.rezelyn.watheextended.api.config.AddonSources;
 import cat.rezelyn.watheextended.game.ItemCooldowns;
 import cat.rezelyn.watheextended.game.ItemPrices;
 import cat.rezelyn.watheextended.network.*;
-import cat.rezelyn.watheextended.network.config.preset.PresetManager;
+import cat.rezelyn.watheextended.network.config.preset.PresetAdapter;
 import cat.rezelyn.watheextended.network.config.preset.PresetSlots;
 import cat.rezelyn.watheextended.network.config.pronouns.PronounsManager;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -43,14 +44,9 @@ public final class ConfigSchema {
     };
     private static final ThreadLocal<Boolean> shopRefreshDeferred = new ThreadLocal<>();
 
-    public static <T> T applyPresetEntry(ServerPresetProvider<?> provider, Supplier<T> apply) {
-        if (provider.afterLoad() != REFRESH_PRESET_SHOP || shopRefreshDeferred.get() != null) return apply.get();
+    private static Runnable deferShopRefresh(ServerPlayerEntity player) {
         shopRefreshDeferred.set(true);
-        try {
-            return apply.get();
-        } finally {
-            shopRefreshDeferred.remove();
-        }
+        return shopRefreshDeferred::remove;
     }
 
     public static boolean isShopRefreshDeferred() {
@@ -100,10 +96,11 @@ public final class ConfigSchema {
 
     static ServerPresetProvider<ServerPlayerEntity> presetProvider(java.nio.file.Path directory) {
         return new ServerPresetProvider<>(SCHEMA.id(),
-                player -> new PresetManager(directory, player.getGameProfile().getName(), player.getUuid(),
-                        Set.copyOf(RolesId.get()), Set.copyOf(ModifiersId.get())),
+                player -> new DirectoryPresetStorage(directory, new PresetAdapter(player.getUuid(),
+                        Set.copyOf(RolesId.get()), Set.copyOf(ModifiersId.get()))),
                 ConfigSchema::canManage, player -> player.getGameProfile().getName(),
-                REFRESH_PRESET_SHOP, (player, key) -> !key.equals(WatheExtendedServerConfig.PRONOUNS.key().id()));
+                REFRESH_PRESET_SHOP, (player, key) -> !key.equals(WatheExtendedServerConfig.PRONOUNS.key().id()),
+                ConfigSchema::deferShopRefresh);
     }
     private static ServerWorld world(ServerPlayerEntity player) {
         return player.getServerWorld().getServer().getOverworld();

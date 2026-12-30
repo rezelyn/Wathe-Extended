@@ -75,12 +75,7 @@ public final class ConfigScreen {
         var editor = network.open(catalogue, capability -> capability.equals("op") && isOp());
 
         try {
-            var screen = OreConfig
-                    .advanced(parent, title)
-                    .categories(catalogue.categories())
-                    .factoryDefaults(catalogue.factoryDefaults())
-                    .session(editor.session())
-                    .presets(editor.presetConfiguration(id -> !PRESET_IGNORED.contains(id))).build();
+            var screen = builder.build(editor, id -> !PRESET_IGNORED.contains(id));
 
             var presentation = new Presentation(catalogue, editor, screen);
             presentation.update();

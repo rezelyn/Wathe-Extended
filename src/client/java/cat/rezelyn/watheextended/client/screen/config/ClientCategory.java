@@ -11,6 +11,7 @@ import cat.rezelyn.orelib.api.config.ConfigBuilder.CategoryBuilder;
 import cat.rezelyn.orelib.api.config.ConfigBuilder.GroupBuilder;
 import cat.rezelyn.orelib.api.controller.Controllers;
 import cat.rezelyn.orelib.api.model.EntryDefinition;
+import cat.rezelyn.orelib.api.setting.ResetPolicy;
 import cat.rezelyn.orelib.api.setting.Validation;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
@@ -41,6 +42,7 @@ public final class ClientCategory {
                     var player = MinecraftClient.getInstance().player;
                     return player == null ? WatheExtendedServerConfig.PRONOUNS.defaultValue() : WatheExtendedServerConfig.PRONOUNS.clientValue(player.getUuid());
                 })
+                .reset(ResetPolicy.NONE, ctx -> null)
                 .controller(Controllers.string())
                 .validator(ClientCategory::pronouns));
 

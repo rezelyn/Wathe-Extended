@@ -7,7 +7,6 @@
   "mixins": [
     "compat.ExtraItemsRoundStartMixin",
     "compat.LegacyWatheImportsMixin",
-    "compat.PresetShopRefreshMixin",
     "compat.SoundSuppressorMixin",
     "compat.SpectatorVoiceGameModeMixin",
     "fix.CursorSlotMixin",
