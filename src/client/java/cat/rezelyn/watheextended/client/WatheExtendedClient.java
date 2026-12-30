@@ -1,6 +1,7 @@
 package cat.rezelyn.watheextended.client;
 
 import cat.rezelyn.watheextended.client.api.AbilityClient;
+import cat.rezelyn.watheextended.client.api.BatClient;
 import cat.rezelyn.watheextended.client.api.InstinctClient;
 import cat.rezelyn.watheextended.client.api.ProneClient;
 import cat.rezelyn.watheextended.client.network.ClientNetworking;
@@ -35,6 +36,7 @@ import org.aussiebox.starexpress.client.StarryExpressClient;
  *
  * <ul>
  *   <li>{@link InstinctClient} - Instinct charge, HUD and audio
+ *   <li>{@link BatClient} - Bat hits
  *   <li>{@link ProneClient} - prone keybind and state sync
  *   <li>{@link ClientRendering} - renderers, HUD layers, render layers
  *   <li>{@link ClientNetworking} - server payload receivers
@@ -127,6 +129,7 @@ public class WatheExtendedClient implements ClientModInitializer {
         WatheExtendedServerConfig.PRONOUNS.bindClient(PronounsCache::get);
 
         ProneClient.registerKeybind();
+        BatClient.register();
         if (isLoaded.StupidExpress) AbilityClient.register();
         ClientRendering.register();
         registerLifecycle();

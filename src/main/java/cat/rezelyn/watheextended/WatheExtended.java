@@ -4,6 +4,7 @@ import cat.rezelyn.watheextended.api.ChatFormatting;
 import cat.rezelyn.watheextended.command.MapVariablesCommand;
 import cat.rezelyn.watheextended.command.PronounsCommand;
 import cat.rezelyn.watheextended.command.TeleportationSlotsCommand;
+import cat.rezelyn.watheextended.game.BatAttack;
 import cat.rezelyn.watheextended.game.GameEvents;
 import cat.rezelyn.watheextended.game.ItemCooldowns;
 import cat.rezelyn.watheextended.game.ItemPrices;
@@ -94,6 +95,7 @@ public class WatheExtended implements ModInitializer {
         ChatFormatting.register();
         GameEvents.register();
         LastStand.register();
+        BatAttack.register();
 
         if (ServerNetworking.isLoaded.StarExpress) {
             AllergicShieldCompatibility.register();

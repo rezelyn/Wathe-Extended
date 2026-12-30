@@ -186,6 +186,7 @@ public class WatheExtendedMixinPlugin implements IMixinConfigPlugin {
             CLIENT + "keybinds.AddonsAbilityKeyMixin",
             //
             COMMON + "game.item.CaptureDeviceSoundMixin",
+            COMMON + "game.item.HuntingKnifeStabMixin",
             COMMON + "game.item.HuntingKnifeStabSoundMixin",
             COMMON + "game.item.PanHitSoundMixin",
             COMMON + "game.modifiers.dreamer.DreamerStealthyModifierMixin",
